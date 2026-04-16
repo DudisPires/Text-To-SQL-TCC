@@ -10,4 +10,4 @@ os.environ["HUGGINGFACE_HUB_CACHE"] = CACHE_DIR
 
 MODEL_NAME = "microsoft/phi-2"
 
-DB_PATH = os.path.join(BASE_DIR, "data", "custom", "academia", "academia.db")
+DB_PATH = os.path.join(BASE_DIR, "data", "custom", "academia", "db-teste-inicial", "teste.db")

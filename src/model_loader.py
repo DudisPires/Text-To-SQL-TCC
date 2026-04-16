@@ -2,13 +2,14 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 from config import MODEL_NAME
 
-def load_model():
-    print("Carregando tokenizer...")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+def load_model(model_name):
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    import torch
 
-    print("Carregando modelo...")
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL_NAME,
+        model_name,
         torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
         device_map="auto"
     )
