@@ -2,7 +2,8 @@ CREATE TABLE aluno (
     id INTEGER PRIMARY KEY,
     nome TEXT NOT NULL,
     email TEXT UNIQUE,
-    data_nascimento DATE
+    data_nascimento DATE,
+    idade INTEGER
 );
 
 CREATE TABLE plano (

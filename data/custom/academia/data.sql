@@ -3,7 +3,7 @@ PRAGMA foreign_keys = ON;
 -- ======================
 -- TABELA: ALUNO
 -- ======================
-INSERT INTO aluno (id, nome, email, data_nascimento) VALUES
+INSERT INTO aluno (id, nome, email, data_nascimento, idade) VALUES
 (1, 'Ana Souza', 'ana@academia.com', '1998-04-12'),
 (2, 'Bruno Lima', 'bruno@academia.com', '1995-09-30'),
 (3, 'Carla Mendes', 'carla@academia.com', '2001-01-18');
