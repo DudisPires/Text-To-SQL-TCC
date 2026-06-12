@@ -1,15 +1,14 @@
-import torch
 from model_loader import load_model
-from prompts import text_to_sql_prompt
-
-# Carrega modelo uma vez só
-tokenizer, model = load_model()
 
 
-def generate_sql(question):
-    prompt = text_to_sql_prompt(question)
+def generate_sql(prompt, model_name):
 
-    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+    tokenizer, model = load_model(model_name)
+
+    inputs = tokenizer(
+        prompt,
+        return_tensors="pt"
+    ).to(model.device)
 
     outputs = model.generate(
         **inputs,
@@ -17,10 +16,11 @@ def generate_sql(question):
         temperature=0.2
     )
 
-    response = tokenizer.decode(outputs[0], skip_special_tokens=True)
+    generated_tokens = outputs[0][inputs["input_ids"].shape[1]:]
 
-    # Extrai apenas SQL (heurística simples)
-    if "SQL:" in response:
-        return response.split("SQL:")[-1].strip()
+    response = tokenizer.decode(
+        generated_tokens,
+        skip_special_tokens=True
+    )
 
     return response.strip()

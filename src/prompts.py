@@ -1,18 +1,20 @@
 def get_schema_description():
     return """
-Tables:
+    Database schema:
 
-aluno(id, nome, email, data_nascimento, idade)
-plano(id, nome, valor_mensal)
-treinador(id, nome, especialidade)
-matricula(id, aluno_id, plano_id, data_inicio)
-treino(id, aluno_id, treinador_id, tipo)
-"""
+    students(id, name, age)
 
+    courses(id, name)
 
-def text_to_sql_prompt(question):
-    schema = get_schema_description()
+    enrollments(
+        id,
+        student_id -> students.id,
+        course_id -> courses.id,
+        grade
+    )
+    """
 
+def build_text_to_sql_prompt(question, schema):
     return f"""
 You are an expert in SQL.
 
@@ -26,6 +28,7 @@ Rules:
 - Return ONLY SQL
 - Do not explain anything
 - Use correct JOINs
+- Use only tables and columns present in the schema
 
 Question:
 {question}
