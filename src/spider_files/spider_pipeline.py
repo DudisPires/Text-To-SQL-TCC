@@ -1,7 +1,10 @@
 from spider_files.spider_dataset import SpiderDataset
 from spider_files.prompt_builder import PromptBuilder
+from spider_files.few_shot_examples import FewShotExampleBank
 
 from pipeline import generate_sql
+from sqlite_executor import SQLiteExecutor
+from metrics import exact_match, execution_match
 
 
 class SpiderPipeline:
@@ -10,7 +13,9 @@ class SpiderPipeline:
         self,
         dataset_path,
         tables_path,
-        model_name
+        databases_root,
+        model_name,
+        few_shot_source_path=None
     ):
 
         self.dataset = SpiderDataset(
@@ -19,10 +24,19 @@ class SpiderPipeline:
         )
 
         self.prompt_builder = PromptBuilder()
+        self.executor = SQLiteExecutor(databases_root)
 
         self.model_name = model_name
 
-    def evaluate_sample(self, index):
+        # Banco de exemplos few-shot só é criado se um caminho de origem
+        # (tipicamente train_spider.json) for fornecido -- assim o mesmo
+        # pipeline serve tanto para avaliação zero-shot quanto few-shot.
+        self.few_shot_bank = None
+        if few_shot_source_path:
+            few_shot_dataset = SpiderDataset(few_shot_source_path, tables_path)
+            self.few_shot_bank = FewShotExampleBank(few_shot_dataset)
+
+    def evaluate_sample(self, index, n_shots=0):
 
         sample = self.dataset.get_example(index)
 
@@ -32,9 +46,18 @@ class SpiderPipeline:
 
         schema = self.dataset.schema_to_text(db_id)
 
+        examples = None
+        if n_shots > 0:
+            if self.few_shot_bank is None:
+                raise ValueError(
+                    "n_shots > 0 requer few_shot_source_path configurado no pipeline."
+                )
+            examples = self.few_shot_bank.sample(n_shots)
+
         prompt = self.prompt_builder.build(
             question,
-            schema
+            schema,
+            examples=examples
         )
 
         predicted_sql = generate_sql(
@@ -42,9 +65,19 @@ class SpiderPipeline:
             self.model_name
         )
 
+        pred_result, pred_error = self.executor.execute(db_id, predicted_sql)
+        gold_result, gold_error = self.executor.execute(db_id, gold_sql)
+
         return {
             "db_id": db_id,
             "question": question,
             "gold_sql": gold_sql,
-            "predicted_sql": predicted_sql
+            "predicted_sql": predicted_sql,
+            "n_shots": n_shots,
+            "execution_error": pred_error,
+            "exact_match": exact_match(predicted_sql, gold_sql),
+            "execution_match": (
+                execution_match(pred_result, gold_result)
+                if pred_error is None else False
+            ),
         }
