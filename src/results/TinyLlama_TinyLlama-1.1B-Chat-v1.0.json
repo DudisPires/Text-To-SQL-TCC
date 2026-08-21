@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "n_samples": 5,
+    "exact_match_accuracy": 0.2,
+    "execution_accuracy": 0.2
+  },
+  "results": [
+    {
+      "db_id": "concert_singer",
+      "question": "How many singers do we have?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "SELECT COUNT(*) FROM singer;",
+      "execution_error": null,
+      "exact_match": true,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the total number of singers?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "SELECT COUNT(*) AS total_singers FROM stadium, singer, concert WHERE stadium.Stadium_ID = concert.Stadium_ID AND concert.concert_ID = singer.concert_ID AND singer.Is_male = 1;",
+      "execution_error": "no such column: singer.concert_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT singer.Name, singer.Country, singer.Age FROM singer JOIN stadium ON stadium.Stadium_ID = singer.Stadium_ID JOIN concert ON concert.Stadium_ID = singer.Stadium_ID ORDER BY singer.Age DESC LIMIT 1;",
+      "execution_error": "no such column: singer.Stadium_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names, countries, and ages for every singer in descending order of age?",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT Singer.Name, Singer.Country, Singer.Song_Name, Singer.Song_release_year, Singer.Age, Singer_in_concert.Singer_ID FROM Singer INNER JOIN Singer_in_concert ON Singer.Stadium_ID = Singer_in_concert.Stadium_ID ORDER BY Singer.Age DESC;",
+      "execution_error": "no such column: Singer.Stadium_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the average, minimum, and maximum age of all singers from France?",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+      "predicted_sql": "SELECT Singer.Name, Singer.Country, Singer.Song_Name, Singer.Song_release_year, Singer.Age, COUNT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(CONCAT",
+      "execution_error": "parser stack overflow",
+      "exact_match": false,
+      "execution_match": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "model": "microsoft/phi-2",
+    "n_samples": 5,
+    "exact_match_accuracy": 0.0,
+    "execution_accuracy": 0.0
+  },
+  "results": [
+    {
+      "db_id": "concert_singer",
+      "question": "How many singers do we have?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "with the stadium table and the singer table. Next, we need to identify the relationships between the tables. The concert table has a foreign key relationship with the stadium table and the singer table. The singer_in_concert table has a foreign key relationship with the singer table and the concert table. Now, we need to identify the columns in the tables that we need to query. We need to find the number of singers, which is the number of unique Singer_ID values in the singer table. We can use the COUNT function in SQL to count the number of unique Singer_ID values in the singer table. The SQL query to find the number of singers is: SELECT COUNT(DISTINCT",
+      "execution_error": "near \"stadium\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the total number of singers?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "SELECT COUNT(DISTINCT singer.Singer_ID) FROM singer JOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT s.Name, s.Country, s.Age FROM singer s JOIN singer_in_concert si ON s.Singer_ID = si.Singer_ID JOIN concert c ON si.concert_ID = c.concert_ID ORDER BY s.Age DESC;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names, countries, and ages for every singer in descending order of age?",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT s.Name, s.Country, s.Age FROM singer s JOIN concert c ON s.Singer_ID = c.Singer_ID JOIN stadium st ON c.Stadium_ID = st.Stadium_ID WHERE s.Is_male = 0 ORDER BY s.Age DESC;",
+      "execution_error": "no such column: c.Singer_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the average, minimum, and maximum age of all singers from France?",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+      "predicted_sql": "select all the concerts where the singer is from France. We can do this by using a subquery to select all concerts where the singer's country is France. Next, we need to select the singer's age from each of these concerts. We can do this by using a join to combine the singer_in_concert table with the singer table. Finally, we need to calculate the average, minimum, and maximum age of all singers from France. We can do this by using the AVG, MIN, and MAX functions on the age column of the resulting table. Answer: The SQL statement to solve this puzzle is as follows: ``` SELECT AVG(age), MIN(age), MAX(age) FROM singer_in_concert JOIN singer ON singer_in_concert.",
+      "execution_error": "near \"singer\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    }
+  ]
+}

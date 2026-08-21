@@ -1,0 +1,910 @@
+{
+  "summary": {
+    "model": "microsoft/phi-2",
+    "n_samples": 100,
+    "exact_match_accuracy": 0.01,
+    "execution_accuracy": 0.06
+  },
+  "results": [
+    {
+      "db_id": "department_management",
+      "question": "How many heads of the departments are older than 56 ?",
+      "gold_sql": "SELECT count(*) FROM head WHERE age  >  56",
+      "predicted_sql": "SELECT query. First, we need to identify the heads of the departments who are older than 56. We can do this by using the WHERE clause in the SELECT statement. The SQL statement should look like this: SELECT head.name FROM head JOIN department ON head.head_ID = department.head_ID WHERE head.age > 56;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "List the name, born state and age of the heads of departments ordered by age.",
+      "gold_sql": "SELECT name ,  born_state ,  age FROM head ORDER BY age",
+      "predicted_sql": "select the name",
+      "execution_error": "no such column: the",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "List the creation year, name and budget of each department.",
+      "gold_sql": "SELECT creation ,  name ,  budget_in_billions FROM department",
+      "predicted_sql": "You can assume that the database is in a SQL Server environment. First, we need to create a table for the departments. CREATE TABLE department( Department_ID INT PRIMARY KEY, Name VARCHAR(255), Creation DATE, Ranking INT, Budget_in_Billions FLOAT, Num_Employees INT );",
+      "execution_error": "near \"You\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "What are the maximum and minimum budget of the departments?",
+      "gold_sql": "SELECT max(budget_in_billions) ,  min(budget_in_billions) FROM department",
+      "predicted_sql": "SELECT MAX(Budget_in_Billions) FROM department;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "What is the average number of employees of the departments whose rank is between 10 and 15?",
+      "gold_sql": "SELECT avg(num_employees) FROM department WHERE ranking BETWEEN 10 AND 15",
+      "predicted_sql": "SELECT AVG(Num_Employees) FROM department WHERE Department_ID IN ( SELECT department_ID FROM management WHERE temporary_acting = 'Y' AND head_ID IN ( SELECT head_ID FROM head WHERE born_state = 'California' AND age BETWEEN 30 AND 40 ) );",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "What are the names of the heads who are born outside the California state?",
+      "gold_sql": "SELECT name FROM head WHERE born_state != 'California'",
+      "predicted_sql": "select the names of these heads. We can do this by adding a SELECT statement to our query. Answer: The SQL query to find the names of the heads who are born outside the California state is: SELECT head.name FROM head JOIN department ON head.head_ID = department.head_ID WHERE department.born_state!= 'California';",
+      "execution_error": "near \"of\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "What are the distinct creation years of the departments managed by a secretary born in state 'Alabama'?",
+      "gold_sql": "SELECT DISTINCT T1.creation FROM department AS T1 JOIN management AS T2 ON T1.department_id  =  T2.department_id JOIN head AS T3 ON T2.head_id  =  T3.head_id WHERE T3.born_state  =  'Alabama'",
+      "predicted_sql": "SELECT DISTINCT department.Creation FROM department JOIN management ON department.Department_ID = management.department_ID JOIN head ON management.head_ID = head.head_ID WHERE head.born_state = 'Alabama';",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "department_management",
+      "question": "What are the names of the states where at least 3 heads were born?",
+      "gold_sql": "SELECT born_state FROM head GROUP BY born_state HAVING count(*)  >=  3",
+      "predicted_sql": "SELECT statement. First, we need to identify the department IDs where at least 3 heads were born. We can do this by using a subquery to count the number of heads born in each department. The SQL query for this step would be: SELECT department.Department_ID, COUNT(head.head_ID) AS Num_Heads FROM department JOIN head ON department.Department_ID = head.department_ID GROUP BY department.Department_ID HAVING COUNT(head.head_ID) >= 3;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "In which year were most departments established?",
+      "gold_sql": "SELECT creation FROM department GROUP BY creation ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "with the highest ranking. We can use the following SQL statement to achieve this: SELECT department.Department_ID, department.Name, department.Budget_in_Billions, department.Num_Employees FROM department ORDER BY department.Ranking DESC LIMIT 1;",
+      "execution_error": "near \"highest\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "Show the name and number of employees for the departments managed by heads whose temporary acting value is 'Yes'?",
+      "gold_sql": "SELECT T1.name ,  T1.num_employees FROM department AS T1 JOIN management AS T2 ON T1.department_id  =  T2.department_id WHERE T2.temporary_acting  =  'Yes'",
+      "predicted_sql": "SELECT statement. First, we need to filter the departments where the temporary acting value is 'Yes'. We can do this by using the WHERE clause in our SELECT statement. The WHERE clause should be: SELECT department.Name, department.Num_Employees FROM department JOIN management ON department.Department_ID = management.department_ID WHERE management.temporary_acting = 'Yes';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "How many acting statuses are there?",
+      "gold_sql": "SELECT count(DISTINCT temporary_acting) FROM management",
+      "predicted_sql": "SELECT statement. First, we need to find the number of acting statuses. We can do this by using the SQL SELECT statement with the WHERE clause to filter out the temporary acting statuses. The SQL statement would look like this: SELECT COUNT(*) FROM management WHERE temporary_acting = 'True';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "How many departments are led by heads who are not mentioned?",
+      "gold_sql": "SELECT count(*) FROM department WHERE department_id NOT IN (SELECT department_id FROM management);",
+      "predicted_sql": "SELECT COUNT(DISTINCT department.Department_ID) FROM department JOIN head ON department.Department_ID = head.head_ID WHERE head.head_ID IS NULL;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "What are the distinct ages of the heads who are acting?",
+      "gold_sql": "SELECT DISTINCT T1.age FROM management AS T2 JOIN head AS T1 ON T1.head_id  =  T2.head_id WHERE T2.temporary_acting  =  'Yes'",
+      "predicted_sql": "SELECT statement. First, we need to identify the heads who are acting. From the table'management', we can see that the 'temporary_acting' column is '1'. So, we need to select the 'head' where 'temporary_acting' is '1'. The SQL statement to select the heads who are acting is: SELECT head.name, head.born_state, head.age FROM head JOIN management ON head.head_ID = management.head_ID WHERE management.temporary_acting = '1';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "List the states where both the secretary of 'Treasury' department and the secretary of 'Homeland Security' were born.",
+      "gold_sql": "SELECT T3.born_state FROM department AS T1 JOIN management AS T2 ON T1.department_id  =  T2.department_id JOIN head AS T3 ON T2.head_id  =  T3.head_id WHERE T1.name  =  'Treasury' INTERSECT SELECT T3.born_state FROM department AS T1 JOIN management AS T2 ON T1.department_id  =  T2.department_id JOIN head AS T3 ON T2.head_id  =  T3.head_id WHERE T1.name  =  'Homeland Security'",
+      "predicted_sql": "select the department where the department_ID is equal to the department_ID of the 'Treasury' department. Next, we need to find the department where the secretary of 'Homeland Security' department is working. We can do this by writing a SQL query to select the department where the department_ID is equal to the department_ID of the 'Homeland Security' department. Now, we need to find the states where both the secretaries were born. We can do this by writing a SQL query to select the states where the head.born_state is equal to the head.born_state of the 'Treasury' department and the head.born_state is equal to the",
+      "execution_error": "near \"department_ID\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "Which department has more than 1 head at a time? List the id, name and the number of heads.",
+      "gold_sql": "SELECT T1.department_id ,  T1.name ,  count(*) FROM management AS T2 JOIN department AS T1 ON T1.department_id  =  T2.department_id GROUP BY T1.department_id HAVING count(*)  >  1",
+      "predicted_sql": "SELECT statement. First, we need to find the department that has more than one head. We can do this by using the GROUP BY clause in the SELECT statement. The SQL statement should look like this: SELECT department.Department_ID, department.Name, COUNT(head.head_ID) as Num_Heads FROM department JOIN management ON department.Department_ID = management.department_ID JOIN head ON department.Department_ID = head.department_ID GROUP BY department.Department_ID HAVING COUNT(head.head_ID) > 1;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "department_management",
+      "question": "Which head's name has the substring 'Ha'? List the id and name.",
+      "gold_sql": "SELECT head_id ,  name FROM head WHERE name LIKE '%Ha%'",
+      "predicted_sql": "SELECT statement. First, we need to identify the head's name that contains the substring 'Ha'. We can do this by using the LIKE operator in SQL. The SQL query should be: SELECT head.name FROM head WHERE head.name LIKE '%Ha%';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "How many farms are there?",
+      "gold_sql": "SELECT count(*) FROM farm",
+      "predicted_sql": "SELECT statement. First, we need to select all the farms from the database. This can be done using the SELECT statement with the farm table as the table to select from. The SELECT statement should look like this: SELECT * FROM farm;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Count the number of farms.",
+      "gold_sql": "SELECT count(*) FROM farm",
+      "predicted_sql": "select all the farms from the 'farm' table. Then, we need to count the number of farms. Answer: SELECT COUNT(*) FROM farm;",
+      "execution_error": "near \"table\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "List the total number of horses on farms in ascending order.",
+      "gold_sql": "SELECT Total_Horses FROM farm ORDER BY Total_Horses ASC",
+      "predicted_sql": "SELECT farm.Farm_ID, SUM(farm.Total_Horses) AS Total_Horses FROM farm JOIN farm_competition ON farm.Farm_ID = farm_competition.Farm_ID JOIN competition ON farm_competition.Host_city_ID = competition.Host_city_ID GROUP BY farm.Farm_ID ORDER BY Total_Horses",
+      "execution_error": "no such table: competition",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What is the total horses record for each farm, sorted ascending?",
+      "gold_sql": "SELECT Total_Horses FROM farm ORDER BY Total_Horses ASC",
+      "predicted_sql": "SELECT farm.Farm_ID, SUM(farm_competition.Total_Horses) AS Total_Horses FROM farm JOIN farm_competition ON farm.Farm_ID = farm_competition.Farm_ID JOIN competition_record ON farm_competition.Competition_ID = competition_",
+      "execution_error": "no such column: farm_competition.Total_Horses",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the hosts of competitions whose theme is not \"Aliens\"?",
+      "gold_sql": "SELECT Hosts FROM farm_competition WHERE Theme !=  'Aliens'",
+      "predicted_sql": "SELECT * FROM farm_competition WHERE Theme!= 'Aliens';",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Return the hosts of competitions for which the theme is not Aliens?",
+      "gold_sql": "SELECT Hosts FROM farm_competition WHERE Theme !=  'Aliens'",
+      "predicted_sql": "with the theme of Aliens. We can do this by using the WHERE clause in SQL. The SQL statement should look like this: SELECT Hosts FROM farm_competition WHERE Theme!= 'Aliens';",
+      "execution_error": "near \"theme\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the themes of farm competitions sorted by year in ascending order?",
+      "gold_sql": "SELECT Theme FROM farm_competition ORDER BY YEAR ASC",
+      "predicted_sql": "SELECT farm_competition.Theme, farm_competition.Year FROM farm_competition ORDER BY farm_competition.Year ASC;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Return the themes of farm competitions, sorted by year ascending.",
+      "gold_sql": "SELECT Theme FROM farm_competition ORDER BY YEAR ASC",
+      "predicted_sql": "select only the theme from the grouped results. Answer: SELECT farm_competition.Theme FROM farm_competition JOIN competition_record ON farm_competition.Competition_ID = competition_record.Competition_ID WHERE farm_competition.Host_city_ID!= city.Official_Name GROUP BY farm_competition.Year, farm_competition.Theme ORDER BY farm_competition",
+      "execution_error": "near \"theme\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What is the average number of working horses of farms with more than 5000 total number of horses?",
+      "gold_sql": "SELECT avg(Working_Horses) FROM farm WHERE Total_Horses  >  5000",
+      "predicted_sql": "Note: - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server. - The SQL statement should be written in a way that it can be executed by a SQL database server",
+      "execution_error": "near \"Note\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Give the average number of working horses on farms with more than 5000 total horses.",
+      "gold_sql": "SELECT avg(Working_Horses) FROM farm WHERE Total_Horses  >  5000",
+      "predicted_sql": "SELECT AVG(Working_Horses) FROM farm WHERE Total_Horses > 5000;",
+      "execution_error": null,
+      "exact_match": true,
+      "execution_match": true
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the maximum and minimum number of cows across all farms.",
+      "gold_sql": "SELECT max(Cows) ,  min(Cows) FROM farm",
+      "predicted_sql": "with the farm_id, competition_id, and the year of the competition. Next, we need to join the farm and competition_record tables on the farm_id and competition_id columns respectively. This will give us a table with the farm_id, competition_id, and the rank of the farm in the competition. Now, we need to filter the results to only include farms that have cows. We can do this by adding a WHERE clause to the query that filters on the cows column in the farm table. After filtering, we need to group the results by the farm_id and calculate the minimum and maximum cows across all farms. We can do this by",
+      "execution_error": "near \"farm_id\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Return the maximum and minimum number of cows across all farms.",
+      "gold_sql": "SELECT max(Cows) ,  min(Cows) FROM farm",
+      "predicted_sql": "SELECT MAX(COUNT(Cows)) AS max_cows, MIN(COUNT(Cows)) AS min_cows FROM farm_competition JOIN farm ON farm_competition.Farm_ID = farm.Farm_ID JOIN city ON farm_competition.Host_city_ID = city.City_ID WHERE Farm.Cows IS NOT NULL GROUP BY Farm.Farm",
+      "execution_error": "misuse of aggregate function COUNT()",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "How many different statuses do cities have?",
+      "gold_sql": "SELECT count(DISTINCT Status) FROM city",
+      "predicted_sql": "SELECT DISTINCT statement on the Status column of the city table. The SQL statement would be: SELECT DISTINCT Status FROM city;",
+      "execution_error": "near \"on\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Count the number of different statuses.",
+      "gold_sql": "SELECT count(DISTINCT Status) FROM city",
+      "predicted_sql": "with the given schema. First, we need to identify the unique status values in the city table. We can do this by using the DISTINCT keyword in SQL. The SQL statement would look like this: SELECT DISTINCT Status FROM city;",
+      "execution_error": "near \"given\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "List official names of cities in descending order of population.",
+      "gold_sql": "SELECT Official_Name FROM city ORDER BY Population DESC",
+      "predicted_sql": "with the official name of the city and the total number of horses, cattle, oxen, bulls, cows, pigs, and sheep and goats on the farm. Next, we need to join the farm_competition and competition_record tables using the farm_competition.Competition_ID as the foreign key. This will give us a table with the official name of the city, the number of horses, cattle, oxen, bulls, cows, pigs, and sheep and goats on the farm, and the rank of the farm in the competition. Finally, we need to order the results by the population of the city in descending order. This will give us the official names of the cities",
+      "execution_error": "near \"official\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the official names of cities, ordered descending by population?",
+      "gold_sql": "SELECT Official_Name FROM city ORDER BY Population DESC",
+      "predicted_sql": "with the farm_competition table using the city.City_ID as the foreign key and the farm_competition.Host_city_ID as the join key. We will then join the farm table with the competition_record table using the farm.Farm_ID as the foreign key and the competition_record.Farm_ID as the join key. Next, we will order the joined table by the population column in descending order. This will give us a table with the official names of cities, ordered by population. Finally, we will select only the official names of cities from the ordered table. Answer: The SQL query to solve the puzzle is: ``` SELECT city.Official_Name FROM city",
+      "execution_error": "near \"farm_competition\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "List the official name and status of the city with the largest population.",
+      "gold_sql": "SELECT Official_Name ,  Status FROM city ORDER BY Population DESC LIMIT 1",
+      "predicted_sql": "with the largest population. We can do this by using the SELECT statement with the MAX function. The SQL statement would look like this: SELECT City.Official_Name, City.Status FROM City WHERE City.Population = (SELECT MAX(Population) FROM City);",
+      "execution_error": "near \"largest\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What is the official name and status of the city with the most residents?",
+      "gold_sql": "SELECT Official_Name ,  Status FROM city ORDER BY Population DESC LIMIT 1",
+      "predicted_sql": "with the most residents. We can do this by using the SELECT statement with the MAX function. SELECT City_ID, Official_Name, Status, Area_km_2, Population, Census_Ranking FROM city WHERE Population = (SELECT MAX(Population) FROM city);",
+      "execution_error": "near \"most\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Show the years and the official names of the host cities of competitions.",
+      "gold_sql": "SELECT T2.Year ,  T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID",
+      "predicted_sql": "SELECT city.Official_Name, farm_competition.Year FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID JOIN farm ON farm_competition.Farm_ID = farm.Farm_ID",
+      "execution_error": "no such column: farm_competition.Farm_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Give the years and official names of the cities of each competition.",
+      "gold_sql": "SELECT T2.Year ,  T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID",
+      "predicted_sql": "with a status of \"active\". Then, we need to join the cities table with the competition_record table on the City_ID column to get the official names of the cities. Finally, we need to filter the results to only include cities that hosted a competition in the given years. Answer: The SQL query will look like this: SELECT city.Official_Name, farm_competition.Year FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID JOIN competition_record",
+      "execution_error": "near \"status\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Show the official names of the cities that have hosted more than one competition.",
+      "gold_sql": "SELECT T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID GROUP BY T2.Host_city_ID HAVING COUNT(*)  >  1",
+      "predicted_sql": "SELECT City.Official_Name FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID GROUP BY City.City_ID HAVING COUNT(farm_competition.Competition_ID) > 1",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the official names of cities that have hosted more than one competition?",
+      "gold_sql": "SELECT T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID GROUP BY T2.Host_city_ID HAVING COUNT(*)  >  1",
+      "predicted_sql": "SELECT city.Official_Name FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID JOIN farm ON farm_competition.Farm_ID = farm.Farm_ID GROUP BY city.City_ID HAVING COUNT(farm_competition.Competition_ID) > 1",
+      "execution_error": "no such column: farm_competition.Farm_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Show the status of the city that has hosted the greatest number of competitions.",
+      "gold_sql": "SELECT T1.Status FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID GROUP BY T2.Host_city_ID ORDER BY COUNT(*) DESC LIMIT 1",
+      "predicted_sql": "select the city with the highest number of competitions hosted. Answer: SELECT City.Official_Name, City.Status FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID GROUP BY City.City_ID ORDER BY COUNT(farm_competition.Competition_ID) DESC LIMIT 1;",
+      "execution_error": "near \"with\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What is the status of the city that has hosted the most competitions?",
+      "gold_sql": "SELECT T1.Status FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID GROUP BY T2.Host_city_ID ORDER BY COUNT(*) DESC LIMIT 1",
+      "predicted_sql": "SELECT statement. First, we need to find the city that has hosted the most competitions. We can do this by using the GROUP BY clause in the SELECT statement. Next, we need to count the number of competitions hosted by each city. We can do this by using the COUNT function in the SELECT statement. Finally, we need to order the cities by the number of competitions hosted in descending order. We can do this by using the ORDER BY clause in the SELECT statement. Answer: The SQL query to find the status of the city that has hosted the most competitions is: SELECT city.Official_Name, COUNT(farm_competition.Competition_ID) AS Total_Competitions FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID GROUP BY city.Official_",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Please show the themes of competitions with host cities having populations larger than 1000.",
+      "gold_sql": "SELECT T2.Theme FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID WHERE T1.Population  >  1000",
+      "predicted_sql": "SELECT City_ID, Official_Name, Status, Area_km_2, Population, Census_Ranking FROM city WHERE Population > 1000;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the themes of competitions that have corresponding host cities with more than 1000 residents?",
+      "gold_sql": "SELECT T2.Theme FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID WHERE T1.Population  >  1000",
+      "predicted_sql": "with host cities with more than 1000 residents. - There are multiple competitions with host cities with more than 1000 residents. - There are no farms with more than 1000 residents. First, we need to filter the cities based on their population. We can use the SQL WHERE clause to do this. Next, we need to join the cities and farm_competition tables on the host_city_ID column. This will give us a list of competitions that have corresponding host cities with more than 1000 residents. Then, we need to join the farm_competition and competition_record tables on the farm_competition.Competition_ID column. This will give us the competition records for these competitions. Finally, we need to filter the competition records based on the farm_id and rank. We can use the SQL WHERE clause to do this",
+      "execution_error": "near \"cities\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Please show the different statuses of cities and the average population of cities with each status.",
+      "gold_sql": "SELECT Status ,  avg(Population) FROM city GROUP BY Status",
+      "predicted_sql": "with a status of 'Active'. Next, we need to group the results by city status and calculate the average population for each group. Finally, we need to order the results by average population in descending order. Answer: ```SQL SELECT city.Official_Name, AVG(city.Population) AS Average_Population FROM city JOIN farm ON city.City_ID = farm.Farm_ID JOIN farm_competition ON farm.Farm_ID = farm_competition.Farm_ID WHERE farm_competition.Host_city_ID = city.City_ID AND city.",
+      "execution_error": "near \"status\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the statuses and average populations of each city?",
+      "gold_sql": "SELECT Status ,  avg(Population) FROM city GROUP BY Status",
+      "predicted_sql": "with the status \"active\". We can do this by using the WHERE clause in SQL. Next, we need to find the average population of each city. We can do this by using the AVG function in SQL. Finally, we need to combine the results from the two steps into one SQL statement. Answer: The SQL statement is: SELECT city.Official_Name, AVG(city.Population) AS Average_Population FROM city JOIN farm ON city.City_ID = farm.Farm_ID WHERE farm.Year = 2020 GROUP BY city.City_ID HAVING farm.Year = 2020 AND farm.Status = 'active';",
+      "execution_error": "near \"status\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Please show the different statuses, ordered by the number of cities that have each.",
+      "gold_sql": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) ASC",
+      "predicted_sql": "SELECT status, COUNT(city.City_ID) AS num_cities FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID JOIN farm ON farm_competition.Farm_ID = farm.Farm_ID GROUP BY status",
+      "execution_error": "no such column: farm_competition.Farm_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Return the different statuses of cities, ascending by frequency.",
+      "gold_sql": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) ASC",
+      "predicted_sql": "SELECT City.Official_Name, COUNT(*) AS Frequency FROM city JOIN farm ON city.City_ID = farm.Farm_ID JOIN farm_competition ON farm.Farm_ID = farm_competition.Farm_ID GROUP BY City.Official_Name ORDER BY Frequency ASC",
+      "execution_error": "no such column: farm_competition.Farm_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "List the most common type of Status across cities.",
+      "gold_sql": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) DESC LIMIT 1",
+      "predicted_sql": "with city name, status, and the total number of farms in each city. Next, we need to join this table with the farm_competition table using the common field 'City_ID'. This will give us a table with city name, status, the number of farm competitions held in each city, and the number of farms participating in each competition. Then, we need to join this table with the competition_record table using the common field 'Competition_ID'. This will give us a table with city name, status, the number of farms participating in each competition, and the rank of each farm in each competition",
+      "execution_error": "near \"name\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What is the most common status across all cities?",
+      "gold_sql": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) DESC LIMIT 1",
+      "predicted_sql": "select the status with the highest count. Answer: The SQL query to find the most common status across all cities is: ``` SELECT status, COUNT(*) as count FROM ( SELECT city.City_ID, city.Official_Name, city.Status FROM city JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID JOIN farm ON",
+      "execution_error": "near \"with\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "List the official names of cities that have not held any competition.",
+      "gold_sql": "SELECT Official_Name FROM city WHERE City_ID NOT IN (SELECT Host_city_ID FROM farm_competition)",
+      "predicted_sql": "SELECT City.Official_Name FROM City JOIN Farm ON City.City_ID = Farm.City_ID WHERE Farm.Competition_ID IS NULL",
+      "execution_error": "no such column: Farm.Competition_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the official names of cities that have not hosted a farm competition?",
+      "gold_sql": "SELECT Official_Name FROM city WHERE City_ID NOT IN (SELECT Host_city_ID FROM farm_competition)",
+      "predicted_sql": "SELECT statement. First, we need to identify the cities that have not hosted a farm competition. We can do this by using a subquery to select the cities that do not have a farm competition record. Next, we need to select the official names of these cities. We can do this by joining the city table with the farm_competition table using the city.City_ID as the foreign key. Finally, we need to select the official names of these cities. We can do this by joining the city table with the farm_competition table using the city.City_ID as the foreign key. Answer: SELECT City.Official_Name FROM city LEFT JOIN farm_competition ON city.City_ID = farm_competition.Host_city_ID WHERE farm_competition.Competition_ID IS NULL;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Show the status shared by cities with population bigger than 1500 and smaller than 500.",
+      "gold_sql": "SELECT Status FROM city WHERE Population  >  1500 INTERSECT SELECT Status FROM city WHERE Population  <  500",
+      "predicted_sql": "SELECT City_ID FROM city WHERE Population > 1500 AND Population < 500;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Which statuses correspond to both cities that have a population over 1500 and cities that have a population lower than 500?",
+      "gold_sql": "SELECT Status FROM city WHERE Population  >  1500 INTERSECT SELECT Status FROM city WHERE Population  <  500",
+      "predicted_sql": "SELECT city.Official_Name, city.Status FROM city WHERE city.Population > 1500 AND city.Population < 500",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Find the official names of cities with population bigger than 1500 or smaller than 500.",
+      "gold_sql": "SELECT Official_Name FROM city WHERE Population  >  1500 OR Population  <  500",
+      "predicted_sql": "SELECT statement. First, we need to filter the cities based on their population. We use the WHERE clause to filter the cities. SELECT City_ID, Official_Name FROM city WHERE Population > 1500 OR Population < 500;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the official names of cities that have population over 1500 or less than 500?",
+      "gold_sql": "SELECT Official_Name FROM city WHERE Population  >  1500 OR Population  <  500",
+      "predicted_sql": "SELECT statement. First, we need to filter the cities based on their population. We can do this by using the WHERE clause in the SELECT statement. The WHERE clause will look like this: SELECT Official_Name FROM city WHERE Population > 1500 OR Population < 500. This will return the official names of cities that have a population over 1500 or less than 500. Answer: The official names of cities that have population over 1500 or less than 500 are the results of the SELECT statement.",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "Show the census ranking of cities whose status are not \"Village\".",
+      "gold_sql": "SELECT Census_Ranking FROM city WHERE Status !=  \"Village\"",
+      "predicted_sql": "with status not \"Village\" from the city table. Filter the cities that have a status not \"Village\" from the city table. Sort the filtered cities by their census ranking in ascending order. The final result will be the list of cities with their census ranking, sorted by their ranking. Answer: SELECT City.Official_Name, City.Census_Ranking FROM city WHERE City.Status!= 'Village' ORDER BY City.Census_Ranking ASC;",
+      "execution_error": "near \"not\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "farm",
+      "question": "What are the census rankings of cities that do not have the status \"Village\"?",
+      "gold_sql": "SELECT Census_Ranking FROM city WHERE Status !=  \"Village\"",
+      "predicted_sql": "SELECT City.Official_Name, City.Census_Ranking FROM city WHERE City.Status!= 'Village';",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "which course has most number of registered students?",
+      "gold_sql": "SELECT T1.course_name FROM courses AS T1 JOIN student_course_registrations AS T2 ON T1.course_id = T2.course_Id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "SELECT statement. First, we need to join the relevant tables to get the total number of registered students for each course. We can use the JOIN clause to join the Students, Courses, and Student_Course_Registrations tables. Then, we can use the GROUP BY clause to group the results by course_id. Finally, we can use the HAVING clause to filter the results to only show courses with more than one registered student. The SQL statement would look like this: ``` SELECT Courses.course_name, COUNT(Student_Course_Registrations.student_id) AS num_students FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Courses ON Student_Course_Registrations.",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What is the name of the course with the most registered students?",
+      "gold_sql": "SELECT T1.course_name FROM courses AS T1 JOIN student_course_registrations AS T2 ON T1.course_id = T2.course_Id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "with the most registered students. We can do this by using the SQL statement: SELECT course_name, COUNT(student_id) AS student_count FROM Student_Course_Registrations GROUP BY course_name ORDER BY student_count DESC LIMIT 1;",
+      "execution_error": "near \"most\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "what is id of students who registered some courses but the least number of courses in these students?",
+      "gold_sql": "SELECT student_id FROM student_course_registrations GROUP BY student_id ORDER BY count(*) LIMIT 1",
+      "predicted_sql": "with the Student_Course_Registrations table using the student_id as the common key. Next, we need to find out the students who have registered the least number of courses. We can do this by grouping the students by their student_id and then using the aggregate function MIN to find the minimum number of courses registered by each student. Finally, we need to filter the students who have registered the least number of courses. We can do this by joining the result of step 2 with the Students table using the student_id as the common key. Answer: The SQL statement to find the student who registered the least number of courses is: SELECT Students.student_id FR",
+      "execution_error": "near \"Student_Course_Registrations\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the ids of the students who registered for some courses but had the least number of courses for all students?",
+      "gold_sql": "SELECT student_id FROM student_course_registrations GROUP BY student_id ORDER BY count(*) LIMIT 1",
+      "predicted_sql": "SELECT statement. First, we need to find the students who have registered for some courses. We can do this by joining the Students and Student_Course_Registrations tables using the student_id as the common key. Next, we need to find the students who have the least number of courses. We can do this by joining the Students and Student_Course_Registrations tables again, but this time we will group the students by their student_id and count the number of courses they have registered for. Finally, we need to filter the results to only include students who have registered for some courses. We can do this by joining the Students and Student_Course_Registrations tables one more time, but this time we will only include students who have registered for at least one course. Answer: The SQL statement to find the ids of the students who registered for some courses",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "what are the first name and last name of all candidates?",
+      "gold_sql": "SELECT T2.first_name ,  T2.last_name FROM candidates AS T1 JOIN people AS T2 ON T1.candidate_id = T2.person_id",
+      "predicted_sql": "with the following columns: person_id (primary key), first_name, middle_name, last_name, cell_mobile_number, email_address, login_name, password. Create a table for Addresses with the following columns: address_id (primary key), line_1, line_2, city, zip_postcode, state_province_county, country. Create a table for Students with the following columns: student_id (primary key), student_details. Create a table for Courses with the following columns: course_id (primary key), course_name, course_description, other_details. Create a table for People_Addresses with the following columns: person",
+      "execution_error": "near \"following\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the first and last names of all the candidates?",
+      "gold_sql": "SELECT T2.first_name ,  T2.last_name FROM candidates AS T1 JOIN people AS T2 ON T1.candidate_id = T2.person_id",
+      "predicted_sql": "select the first and last names of all the candidates. Execute the SQL query to retrieve the first and last names of all the candidates. Answer: The SQL query to select the first and last names of all the candidates is: SELECT first_name, last_name FROM Candidates;",
+      "execution_error": "near \"and\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "List the id of students who never attends courses?",
+      "gold_sql": "SELECT student_id FROM students WHERE student_id NOT IN (SELECT student_id FROM student_course_attendance)",
+      "predicted_sql": "Note: The database is a relational database. The database schema is as follows: Addresses(address_id [PK], line_1, line_2, city, zip_postcode, state_province_county, country) People(person_id [PK], first_name, middle_name, last_name, cell_mobile_number, email_address, login_name, password) Students(student_id [PK], student_details) Courses(course_id [PK], course_name, course_description, other_details) People_Addresses(person_address_id [PK], person_id, address_id, date_from, date_to) Student_Course_Registrations(student_id [PK], course_id, registration_date) Student_Course_Attendance(student_id [PK], course_id,",
+      "execution_error": "near \"Note\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the  ids of every student who has never attended a course?",
+      "gold_sql": "SELECT student_id FROM students WHERE student_id NOT IN (SELECT student_id FROM student_course_attendance)",
+      "predicted_sql": "SELECT statement. First, we need to identify the students who have never attended a course. This can be done by using the Student_Course_Attendance table. We can use the WHERE clause to filter out the students who have not attended any course. Next, we need to join the Students table with the Student_Course_Attendance table to get the student_id of the students who have never attended a course. Finally, we need to join the Students table with the People_Addresses table to get the person_id of the students who have never attended a course. Answer: SELECT Students.student_id FROM Students JOIN Student_Course_Attendance ON Students.student_id = Student_Course_Attendance.student_id WHERE Student_Course_Attendance.student_id IS NULL JOIN",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "List the id of students who attended some courses?",
+      "gold_sql": "SELECT student_id FROM student_course_attendance",
+      "predicted_sql": "SELECT statement. First, we need to identify the tables that contain the data we need. From the schema, we can see that we need the Students, Student_Course_Registrations, and Student_Course_Attendance tables. Next, we need to join these tables together. We can do this by using the JOIN keyword. We will join the Students table with the Student_Course_Registrations table on the student_id column, and then join the result with the Student_Course_Attendance table on the student_id column. After joining the tables, we need to filter the results to only include students who attended some courses. We can do this by using the WHERE clause. We will filter the results by selecting only those rows where the student_id column is not null. Finally, we need to select the student_id column from the result of the",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the ids of all students who have attended at least one course?",
+      "gold_sql": "SELECT student_id FROM student_course_attendance",
+      "predicted_sql": "select the student_id from the filtered table to get the ids of all students who",
+      "execution_error": "near \"table\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the ids of all students for courses and what are the names of those courses?",
+      "gold_sql": "SELECT T1.student_id ,  T2.course_name FROM student_course_registrations AS T1 JOIN courses AS T2 ON T1.course_id = T2.course_id",
+      "predicted_sql": "SELECT course_name, COUNT(student_id) AS student_count FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Courses ON Student_Course_Registrations.course_id = Courses.course_id GROUP BY course_name ORDER BY student_count DESC;",
+      "execution_error": "ambiguous column name: student_id",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What is detail of the student who most recently registered course?",
+      "gold_sql": "SELECT T2.student_details FROM student_course_registrations AS T1 JOIN students AS T2 ON T1.student_id = T2.student_id ORDER BY T1.registration_date DESC LIMIT 1",
+      "predicted_sql": "with the most recent registration date. First, we need to select all the student_course_registrations from the Students table. Then, we need to order these records by the registration_date column in descending order. Finally, we need to select the first record from the ordered list. Answer: The SQL statement is: SELECT * FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Courses ON Student_Course_Registrations.course_id = Courses.course_id ORDER BY Student_Course_Registrations.registration_date DESC LIMIT 1;",
+      "execution_error": "near \"most\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What details do we have on the students who registered for courses most recently?",
+      "gold_sql": "SELECT T2.student_details FROM student_course_registrations AS T1 JOIN students AS T2 ON T1.student_id = T2.student_id ORDER BY T1.registration_date DESC LIMIT 1",
+      "predicted_sql": "select the student_id column from the resulting table to get the IDs of the students who registered for the most recent course. Answer: The SQL statement to get the details on the students who registered for courses most recently is: SELECT Student_Course_Registrations.student_id FROM Student_Course_Registrations ORDER BY Student_Course_Registrations.registration_date DESC LIMIT 1;",
+      "execution_error": "near \"column\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "How many students attend course English?",
+      "gold_sql": "SELECT count(*) FROM courses AS T1 JOIN student_course_attendance AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = \"English\"",
+      "predicted_sql": "SELECT statement to retrieve data from the database. First, we need to write a SQL statement to retrieve all the students who have registered for the English course. The SQL statement to retrieve all students who have registered for the English course would be: SELECT Students.student_id FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Courses ON Student_Course_Registrations.course_id = Courses.course_id WHERE Courses.course_name = 'English';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "How many students are attending English courses?",
+      "gold_sql": "SELECT count(*) FROM courses AS T1 JOIN student_course_attendance AS T2 ON T1.course_id = T2.course_id WHERE T1.course_name = \"English\"",
+      "predicted_sql": "SELECT statement. First, we need to identify the students who are attending English courses. We can do this by joining the Students and Courses tables on the course_id column. Then, we need to filter the results to only include students who are attending English courses. We can do this by adding a WHERE clause to the SELECT statement. Finally, we need to count the number of students who meet the criteria. We can do this by adding a COUNT(*) function to the SELECT statement. Answer: SELECT COUNT(*) FROM Students JOIN Courses ON Students.course_id = Courses.course_id WHERE Courses.course_name = 'English';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "How many courses do the student whose id is 171 attend?",
+      "gold_sql": "SELECT count(*) FROM courses AS T1 JOIN student_course_attendance AS T2 ON T1.course_id = T2.course_id WHERE T2.student_id = 171",
+      "predicted_sql": "SELECT statement that selects all the records from the Students table where the student_id is 171. Next, we need to find all the courses that this student has registered for. We can do this by writing a SELECT statement that selects all the records from the Student_Course_Registrations table where the student_id is 171. Finally, we need to find the number of courses that this student has registered for. We can do this by writing a SELECT statement that selects the COUNT(course_id) from the Student_Course_Registrations table where the student_id is 171. Answer: The SQL statement to solve this puzzle is: SELECT COUNT(course_id) FROM Student_Course_Registrations WHERE student_id = 171;",
+      "execution_error": "near \"selects\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "How many courses does the student with id 171 actually attend?",
+      "gold_sql": "SELECT count(*) FROM courses AS T1 JOIN student_course_attendance AS T2 ON T1.course_id = T2.course_id WHERE T2.student_id = 171",
+      "predicted_sql": "Note: The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table. The student's details are stored in the Students table",
+      "execution_error": "near \"Note\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "Find id of the candidate whose email is stanley.monahan@example.org?",
+      "gold_sql": "SELECT T2.candidate_id FROM people AS T1 JOIN candidates AS T2 ON T1.person_id = T2.candidate_id WHERE T1.email_address = \"stanley.monahan@example.org\"",
+      "predicted_sql": "SELECT * FROM Candidates WHERE email_address ='stanley.monahan@example.org';",
+      "execution_error": "no such column: email_address",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What is the id of the candidate whose email is stanley.monahan@example.org?",
+      "gold_sql": "SELECT T2.candidate_id FROM people AS T1 JOIN candidates AS T2 ON T1.person_id = T2.candidate_id WHERE T1.email_address = \"stanley.monahan@example.org\"",
+      "predicted_sql": "SELECT * FROM People WHERE email_address ='stanley.monahan@example.org';",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "Find id of the candidate who most recently accessed the course?",
+      "gold_sql": "SELECT candidate_id FROM candidate_assessments ORDER BY assessment_date DESC LIMIT 1",
+      "predicted_sql": "SELECT People.person_id FROM People JOIN People_Addresses ON People.person_id = People_Addresses.person_id JOIN Students ON People_Addresses.person_id = Students.student_id JOIN Courses ON Students.student_id = Courses.student_id JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Student_Course_Attendance ON Student_Course_Registrations.student_id = Student_Course_Attendance.student_id",
+      "execution_error": "no such column: Courses.student_id",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What is the id of the candidate who most recently accessed the course?",
+      "gold_sql": "SELECT candidate_id FROM candidate_assessments ORDER BY assessment_date DESC LIMIT 1",
+      "predicted_sql": "SELECT c.candidate_id, MAX(a.registration_date) AS latest_registration_date FROM Students s JOIN Student_Course_Registrations scr ON s.student_id = scr.student_id JOIN Student_Course_Attendance ac ON scr.course_id = ac.course_id JOIN Candidates c ON ac.candidate_id = c.candidate_id GROUP BY c.candidate_id ORDER BY latest_registration_date DESC LIMIT 1;",
+      "execution_error": "no such column: a.registration_date",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What is detail of the student who registered the most number of courses?",
+      "gold_sql": "SELECT T1.student_details FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "with the highest count in the Student_Course_Registrations table. Next, we need to write a SQL query that will return the student_id with the highest count. We can use the COUNT function to count the number of registrations for each student. The SQL query will look something like this: SELECT Student_Course_Registrations.student_id, COUNT(Student_Course_Registrations.student_id) AS registration_count FROM Student_Course_Registrations GROUP BY Student_Course_Registrations.student_id ORDER BY registration_count DESC LIMIT 1;",
+      "execution_error": "near \"highest\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the details of the student who registered for the most number of courses?",
+      "gold_sql": "SELECT T1.student_details FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "SELECT s.student_details FROM Students s JOIN Student_Course_Registrations scr ON s.student_id = scr.student_id JOIN Courses c ON scr.course_id = c.course_id GROUP BY s.student_id ORDER BY COUNT(*) DESC LIMIT 1;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "List the id of students who registered some courses and the number of their registered courses?",
+      "gold_sql": "SELECT T1.student_id ,  count(*) FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id",
+      "predicted_sql": "SELECT statement. First, we need to join the Students, People_Addresses, and Student_Course_Registrations tables. We will use the STUDENTS.student_id as the common key. Next, we need to filter the results to only include students who have registered at least one course. We will use the COUNT(*) function to count the number of courses each student has registered. Finally, we need to order the results by the number of courses in descending order. Answer: SELECT Students.student_id, COUNT(Student_Course_Registrations.student_id) AS NumberOfCourses FROM Students JOIN People_Addresses ON Students.student_id = People_Addresses.person_id JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "For every student who is registered for some course, how many courses are they registered for?",
+      "gold_sql": "SELECT T1.student_id ,  count(*) FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id",
+      "predicted_sql": "SELECT Students.student_id, COUNT(Student_Course_Registrations.course_id) AS NumberOfCourses FROM Students JOIN People_Addresses ON Students.student_id = People_Addresses.person_id JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id GROUP BY Students.student_id;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "How many registed students do each course have? List course name and the number of their registered students?",
+      "gold_sql": "SELECT T3.course_name ,  count(*) FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id JOIN courses AS T3 ON T2.course_id = T3.course_id GROUP BY T2.course_id",
+      "predicted_sql": "SELECT statement. First, we need to join all the tables together using the Foreign Keys. Then, we need to filter the results to only include the courses that have at least one registered student. Next, we need to group the results by course name and count the number of students in each group. Finally, we need to return the course name and the number of registered students for each course. Answer: The SQL statement is: SELECT Courses.course_name, COUNT(Student_Course_Registrations.student_id) AS number_of_students FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Courses ON Student_Course_Registrations.course_id = Courses.course_id GROUP BY Cour",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "For each course id, how many students are registered and what are the course names?",
+      "gold_sql": "SELECT T3.course_name ,  count(*) FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id JOIN courses AS T3 ON T2.course_id = T3.course_id GROUP BY T2.course_id",
+      "predicted_sql": "SELECT statement to retrieve data from the database. - You can use the SQL JOIN statement to combine data from multiple tables. - You can use the SQL COUNT function to count the number of rows in a table. - You can use the SQL GROUP BY statement to group data by a specific column. - You can use the SQL ORDER BY statement to sort data in ascending or descending order. - You can use the SQL LIMIT statement to limit the number of rows returned by a query. First, we need to join the Students, People_Addresses, and Student_Course_Registrations tables using the student_id column as the common key. This will give us a table that contains the student_id, student_name, and course_id for each student. Next, we need to join the Students, People_Addresses, and Student_Course_Attendance",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "Find id of candidates whose assessment code is \"Pass\"?",
+      "gold_sql": "SELECT candidate_id FROM candidate_assessments WHERE asessment_outcome_code = \"Pass\"",
+      "predicted_sql": "SELECT statement. First, we need to identify the candidates whose assessment code is \"Pass\". We can do this by using the WHERE clause in the SELECT statement. The SQL statement should look like this: SELECT candidate_id FROM Candidate_Assessments WHERE assessment_outcome_code = 'Pass';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the ids of the candidates that have an outcome code of Pass?",
+      "gold_sql": "SELECT candidate_id FROM candidate_assessments WHERE asessment_outcome_code = \"Pass\"",
+      "predicted_sql": "select all the candidate_assessments where the assessment_outcome_code is equal to 'Pass'. Then, we need to select the candidate_id from these selected candidate_assessments. Answer: The SQL statement is: SELECT candidate_id FROM Candidate_Assessments WHERE assessment_outcome_code = 'Pass';",
+      "execution_error": "near \"assessment_outcome_code\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "Find the cell mobile number of the candidates whose assessment code is \"Fail\"?",
+      "gold_sql": "SELECT T3.cell_mobile_number FROM candidates AS T1 JOIN candidate_assessments AS T2 ON T1.candidate_id = T2.candidate_id JOIN people AS T3 ON T1.candidate_id = T3.person_id WHERE T2.asessment_outcome_code = \"Fail\"",
+      "predicted_sql": "SELECT cell_mobile_number FROM Candidate_Assessments WHERE assessment_outcome_code = 'Fail';",
+      "execution_error": "no such column: cell_mobile_number",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the cell phone numbers of the candidates that received an assessment code of \"Fail\"?",
+      "gold_sql": "SELECT T3.cell_mobile_number FROM candidates AS T1 JOIN candidate_assessments AS T2 ON T1.candidate_id = T2.candidate_id JOIN people AS T3 ON T1.candidate_id = T3.person_id WHERE T2.asessment_outcome_code = \"Fail\"",
+      "predicted_sql": "SELECT candidate_id FROM Candidate_Assessments WHERE assessment_outcome_code = 'Fail';",
+      "execution_error": "no such column: assessment_outcome_code",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the id of students who registered course 301?",
+      "gold_sql": "SELECT student_id FROM student_course_attendance WHERE course_id  =  301",
+      "predicted_sql": "SELECT Students.student_id FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Courses ON Student_Course_Registrations.course_id = Courses.course_id WHERE Courses.course_id = 301;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the ids of the students who registered for course 301?",
+      "gold_sql": "SELECT student_id FROM student_course_attendance WHERE course_id  =  301",
+      "predicted_sql": "SELECT statement. First, we need to identify the table that contains the course information. This is the Courses table. Next, we need to identify the table that contains the student information. This is the Students table. Then, we need to identify the table that contains the student-course registration information. This is the Student_Course_Registrations table. Finally, we need to identify the table that contains the student-course attendance information. This is the Student_Course_Attendance table. Now, we need to combine the information from the above steps to form the SQL query. The SQL query should look like this: SELECT Students.student_id FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id JOIN Courses ON Student_Course_",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What is the id of the student who most recently registered course 301?",
+      "gold_sql": "SELECT student_id FROM student_course_attendance WHERE course_id = 301 ORDER BY date_of_attendance DESC LIMIT 1",
+      "predicted_sql": "select the student with the most recent registration date. Answer: The SQL statement is: SELECT Students.student_id FROM Students JOIN Student_Course_Registrations ON Students.student_id = Student_Course_Registrations.student_id WHERE Student_Course_Registrations.course_id = 301 ORDER BY Student_Course_Registrations.registration_date DESC LIMIT 1;",
+      "execution_error": "near \"with\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the ids of the students who registered for course 301 most recently?",
+      "gold_sql": "SELECT student_id FROM student_course_attendance WHERE course_id = 301 ORDER BY date_of_attendance DESC LIMIT 1",
+      "predicted_sql": "with the following tables: Addresses(address_id [PK], line_1, line_2, city, zip_postcode, state_province_county, country) People(person_id [PK], first_name, middle_name, last_name, cell_mobile_number, email_address, login_name, password) Students(student_id [PK], student_details) Courses(course_id [PK], course_name, course_description, other_details) People_Addresses(person_address_id [PK], person_id, address_id, date_from, date_to) Student_Course_Registrations(student_id [PK], course_id, registration_date) Student_Course_Attendance(student_id [PK], course_id, date_of_att",
+      "execution_error": "near \"following\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "Find distinct cities of addresses of people?",
+      "gold_sql": "SELECT DISTINCT T1.city FROM addresses AS T1 JOIN people_addresses AS T2 ON T1.address_id = T2.address_id",
+      "predicted_sql": "SELECT DISTINCT city FROM Addresses WHERE People.person_id IN (SELECT person_id FROM People_Addresses WHERE address_id IN (SELECT address_id FROM Addresses))",
+      "execution_error": "no such column: People.person_id",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the different cities where people live?",
+      "gold_sql": "SELECT DISTINCT T1.city FROM addresses AS T1 JOIN people_addresses AS T2 ON T1.address_id = T2.address_id",
+      "predicted_sql": "select all the distinct cities from the 'Addresses' table. We can do this using the DISTINCT keyword. The SQL statement would look like this: SELECT DISTINCT city FROM Addresses;",
+      "execution_error": "near \"distinct\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "Find distinct cities of address of students?",
+      "gold_sql": "SELECT DISTINCT T1.city FROM addresses AS T1 JOIN people_addresses AS T2 ON T1.address_id = T2.address_id JOIN students AS T3 ON T2.person_id = T3.student_id",
+      "predicted_sql": "with the People_Addresses table using the common field 'person_id'. This will give us a table that contains the student's address. Next, we need to join this table with the Addresses table using the common field 'address_id'. This will give us a table that contains the city of the student's address. Finally, we need to select the distinct cities from this table. Answer: SELECT DISTINCT Addresses.city FROM Students JOIN People_Addresses ON Students.person_id = People_Addresses.person_id JOIN Addresses ON People_Addresses.address_id = Addresses.address_id;",
+      "execution_error": "near \"People_Addresses\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the different cities where students live?",
+      "gold_sql": "SELECT DISTINCT T1.city FROM addresses AS T1 JOIN people_addresses AS T2 ON T1.address_id = T2.address_id JOIN students AS T3 ON T2.person_id = T3.student_id",
+      "predicted_sql": "SELECT column_name FROM table_name WHERE condition;",
+      "execution_error": "no such table: table_name",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "List the names of courses in alphabetical order?",
+      "gold_sql": "SELECT course_name FROM courses ORDER BY course_name",
+      "predicted_sql": "SELECT statement to retrieve the course names from the Courses table. The SQL query would look like this: SELECT course_name FROM Courses;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the names of the courses in alphabetical order?",
+      "gold_sql": "SELECT course_name FROM courses ORDER BY course_name",
+      "predicted_sql": "SELECT course_name FROM Courses ORDER BY course_name ASC;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "List the first names of people in alphabetical order?",
+      "gold_sql": "SELECT first_name FROM people ORDER BY first_name",
+      "predicted_sql": "SELECT column_name(s) FROM table_name(s) WHERE condition;",
+      "execution_error": "no such table: table_name",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the first names of the people in alphabetical order?",
+      "gold_sql": "SELECT first_name FROM people ORDER BY first_name",
+      "predicted_sql": "select the first names of all people from the People table. Then, we need to order the result set in alphabetical order. Finally, we need to limit the result set to the first name of each person. Answer: SELECT FirstName FROM People ORDER BY FirstName ASC LIMIT 1;",
+      "execution_error": "near \"names\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "student_assessment",
+      "question": "What are the id of students who registered courses or attended courses?",
+      "gold_sql": "SELECT student_id FROM student_course_registrations UNION SELECT student_id FROM student_course_attendance",
+      "predicted_sql": "SELECT statement. - The SQL statement should be in the form of a single line. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be in the form of a single SELECT statement. - The SQL statement should be",
+      "execution_error": "near \"-\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    }
+  ]
+}

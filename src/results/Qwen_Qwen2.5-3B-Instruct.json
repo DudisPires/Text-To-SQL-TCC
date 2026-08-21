@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "n_samples": 5,
+    "exact_match_accuracy": 0.2,
+    "execution_accuracy": 1.0
+  },
+  "results": [
+    {
+      "db_id": "concert_singer",
+      "question": "How many singers do we have?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "SELECT COUNT(*) FROM singer;",
+      "execution_error": null,
+      "exact_match": true,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the total number of singers?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "SELECT COUNT(*) AS Total_Singers FROM singer;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names, countries, and ages for every singer in descending order of age?",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the average, minimum, and maximum age of all singers from France?",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+      "predicted_sql": "SELECT AVG(Age) AS Average_Age, MIN(Age) AS Minimum_Age, MAX(Age) AS Maximum_Age FROM singer WHERE Country = 'France'",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    }
+  ]
+}

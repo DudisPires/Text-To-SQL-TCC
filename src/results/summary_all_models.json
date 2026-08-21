@@ -1,0 +1,20 @@
+{
+  "microsoft/phi-2": {
+    "model": "microsoft/phi-2",
+    "n_samples": 5,
+    "exact_match_accuracy": 0.0,
+    "execution_accuracy": 0.0
+  },
+  "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+    "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "n_samples": 5,
+    "exact_match_accuracy": 0.2,
+    "execution_accuracy": 0.2
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "n_samples": 5,
+    "exact_match_accuracy": 0.2,
+    "execution_accuracy": 1.0
+  }
+}

@@ -1,0 +1,910 @@
+{
+  "summary": {
+    "model": "microsoft/phi-2",
+    "n_samples": 100,
+    "exact_match_accuracy": 0.0,
+    "execution_accuracy": 0.05
+  },
+  "results": [
+    {
+      "db_id": "concert_singer",
+      "question": "How many singers do we have?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "with the stadium table and the singer table. Next, we need to identify the primary keys of each table. The stadium table has a Stadium_ID as its primary key. The singer table has a Singer_ID as its primary key. The concert table has a concert_ID as its primary key. Then, we need to identify the foreign keys of each table. The concert table has a foreign key relationship with the stadium table and the singer table. The singer_in_concert table has a foreign key relationship with the singer table and the concert table. Now, we can use the SQL SELECT statement to retrieve the number of singers. The SQL statement would be: SELECT COUNT(",
+      "execution_error": "near \"stadium\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the total number of singers?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "predicted_sql": "SELECT statement. First, we need to find the total number of concerts. We can do this by selecting the count of concerts from the concert table. Next, we need to find the total number of singers who have performed in these concerts. We can do this by joining the singer and concert tables using the concert_ID as the common key. We then select the count of singers from the singer table. Finally, we need to add the number of concerts and the number of singers to get the total number of singers. Answer: The SQL statement to find the total number of singers is: SELECT COUNT(*) FROM concert JOIN singer ON concert.concert_ID = singer.Singer_ID;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT s.Name, s.Country, s.Age FROM singer s JOIN singer_in_concert si ON s.Singer_ID = si.Singer_ID JOIN concert c ON si.concert_ID = c.concert_ID WHERE s.Is_male = 0 ORDER BY s.Age DESC;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names, countries, and ages for every singer in descending order of age?",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "predicted_sql": "SELECT c.concert_Name, s.Name, s.Country, s.Age FROM concert c JOIN singer s ON c.Singer_ID = s.Singer_ID JOIN stadium s ON c",
+      "execution_error": "ambiguous column name: s.Name",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the average, minimum, and maximum age of all singers from France?",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+      "predicted_sql": "SELECT statement. First, we need to join the singer, concert, and stadium tables using the foreign keys. Next, we need to filter the results to only include singers from France. Then, we need to group the results by the singer's name. After that, we need to calculate the average, minimum, and maximum age for each singer. Finally, we need to select the singer with the highest average age. Answer: SELECT s.Name, AVG(s.Age) AS Average_Age, MIN(s.Age) AS Minimum_Age, MAX(s.Age) AS Maximum_Age FROM singer s JOIN concert c ON s.Singer_ID = c.Singer_ID JOIN stadium st ON c.Stadium_ID = st.Stadium_ID WHERE c.Theme = 'French'",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the average, minimum, and maximum age for all French singers?",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+      "predicted_sql": "select all the French singers from the singer table. We can do this by using the WHERE clause with the singer's country being 'France'. Next, we need to select the singer's age from the singer table. We can do this by using the SELECT statement with the singer's ID as the WHERE clause. After that, we need to calculate the average, minimum, and maximum age of all French singers. We can do this by using the AVG, MIN, and MAX functions on the selected age values. Finally, we need to return the calculated values as the result of the query. We can do this by using the RETURN statement. Answer: The SQL query will look like this: SELECT AVG(age), MIN(age), MAX(age) FROM singer WHERE country = 'France",
+      "execution_error": "near \"singers\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show the name and the release year of the song by the youngest singer.",
+      "gold_sql": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+      "predicted_sql": "select the name and the release year of the song from the filtered and ordered results. Answer: ```SQL SELECT concert.concert_Name, concert.Year FROM singer_in_concert JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID JOIN singer ON singer_in_concert.Singer_ID = singer.Singer_ID WHERE singer.Age = (SELECT MIN(singer.Age) FROM singer) ORDER BY concert.Year DESC;",
+      "execution_error": "near \"and\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names and release years for all the songs of the youngest singer?",
+      "gold_sql": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+      "predicted_sql": "SELECT MIN(Singer_ID) as Youngest_Singer_ID FROM singer;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are all distinct countries where singers above age 20 are from?",
+      "gold_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+      "predicted_sql": "SELECT query. First, we need to filter out the concerts where the singer is above the age of 20. We can do this by using the WHERE clause in our SQL query. Next, we need to filter out the concerts where the singer is not from a country. We can do this by using the WHERE clause in our SQL query. Finally, we need to select the distinct countries from the filtered concerts. We can do this by using the DISTINCT keyword in our SQL query. Answer: The SQL statement is: SELECT DISTINCT concert.Country FROM singer_in_concert JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID WHERE singer_in_concert.Singer_ID > 20 AND concert.Country IS NOT NULL",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are  the different countries with singers above age 20?",
+      "gold_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+      "predicted_sql": "SELECT Country FROM singer WHERE Age > 20 The SQL query should be written in the format: SELECT Country FROM singer WHERE Age > 20 ORDER BY Country LIMIT 1;",
+      "execution_error": "near \"The\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show all countries and the number of singers in each country.",
+      "gold_sql": "SELECT country ,  count(*) FROM singer GROUP BY country",
+      "predicted_sql": "SELECT singer.Country, COUNT(*) AS Number_of_Singers FROM singer JOIN concert ON singer.Singer_ID = concert.Singer_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID GROUP BY singer.Country ORDER BY Number_",
+      "execution_error": "no such column: concert.Singer_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "How many singers are from each country?",
+      "gold_sql": "SELECT country ,  count(*) FROM singer GROUP BY country",
+      "predicted_sql": "SELECT query. First, we need to join the tables using the foreign keys. SELECT s.Name, COUNT(s.Singer_ID) AS Singer_Count FROM singer s JOIN concert c ON s.Singer_ID = c.Singer_ID JOIN singer_in_concert si ON s.Singer_ID = si.Singer_ID GROUP BY s.Name Next, we need to filter the results to only include singers from each country. SELECT s.Name, COUNT(s.Singer_ID) AS Singer_Count FROM singer s JOIN concert c ON s.Singer_ID = c.Singer_ID JOIN singer_in_concert si ON s.Singer_ID = si.Singer_ID GROUP BY s.Name, s.Country HAV",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "List all song names by singers above the average age.",
+      "gold_sql": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+      "predicted_sql": "SELECT AVG(Age) FROM singer;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are all the song names by singers who are older than average?",
+      "gold_sql": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+      "predicted_sql": "SELECT query. First, we need to find the average age of all singers. We can do this by using the AVG function in SQL. SELECT AVG(Age) FROM singer;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+      "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+      "predicted_sql": "SELECT stadium.Location, stadium.Name FROM stadium WHERE stadium.Capacity BETWEEN 5000 AND 10000;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+      "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+      "predicted_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the average and the maximum capacity of all stadiums?",
+      "gold_sql": "SELECT avg(capacity) ,  max(capacity) FROM stadium",
+      "predicted_sql": "with valid data. First, we need to select all the stadiums from the Stadiums table. Then, we need to join the Stadiums table with the Concerts table using the Stadium_ID column as the foreign key. Next, we need to join the result of the previous step with the Singers table using the Singer_ID column as the foreign key. After that, we need to join the result of the previous step with the Singer_in_Concert table using the Singer_ID column as the foreign key. Now, we need to group the result of the previous step by Stadium_ID. Then, we need to calculate the average capacity of all stadiums by using the AVG function. Next, we need to select the maximum capacity of all stadiums by using the MAX function. Finally, we need to return",
+      "execution_error": "near \"data\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the average and maximum capacities for all stations?",
+      "gold_sql": "SELECT avg(capacity) ,  max(capacity) FROM stadium",
+      "predicted_sql": "SELECT Stadium_ID, Location, AVG(Capacity) AS Average_Capacity, MAX(Capacity) AS Maximum_Capacity FROM Stadium GROUP BY Stadium_ID;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the name and capacity for the stadium with highest average attendance?",
+      "gold_sql": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+      "predicted_sql": "SELECT s.Name, s.Capacity FROM stadium s JOIN singer s_in_concert ON s.Stadium_ID = s_in_concert.Stadium_ID JOIN concert c ON s_in_concert.concert_ID = c.concert_ID WHERE s_in_concert.Singer_ID = 'Your_Singer_ID';",
+      "execution_error": "no such column: s_in_concert.Stadium_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the name and capacity for the stadium with the highest average attendance?",
+      "gold_sql": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+      "predicted_sql": "SELECT stadium.Name, stadium.Capacity FROM stadium WHERE AVG(concert.Year) = (SELECT MAX(AVG(Year)) FROM concert)",
+      "execution_error": "misuse of aggregate function AVG()",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "How many concerts are there in year 2014 or 2015?",
+      "gold_sql": "SELECT count(*) FROM concert WHERE YEAR  =  2014 OR YEAR  =  2015",
+      "predicted_sql": "SELECT statement. First, we need to select all concerts from the 'concert' table that were held in the year 2014 or 2015. Next, we need to join the 'concert' table with the'singer_in_concert' table using the 'concert_ID' as the common key. Then, we need to filter out the concerts that do not have a singer associated with them. Finally, we need to select the 'concert_Name' from the filtered results. Answer: The SQL statement is: SELECT concert.concert_Name FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID WHERE concert.Year = 2014 OR concert.Year = 2015;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "How many concerts occurred in 2014 or 2015?",
+      "gold_sql": "SELECT count(*) FROM concert WHERE YEAR  =  2014 OR YEAR  =  2015",
+      "predicted_sql": "SELECT statement. First, we need to select all concerts that occurred in 2014 or 2015. We can do this by using the WHERE clause in our SELECT statement. The WHERE clause should be: \"SELECT * FROM concert WHERE Year = 2014 OR Year = 2015\" This will return all concerts that occurred in 2014 or 2015. Next, we need to filter out concerts that did not have a singer performing. We can do this by using the JOIN clause in our SELECT statement. The JOIN clause should be: \"SELECT * FROM concert JOIN singer_in_concert ON concert.Stadium_ID = singer_in_concert.Stadium_ID WHERE singer_in_concert.Singer_ID IS NOT NULL\" This will return all concerts that had a singer performing. Finally, we need to count the number of concerts that occurred",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show the stadium name and the number of concerts in each stadium.",
+      "gold_sql": "SELECT T2.name ,  count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id",
+      "predicted_sql": "SELECT stadium.Name, COUNT(concert.concert_ID) AS Number_of_concerts FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID GROUP BY stadium.Name ORDER BY Number_of_concerts DESC;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "For each stadium, how many concerts play there?",
+      "gold_sql": "SELECT T2.name ,  count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id",
+      "predicted_sql": "SELECT stadium.Stadium_ID, COUNT(concert.concert_ID) AS Number_of_Concerts FROM singer JOIN concert ON singer.Singer_ID = concert.Singer_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID GROUP BY stadium.Stadium_ID;",
+      "execution_error": "no such column: concert.Singer_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show the stadium name and capacity with most number of concerts in year 2014 or after.",
+      "gold_sql": "SELECT T2.name ,  T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  >=  2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "with the highest count. Answer: ```SQL SELECT stadium.Name, stadium.Capacity FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID WHERE concert.Year >= 2014 GROUP BY stadium.Name ORDER BY COUNT(*) DESC LIMIT 1",
+      "execution_error": "near \"highest\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the name and capacity of the stadium  with the most concerts after 2013?",
+      "gold_sql": "SELECT T2.name ,  T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  >=  2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "SELECT stadium.Name, stadium.Capacity FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID WHERE concert.Year > 2013 GROUP BY stadium.Stadium_ID ORDER BY COUNT(*) DESC LIMIT 1;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Which year has most number of concerts?",
+      "gold_sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "SELECT Year, COUNT(*) AS Concerts FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID GROUP BY Year ORDER BY Concerts DESC LIMIT 1;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the year that had the most concerts?",
+      "gold_sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1",
+      "predicted_sql": "SELECT query. First, we need to find the concerts that have a singer. We can do this by joining the singer and concert tables on the singer_in_concert foreign key. Next, we need to filter out the concerts that do not have a singer. We can do this by adding a WHERE clause to our SELECT statement. Now, we need to find the concerts that have a stadium. We can do this by joining the stadium and concert tables on the concert_ID foreign key. Next, we need to filter out the concerts that do not have a stadium. We can do this by adding a WHERE clause to our SELECT statement. Now, we need to find the concerts that have a singer and a stadium. We can do this by joining the singer and stadium tables on the stadium_ID foreign key. Next, we need to filter out the concerts that do not",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show the stadium names without any concert.",
+      "gold_sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)",
+      "predicted_sql": "SELECT statement. First, we need to identify the foreign keys in the concert table that relate to the stadium table. In this case, the Stadium_ID is the foreign key. Next, we need to select all the rows from the concert table where the Stadium_ID is NULL. This will give us all the concerts that do not have a stadium. Finally, we need to join the result of step 2 with the stadium table. This will give us the names of the stadiums that do not have any concerts. Answer: SELECT Stadium.Name FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID WHERE concert.Stadium_ID IS NULL;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names of the stadiums without any concerts?",
+      "gold_sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)",
+      "predicted_sql": "SELECT statement. First, we need to identify the stadiums that have concerts. We can do this by joining the 'concert' and'singer_in_concert' tables on the 'concert_ID' and 'Singer_ID' respectively. This will give us a list of all concerts. Next, we need to filter out the stadiums that do not have any concerts. We can do this by joining the 'concert' and'stadium' tables on the 'Stadium_ID' and 'concert_ID' respectively. This will give us a list of all stadiums. Finally, we need to filter out the stadiums that have concerts. We can do this by joining the 'concert' and'stadium' tables on the 'Stadium_ID' and 'concert_ID' respectively. This will give us a list of all stadiums that have concerts. Answer:",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show countries where a singer above age 40 and a singer below 30 are from.",
+      "gold_sql": "SELECT country FROM singer WHERE age  >  40 INTERSECT SELECT country FROM singer WHERE age  <  30",
+      "predicted_sql": "SELECT * FROM singer WHERE Age > 40 AND Age < 30;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show names for all stadiums except for stadiums having a concert in year 2014.",
+      "gold_sql": "SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  =  2014",
+      "predicted_sql": "SELECT statement. First, we need to filter out the concerts that took place in the year 2014. We can do this by using the WHERE clause in the SELECT statement. The SQL statement should look like this: SELECT stadium.Name FROM stadium LEFT JOIN singer_in_concert ON stadium.Stadium_ID = singer_in_concert.Stadium_ID LEFT JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID WHERE concert.Year < 2014;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names of all stadiums that did not have a concert in 2014?",
+      "gold_sql": "SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  =  2014",
+      "predicted_sql": "with the correct data. First, we need to write a SQL query that selects all the stadiums that did not have a concert in 2014. This can be done by using the WHERE clause to filter out the stadiums that have a concert in 2014. The SQL query will look like this: SELECT Stadium.Name FROM stadium WHERE NOT EXISTS (SELECT 1 FROM concert c WHERE c.Stadium_ID = Stadium.Stadium_ID AND c.Year = 2014);",
+      "execution_error": "near \"correct\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Show the name and theme for all concerts and the number of singers in each concert.",
+      "gold_sql": "SELECT T2.concert_name ,  T2.theme ,  count(*) FROM singer_in_concert AS T1 JOIN concert AS T2 ON T1.concert_id  =  T2.concert_id GROUP BY T2.concert_id",
+      "predicted_sql": "SELECT statement. First, we need to select all the concerts from the concert table. Next, we need to join the concerts with the singer table using the concert_ID as the common key. Then, we need to join the result of the previous step with the stadium table using the Stadium_ID as the common key. After that, we need to group the result by concert_Name and count the number of singers in each concert. Finally, we need to select the concert_Name and the count of singers from the result of the previous step. Answer: SELECT concert.concert_Name, concert.Theme, COUNT(singer_in_concert.Singer_ID) AS Number_of_Singers FROM concert JOIN singer ON concert.concert_ID = singer.concert_ID JOIN stadium ON concert.Stadium_",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names, themes, and number of singers for each and every concert?",
+      "gold_sql": "SELECT T2.concert_name ,  T2.theme ,  count(*) FROM singer_in_concert AS T1 JOIN concert AS T2 ON T1.concert_id  =  T2.concert_id GROUP BY T2.concert_id",
+      "predicted_sql": "SELECT c.concert_Name, c.Theme, s.Name, COUNT(s.Singer_ID) AS Number_of_Singers FROM concert c JOIN singer s ON c.Singer_ID = s.Singer_ID GROUP BY c.concert_Name, c.Theme ORDER BY c.concert_Name, c.Theme",
+      "execution_error": "no such column: c.Singer_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "List singer names and number of concerts for each singer.",
+      "gold_sql": "SELECT T2.name ,  count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T2.singer_id",
+      "predicted_sql": "SELECT query. First, we need to join the tables to get the required information. We will use the JOIN clause to combine the tables based on the foreign keys. The SQL statement should look like this: SELECT singer.Name, COUNT(concert.concert_ID) AS Number_of_concerts FROM singer JOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID GROUP BY singer.Name ORDER BY Number_of_concerts DESC;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names of the singers and number of concerts for each person?",
+      "gold_sql": "SELECT T2.name ,  count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T2.singer_id",
+      "predicted_sql": "SELECT s.Name, COUNT(c.concert_ID) AS Number_of_Concerts FROM singer s JOIN concert c ON s.Singer_ID = c.Singer_ID GROUP BY s.Name",
+      "execution_error": "no such column: c.Singer_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "List all singer names in concerts in year 2014.",
+      "gold_sql": "SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014",
+      "predicted_sql": "SELECT s.Name FROM singer s JOIN concert c ON s.Name = c.Singer_ID WHERE c.Year = 2014;",
+      "execution_error": "no such column: c.Singer_ID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names of the singers who performed in a concert in 2014?",
+      "gold_sql": "SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014",
+      "predicted_sql": "SELECT statement. First, we need to filter the concerts that took place in 2014. We can do this by using the WHERE clause in our SQL statement. Next, we need to filter the concerts that had a singer performing. We can do this by using the JOIN clause in our SQL statement. Finally, we need to filter the concerts that had a singer from the given list. We can do this by using the WHERE clause in our SQL statement. Answer: The SQL statement is: SELECT singer.Name FROM singer JOIN concert ON singer.Singer_ID = concert.Singer_ID JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID WHERE concert.Year = 2014;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "what is the name and nation of the singer who have a song having 'Hey' in its name?",
+      "gold_sql": "SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'",
+      "predicted_sql": "SELECT statement. First, we need to filter the concerts where the song name contains 'Hey'. We can do this by using the LIKE operator in the WHERE clause of the SELECT statement. SELECT * FROM concert WHERE song_name LIKE '%Hey%';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+      "gold_sql": "SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'",
+      "predicted_sql": "select the name and country of origin of each singer. Answer: The SQL query to solve this problem is: SELECT s.Name, s.Country FROM singer s JOIN concert c ON s.Singer_ID = c.Singer_ID JOIN stadium st ON c.Stadium_ID = st.Stadium_ID WHERE s.Song_Name LIKE '%Hey%' AND s.Country!= st.",
+      "execution_error": "near \"and\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Find the name and location of the stadiums which some concerts happened in the years of both 2014 and 2015.",
+      "gold_sql": "SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015",
+      "predicted_sql": "SELECT stadium.Location, stadium.Name FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID WHERE concert.Year = 2014 AND concert.Year = 2015 GROUP BY stadium.Stadium_ID;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the names and locations of the stadiums that had concerts that occurred in both 2014 and 2015?",
+      "gold_sql": "SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015",
+      "predicted_sql": "Note: The SQL query should be written in a way that it can be executed by a SQL server. First, we need to join the three tables using the foreign keys. We can use the JOIN clause to combine the three tables. The JOIN clause is used to combine rows from two or more tables based on a related column between them. The JOIN clause is used to combine rows from two or more tables based on a related column between them. The JOIN clause is used to combine rows from two or more tables based on a related column between them. The JOIN clause is used to combine rows from two or more tables based on a related column between them. The JOIN clause is used to combine rows from two or more tables based on a related column between them. The JOIN clause is used to combine rows from two or more tables based on a related column between them.",
+      "execution_error": "near \"Note\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "Find the number of concerts happened in the stadium with the highest capacity.",
+      "gold_sql": "SELECT count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id ORDER BY T2.Capacity DESC LIMIT 1",
+      "predicted_sql": "with the highest capacity. We can do this by using the MAX function on the Stadium.Capacity column. Next, we need to find the number of concerts that happened in this stadium. We can do this by using the COUNT function on the Singer_in_concert.concert_ID column, where the Stadium_ID is equal to the Stadium_ID we found in step 1. Answer: The SQL query to find the number of concerts that happened in the stadium with the highest capacity is: SELECT COUNT(concert.concert_ID) FROM singer_in_concert JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID JOIN stadium ON concert.Stadium_ID = stadium.Stadium_ID WHERE stadium.",
+      "execution_error": "near \"highest\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "concert_singer",
+      "question": "What are the number of concerts that occurred in the stadium with the largest capacity?",
+      "gold_sql": "SELECT count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id ORDER BY T2.Capacity DESC LIMIT 1",
+      "predicted_sql": "SELECT COUNT(*) FROM ( SELECT COUNT(*) FROM concert WHERE concert.Stadium_ID = ( SELECT MAX(Stadium_ID) FROM stadium ) )",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the number of pets whose weight is heavier than 10.",
+      "gold_sql": "SELECT count(*) FROM pets WHERE weight  >  10",
+      "predicted_sql": "SELECT statement in SQL. The SELECT statement is used to select data from a database. The FROM clause is used to specify the table from which data is to be selected. The WHERE clause is used to filter records. The query should look like this: SELECT COUNT(*) FROM Pets WHERE weight > 10;",
+      "execution_error": "near \"SELECT\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "How many pets have a greater weight than 10?",
+      "gold_sql": "SELECT count(*) FROM pets WHERE weight  >  10",
+      "predicted_sql": "select all the pets with a weight greater than 10. The query will look like this: SELECT Pets.PetID, Pets.PetType, Pets.pet_age, Pets.weight FROM Pets WHERE Pets.weight > 10;",
+      "execution_error": "near \"with\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the weight of the youngest dog.",
+      "gold_sql": "SELECT weight FROM pets ORDER BY pet_age LIMIT 1",
+      "predicted_sql": "with PetType = 'Dog'. Next, we need to find the youngest dog. We can do this by using the MIN function on the pet_age column. Finally, we need to find the weight of the youngest dog. We can do this by using the WHERE clause with pet_age = MIN(pet_age) and then using the SELECT statement to get the weight of the youngest dog. Answer: The SQL statement is: SELECT Pets.weight FROM Pets WHERE Pets.pet_age = MIN(Pets.pet_age) AND Pets.PetType = 'Dog'",
+      "execution_error": "near \"=\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "How much does the youngest dog weigh?",
+      "gold_sql": "SELECT weight FROM pets ORDER BY pet_age LIMIT 1",
+      "predicted_sql": "select all the pets from the Pets table. Then, we need to filter out the pets that are dogs. Next, we need to sort the dogs by age in ascending order. Finally, we need to select the pet with the minimum age. Answer: The SQL statement to solve the puzzle is: SELECT Pets.weight FROM Pets WHERE Pets.PetType = 'Dog' ORDER BY Pets.pet_age ASC LIMIT 1;",
+      "execution_error": "near \"table\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the maximum weight for each type of pet. List the maximum weight and pet type.",
+      "gold_sql": "SELECT max(weight) ,  petType FROM pets GROUP BY petType",
+      "predicted_sql": "with the Has_Pet table using the PetID as the common key. This will give us a table that contains the pet type and the pet's weight. Next, we need to group the data by pet type and find the maximum weight for each group. This can be done using the MAX function in SQL. Finally, we need to select the pet type and the maximum weight for each group. This can be done using the SELECT statement in SQL. Answer: The SQL query to find the maximum weight for each type of pet is: SELECT Pets.PetType, MAX(Pets.weight) FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID GROUP BY Pets.PetType;",
+      "execution_error": "near \"Has_Pet\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "List the maximum weight and type for each type of pet.",
+      "gold_sql": "SELECT max(weight) ,  petType FROM pets GROUP BY petType",
+      "predicted_sql": "SELECT Pets.PetType, MAX(Pets.weight) FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID JOIN Student ON Has_Pet.StuID = Student.StuID WHERE Pets.PetType!= 'Dog' GROUP BY Pets.PetType;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find number of pets owned by students who are older than 20.",
+      "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20",
+      "predicted_sql": "SELECT COUNT(Pets.PetID) FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Student.Age > 20;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "pets_1",
+      "question": "How many pets are owned by students that have an age greater than 20?",
+      "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20",
+      "predicted_sql": "SELECT StuID FROM Student WHERE Age > 20;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the number of dog pets that are raised by female students (with sex F).",
+      "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'",
+      "predicted_sql": "with sex F) is: SELECT COUNT(Pets.PetID) FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID JOIN Student ON Has_Pet.StuID = Student.StuID WHERE Student.Sex = 'F' AND Pets.PetType = '",
+      "execution_error": "near \"F\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "How many dog pets are raised by female students?",
+      "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'",
+      "predicted_sql": "SELECT COUNT(*) FROM Student WHERE Sex = 'Female'. Next, we need to find out the total number of dog pets raised by female students. We can do this by using the SELECT COUNT(*) FROM Has_Pet WHERE StuID IN (SELECT StuID FROM Student WHERE Sex = 'Female') AND PetType = 'Dog'. Finally, we need to find out the number of dog pets raised by female students. We can do this by using the SELECT C",
+      "execution_error": "near \",\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the number of distinct type of pets.",
+      "gold_sql": "SELECT count(DISTINCT pettype) FROM pets",
+      "predicted_sql": "with the Has_Pet table using the PetID as the common key. This will give us a table that includes all the pets owned by the students. Next, we need to count the distinct types of pets. We can do this by using the DISTINCT keyword in our SQL query. Answer: The SQL query to find the number of distinct types of pets would be: SELECT COUNT(DISTINCT PetType) FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID;",
+      "execution_error": "near \"Has_Pet\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "How many different types of pet are there?",
+      "gold_sql": "SELECT count(DISTINCT pettype) FROM pets",
+      "predicted_sql": "select all the unique pet types from the Pets table. We do this by using the GROUP BY clause and the COUNT function. Next, we need to select the count of each pet type. We do this by using the GROUP BY clause and the COUNT function again. Finally, we need to select the pet type with the highest count. We do this by using the ORDER BY clause and the DESC keyword. Answer: The SQL statement is: SELECT Pets.PetType, COUNT(Pets.PetID) AS PetCount FROM Pets GROUP BY Pets.PetType ORDER BY PetCount DESC LIMIT 1;",
+      "execution_error": "near \"unique\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the first name of students who have cat or dog pet.",
+      "gold_sql": "SELECT DISTINCT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' OR T3.pettype  =  'dog'",
+      "predicted_sql": "select the first name of the students who meet the criteria. We will use the SELECT clause to select the first name. Answer: The SQL statement is: SELECT Student.Fname FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.PetType IN ('Cat', 'Dog')",
+      "execution_error": "near \"name\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What are the first names of every student who has a cat or dog as a pet?",
+      "gold_sql": "SELECT DISTINCT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' OR T3.pettype  =  'dog'",
+      "predicted_sql": "SELECT Student.LName, Student.FName FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType IN ('Cat', 'Dog');",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the name of students who have both cat and dog pets.",
+      "gold_sql": "SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' INTERSECT SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog'",
+      "predicted_sql": "SELECT Student.StuID, Student.LName, Student.FName, Student.Age, Student.Sex, Student.Major, Student.Advisor, Student.city_code, Has_Pet.PetID, Has_Pet.PetType, Has_Pet.pet_age, Has_Pet.weight FROM Student INNER JOIN Has_Pet ON Student.StuID = Has_Pet.StuID INNER JOIN Pets ON Has_Pet.PetID = Pets.PetID;",
+      "execution_error": "no such column: Has_Pet.PetType",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What are the students' first names who have both cats and dogs as pets?",
+      "gold_sql": "SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' INTERSECT SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog'",
+      "predicted_sql": "select the first name of the students who have both cats and dogs as pets. We can do this by using the 'FName' column in the SELECT clause of the SQL query. Answer: The SQL query to find the students' first names who have both cats and dogs as pets is: SELECT FName FROM Student WHERE StuID IN (SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT",
+      "execution_error": "near \"name\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the major and age of students who do not have a cat pet.",
+      "gold_sql": "SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",
+      "predicted_sql": "SELECT Major, Age FROM Student WHERE Has_Pet.PetID NOT IN (SELECT PetID FROM Pets WHERE PetType = 'Cat');",
+      "execution_error": "no such column: Has_Pet.PetID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What major is every student who does not own a cat as a pet, and also how old are they?",
+      "gold_sql": "SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",
+      "predicted_sql": "SELECT StuID, Major FROM Student WHERE Has_Pet.StuID IS NULL AND Has_Pet.PetID IS NULL;",
+      "execution_error": "no such column: Has_Pet.PetID",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the id of students who do not have a cat pet.",
+      "gold_sql": "SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'",
+      "predicted_sql": "SELECT statement. First, we need to identify the students who have a cat pet. We can do this by using the SELECT statement with the WHERE clause. The SQL statement would look like this: SELECT StuID FROM Student WHERE Has_Pet.PetID = Pets.PetID AND Pets.PetType = 'cat';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What are the ids of the students who do not own cats as pets?",
+      "gold_sql": "SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'",
+      "predicted_sql": "SELECT statement with a WHERE clause. First, we need to find all the students who have pets. We can do this by joining the 'Student' and 'Has_Pet' tables on the 'StuID' column. Then, we need to filter out the students who have cats as pets. We can do this by joining the 'Student' and 'Pets' tables on the 'StuID' and 'PetID' columns respectively, and then filtering out the rows where the 'PetType' is 'Cat'. Finally, we need to select the 'StuID' from the filtered rows. This will give us the ids of the students who do not own cats as pets. Answer: The SQL statement is: SELECT StuID FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID",
+      "execution_error": "near \"a\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the first name and age of students who have a dog but do not have a cat as a pet.",
+      "gold_sql": "SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",
+      "predicted_sql": "select all students who have a dog but do not have a cat as a pet. The SQL query should look like this: SELECT StuID, LName, Fname, Age FROM Student WHERE Has_Pet.StuID = Student.StuID AND Has_Pet.PetID = Pets.PetID AND Pets.PetType = 'Dog' AND Pets.PetType = 'Cat' The query will return all students who have a dog but do not have a cat as a pet. Next, write a SQL query to select the first name and age of these students. The SQL query should look like this: SELECT LName, Fname, Age FROM Student WHERE StuID = (SELECT StuID FROM Student WHERE Has_Pet.StuID = Student",
+      "execution_error": "near \"have\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the first name of every student who has a dog but does not have a cat?",
+      "gold_sql": "SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",
+      "predicted_sql": "SELECT Student.Fname, Student.LName FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Pets.PetType = 'Dog' AND Pets.PetID NOT IN (SELECT PetID FROM Has_Pet WHERE Has_Pet.PetType = 'Cat');",
+      "execution_error": "no such column: Has_Pet.PetType",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the type and weight of the youngest pet.",
+      "gold_sql": "SELECT pettype ,  weight FROM pets ORDER BY pet_age LIMIT 1",
+      "predicted_sql": "Note: The query should be written in SQL and should not include any additional text or comments. First, we need to create a table for Pets. The Pets table should have the following columns: PetID [PK], PetType, pet_age, weight. Next, we need to create a table for Has_Pet. The Has_Pet table should have the following columns: StuID [PK], PetID [FK], Age, Sex, Major, Advisor, city_code. Now, we need to create a table for Student. The Student table should have the following columns: StuID [PK], LName, Fname, Age, Sex, Major, Advisor, city_code. Next, we need to create a foreign key constraint between the StuID column in the Student table and the PetID column in the Has_Pet table. Next, we need to create a foreign key constraint between the",
+      "execution_error": "near \"Note\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What type of pet is the youngest animal, and how much does it weigh?",
+      "gold_sql": "SELECT pettype ,  weight FROM pets ORDER BY pet_age LIMIT 1",
+      "predicted_sql": "with the Has_Pet table using the PetID as a foreign key, and then selecting the weight of the youngest animal. Answer: The youngest animal is a [PetType] and it weighs [weight] kg.",
+      "execution_error": "near \"Has_Pet\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the id and weight of all pets whose age is older than 1.",
+      "gold_sql": "SELECT petid ,  weight FROM pets WHERE pet_age  >  1",
+      "predicted_sql": "SELECT statement. First, we need to identify the table that contains the pet data. From the schema, we can see that the Pets table contains pet data. Next, we need to identify the column that contains the pet's age. From the schema, we can see that the pet_age column in the Pets table contains the pet's age. Then, we need to identify the condition that filters the pets based on their age. From the schema, we can see that the pet_age column in the Pets table is greater than 1. Finally, we need to select the pet ID and weight from the Pets table that meet the condition. From the schema, we can see that the PetID column in the Pets table is the primary key and the weight column in the Pets table contains the pet's weight. Answer: The SQL query to find the id and weight of all pets",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the id and weight of every pet who is older than 1?",
+      "gold_sql": "SELECT petid ,  weight FROM pets WHERE pet_age  >  1",
+      "predicted_sql": "with the required fields. Next, we need to create a table for Has_Pet with the required fields. Now, we need to create a table for Student with the required fields. We need to establish the foreign keys between the tables. We need to insert data into the tables. Now, we need to write the SQL query. The query should be: SELECT Pets.PetID, Pets.PetType, Pets.pet_age, Pets.weight FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID WHERE Pets.pet_age > 1;",
+      "execution_error": "near \"required\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the average and maximum age for each type of pet.",
+      "gold_sql": "SELECT avg(pet_age) ,  max(pet_age) ,  pettype FROM pets GROUP BY pettype",
+      "predicted_sql": "SELECT Pets.PetType, AVG(Pets.pet_age) AS Average_Age, MAX(Pets.pet_age) AS Max_Age FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID JOIN Pets ON Has_Pet.PetID = Pets.PetID GROUP BY Pets.PetType",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the average and maximum age for each pet type?",
+      "gold_sql": "SELECT avg(pet_age) ,  max(pet_age) ,  pettype FROM pets GROUP BY pettype",
+      "predicted_sql": "with the following columns: PetID [PK], PetType, pet_age, weight. Next, you need to create a table for Has_Pet with the following columns: StuID [PK], PetID [FK], Age. Then, you need to create a table for Student with the following columns: StuID [PK], LName, Fname, Age, Sex, Major, Advisor, city_code. Now, you need to insert data into the Student, Has_Pet, and Pets tables. After that, you need to join the Student, Has_Pet, and Pets tables using the StuID [FK] and PetID [FK] columns. Then, you need to group the data by PetType and calculate the average age using the AVG()",
+      "execution_error": "near \"following\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the average weight for each pet type.",
+      "gold_sql": "SELECT avg(weight) ,  pettype FROM pets GROUP BY pettype",
+      "predicted_sql": "SELECT Pets.PetType, AVG(Pets.weight) AS AverageWeight FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID GROUP BY Pets.PetType ORDER BY Pets.PetType;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the average weight for each type of pet?",
+      "gold_sql": "SELECT avg(weight) ,  pettype FROM pets GROUP BY pettype",
+      "predicted_sql": "with the Has_Pet table using the Foreign Key constraint. This will give us a table that contains the pet ID, pet type, and the student ID of the student who owns the pet. Next, we need to join the Student table with the Pets table using the Foreign Key constraint. This will give us a table that contains the student ID, the pet type, and the weight of the pet. Now, we can group the results by the pet type and calculate the average weight for each type of pet. Finally, we can execute the SQL statement to get the results. Answer: The SQL statement is: SELECT Pets.PetType, AVG(Pets.weight) AS AverageWeight FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID JOIN",
+      "execution_error": "near \"Has_Pet\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the first name and age of students who have a pet.",
+      "gold_sql": "SELECT DISTINCT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid",
+      "predicted_sql": "SELECT statement. First, we need to join the Students, Has_Pets, and Pets tables using the Foreign Keys. This will give us a table with all the required information. Next, we need to filter the students who have a pet. We can do this by using the WHERE clause in our SQL statement. Finally, we need to select the first name and age of the students who have a pet. We can do this by using the SELECT statement followed by the column names. Answer: The SQL statement to find the first name and age of students who have a pet is: SELECT Student.FName, Student.Age FROM Student JOIN Has_Pets ON Student.StuID = Has_Pets.StuID JOIN Pets ON Has_Pets.PetID = Pets.PetID WHERE Has_Pets.PetID",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What are the different first names and ages of the students who do have pets?",
+      "gold_sql": "SELECT DISTINCT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid",
+      "predicted_sql": "SELECT statement. First, we need to identify the students who have pets. We can do this by joining the Student table with the Has_Pet table on the StuID column. Next, we need to filter the results to only include students who have pets. We can do this by adding a WHERE clause to the SELECT statement. Then, we need to select the first name and age of each student who has a pet. We can do this by adding the column names to the SELECT statement. Finally, we need to execute the SQL statement to get the results. Answer: The SQL statement is as follows: SELECT FirstName, Age FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID WHERE Has_Pet.PetID IS NOT NULL;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the id of the pet owned by student whose last name is ‘Smith’.",
+      "gold_sql": "SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.Lname  =  'Smith'",
+      "predicted_sql": "with the last name 'Smith'. We can use a SQL SELECT statement to do this. The SQL SELECT statement would look like this: SELECT StuID FROM Student WHERE LName = 'Smith';",
+      "execution_error": "near \"last\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the id of the pet owned by the student whose last name is 'Smith'?",
+      "gold_sql": "SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.Lname  =  'Smith'",
+      "predicted_sql": "with all the students and their pets. Next, we need to filter the table to only include students whose last name is 'Smith'. This can be done using the WHERE clause in SQL. After filtering, we need to select the pet ID from the table. This will give us the ID of the pet owned by the student whose last name is 'Smith'. Finally, we need to execute the SQL query to get the result. Answer: The SQL query to find the id of the pet owned by the student whose last name is 'Smith' is: ``` SELECT Pets.PetID FROM Student JOIN Has_",
+      "execution_error": "near \"all\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the number of pets for each student who has any pet and student id.",
+      "gold_sql": "SELECT count(*) ,  T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid",
+      "predicted_sql": "SELECT Student.StuID, COUNT(Pets.PetID) AS NumberOfPets FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID JOIN Pets ON Has_Pet.PetID = Pets",
+      "execution_error": "no such column: Pets",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "For students who have pets, how many pets does each student have?",
+      "gold_sql": "SELECT count(*) ,  T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid",
+      "predicted_sql": "SELECT Student.StuID, COUNT(Pets.PetID) AS PetCount FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE Has_Pet.PetID IS NOT NULL GROUP BY Student.StuID;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the first name and gender of student who have more than one pet.",
+      "gold_sql": "SELECT T1.fname ,  T1.sex FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid HAVING count(*)  >  1",
+      "predicted_sql": "with all the students and their pets. Next, we need to filter this table to only include students who have more than one pet. We can do this by using the GROUP BY clause and the COUNT function. Finally, we need to select the first name and gender of the student from the filtered table. We can do this by using the SELECT clause. Answer: The SQL statement is: SELECT Student.Fname, Student.LName FROM Student JOIN Pets ON Student.StuID = Pets.PetID GROUP BY Student.StuID HAVING COUNT(Pets.PetID) > 1 ORDER BY Student.StuID;",
+      "execution_error": "near \"all\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the first name and gender of the all the students who have more than one pet?",
+      "gold_sql": "SELECT T1.fname ,  T1.sex FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid HAVING count(*)  >  1",
+      "predicted_sql": "SELECT F.FName, F.Gender FROM Student F JOIN Has_Pet H ON F.StuID = H.StuID JOIN Pets P ON H.PetID = P.PetID GROUP BY F.StuID HAVING COUNT(P.PetID) > 1;",
+      "execution_error": "no such column: F.Gender",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the last name of the student who has a cat that is age 3.",
+      "gold_sql": "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'",
+      "predicted_sql": "SELECT LName FROM Student WHERE StuID = (SELECT StuID FROM Has_Pet WHERE PetID = (SELECT PetID FROM Pets WHERE PetType = 'Cat' AND pet_age = 3)) First, we need to find the student ID of the student who has a cat that is age 3. We use the SQL statement: SELECT StuID FROM Has_Pet WHERE PetID = (SELECT PetID FROM Pets WHERE PetType = 'Cat' AND pet_age = 3) We execute this SQL statement and get the student ID. Next, we need to find the last name of the student with the obtained student ID. We use the SQL statement: SELECT LName FROM Student WHERE StuID = (SELECT StuID FROM Has_Pet WHERE PetID = (SELECT PetID FROM Pets WHERE PetType = 'Cat' AND pet_age",
+      "execution_error": "near \"First\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the last name of the student who has a cat that is 3 years old?",
+      "gold_sql": "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'",
+      "predicted_sql": "select the last name of the student. We can do this by adding a SELECT statement to our query. Answer: The SQL query to find the last name of the student who has a cat that is 3 years old is: SELECT LName FROM Student WHERE StuID IN (SELECT Stu",
+      "execution_error": "near \"name\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "Find the average age of students who do not have any pet.",
+      "gold_sql": "SELECT avg(age) FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid)",
+      "predicted_sql": "select all the students who do not have any pet. Then, we need to calculate the average age of these students. The SQL statement to select all the students who do not have any pet is: SELECT StuID, Age FROM Student WHERE Has_Pet.StuID IS NULL;",
+      "execution_error": "near \"who\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "pets_1",
+      "question": "What is the average age for all students who do not own any pets?",
+      "gold_sql": "SELECT avg(age) FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid)",
+      "predicted_sql": "select all the students who do not own any pets. We can do this by using the WHERE clause in SQL. SELECT StuID, Age FROM Student WHERE NOT Has_Pet.StuID = StuID;",
+      "execution_error": "near \"who\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "How many continents are there?",
+      "gold_sql": "SELECT count(*) FROM CONTINENTS;",
+      "predicted_sql": "SELECT COUNT(DISTINCT ContId) FROM continents;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": true
+    },
+    {
+      "db_id": "car_1",
+      "question": "What is the number of continents?",
+      "gold_sql": "SELECT count(*) FROM CONTINENTS;",
+      "predicted_sql": "SELECT statement. First, we need to find the number of continents. We can do this by counting the number of unique values in the Continent column of the continents table. Next, we need to find the number of countries. We can do this by counting the number of unique values in the CountryId column of the countries table. We also need to find the number of car makers. We can do this by counting the number of unique values in the Maker column of the car_makers table. We also need to find the number of models. We can do this by counting the number of unique values in the Model column of the model_list table. We also need to find the number of car names. We can do this by counting the number of unique values in the Make column of the car_names table. We also need to find the number of",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "How many countries does each continent have? List the continent id, continent name and the number of countries.",
+      "gold_sql": "SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;",
+      "predicted_sql": "SELECT countries.Continent, countries.CountryName, COUNT(*) as 'Count' FROM countries GROUP BY countries.Continent;",
+      "execution_error": null,
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "For each continent, list its id, name, and how many countries it has?",
+      "gold_sql": "SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;",
+      "predicted_sql": "select all the continents from the 'continents' table. Next, we need to join the 'continents' table with the 'countries' table on the 'Continent' column. Then, we need to group the results by 'Continent' and count the number of countries for each continent. Finally, we need to select the 'Continent' name and the count of countries for each continent. Answer: The SQL query to solve the puzzle is: SELECT c.ContId, c.ContName, COUNT(c.CountryId) AS Countries FROM continents c JOIN countries ct ON c.Continent = ct.Continent GROUP BY c.ContId, c.ContName ORDER BY c.ContName;",
+      "execution_error": "near \"table\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "How many countries are listed?",
+      "gold_sql": "SELECT count(*) FROM COUNTRIES;",
+      "predicted_sql": "SELECT statement. First, we need to find the number of countries listed in the database. We can do this by using a SELECT statement with the WHERE clause to filter out the countries that are not listed. The SQL statement should look like this: SELECT COUNT(*) FROM countries WHERE Continent = 'Asia';",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "How many countries exist?",
+      "gold_sql": "SELECT count(*) FROM COUNTRIES;",
+      "predicted_sql": "SELECT statement. First, we need to identify the foreign keys in the schema. The foreign keys are: countries.Continent -> continents.ContId, car_makers.Country -> countries.CountryId, model_list.Maker -> car_makers.Id, car_names.Model -> model_list.Model, cars_data.Id -> car_names.MakeId. We can use the SELECT statement to retrieve all the countries from the countries table. The SQL statement would be: SELECT * FROM countries. Answer: The SQL statement to retrieve all the countries from the countries table is: SELECT * FROM countries.",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "How many models does each car maker produce? List maker full name, id and the number.",
+      "gold_sql": "SELECT T1.FullName ,  T1.Id ,  count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id;",
+      "predicted_sql": "SELECT car_makers.FullName, car_makers.Id, COUNT(model_list.Model) AS NumberOfModels FROM car_makers JOIN model_list ON car_makers.Id = model_list.Maker JOIN car_names ON model_list.Model = car_names.",
+      "execution_error": "incomplete input",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "What is the full name of each car maker, along with its id and how many models it produces?",
+      "gold_sql": "SELECT T1.FullName ,  T1.Id ,  count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id;",
+      "predicted_sql": "SELECT statement. First, we need to join the tables based on the foreign keys. This will give us a table with all the car makers, their full names, and the number of models they produce. Next, we need to filter the table to only include car makers who produce more than one model. Finally, we need to order the table by the number of models in descending order. Answer: SELECT car_makers.FullName, car_makers.Id, COUNT(model_list.Model) as NumberOfModels FROM car_makers JOIN countries ON car_makers.Country = countries.CountryId JOIN model_list ON car_makers.Id = model_list.Maker GROUP BY car_makers.Id HAVING COUNT(model_list.Model) > 1 ORDER BY NumberOfModels DES",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "Which model of the car has the minimum horsepower?",
+      "gold_sql": "SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;",
+      "predicted_sql": "SELECT statement. First, we need to join the tables together using the foreign keys. The SQL query should look like this: SELECT c.Model FROM cars_data c JOIN model_list m ON c.Model = m.Model JOIN car_names n ON m.Model = n.Model JOIN car_makers cm ON n.Model = cm.Model JOIN countries ct ON cm.Country = ct.Continent WHERE ct.Continent = 'Europe' ORDER BY c.Horsepower ASC LIMIT 1;",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "What is the model of the car with the smallest amount of horsepower?",
+      "gold_sql": "SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;",
+      "predicted_sql": "SELECT statement. First, we need to join the tables based on the foreign keys. We will join the car_makers table with the countries table on the CountryId column. Next, we will join the joined table with the model_list table on the Maker column. Then, we will join the joined table with the car_names table on the Model column. After that, we will join the joined table with the cars_data table on the MakeId column. Now, we have a table with all the car models and their corresponding horsepower. We need to find the car model with the smallest horsepower. We can use the MIN function in SQL to find the minimum value. We will use the WHERE clause to filter the cars with the smallest horsepower. Finally, we will use the SELECT statement to return the model of the car with the smallest horsepower.",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "Find the model of the car whose weight is below the average weight.",
+      "gold_sql": "SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Weight  <  (SELECT avg(Weight) FROM CARS_DATA)",
+      "predicted_sql": "SELECT statement. First, calculate the average weight of all cars using the AVG function. Then, use the WHERE clause to filter out the cars whose weight is above the average weight. Finally, use the LIMIT clause to limit the result to one car. Answer: SELECT Model FROM cars_data WHERE Weight < (SELECT AVG(Weight) FROM cars_data) LIMIT 1;",
+      "execution_error": "near \"average\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "What is the model for the car with a weight smaller than the average?",
+      "gold_sql": "SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Weight  <  (SELECT avg(Weight) FROM CARS_DATA)",
+      "predicted_sql": "SELECT statement. First, we need to calculate the average weight of all cars. We can use the AVG function in SQL to do this. Next, we need to find the cars that have a weight smaller than the average. We can use the WHERE clause in SQL to do this. Finally, we need to find the model of these cars. We can use the JOIN clause in SQL to do this. Answer: The SQL statement is: SELECT model_list.Model FROM model_list JOIN car_names ON model_list.Model = car_names.Model JOIN cars_data ON car_names.Model = cars_data.Model WHERE cars_data.Weight < (SELECT AVG(cars_data.Weight) FROM cars_data)",
+      "execution_error": "near \"to\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    },
+    {
+      "db_id": "car_1",
+      "question": "Find the name of the makers that produced some cars in the year of 1970?",
+      "gold_sql": "SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model JOIN CARS_DATA AS T4 ON T3.MakeId  =  T4.id WHERE T4.year  =  '1970';",
+      "predicted_sql": "with the car_makers table to get the names of the makers. We will use the JOIN clause to join the tables. Finally",
+      "execution_error": "near \"car_makers\": syntax error",
+      "exact_match": false,
+      "execution_match": false
+    }
+  ]
+}
