@@ -23,7 +23,9 @@ class PromptBuilder:
         return f"""
 You are an expert SQL generator.
 
-{examples_text}Database Schema:
+{examples_text}
+
+Database Schema:
 
 {schema}
 
