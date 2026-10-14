@@ -1,3 +1,4 @@
+
 import json
 import os
 import traceback
@@ -6,16 +7,17 @@ import torch
 
 from spider_files.spider_pipeline import SpiderPipeline
 from model_loader import unload_model
+from plot_results import generate_plots
 
 
 MODELS = [
-    "microsoft/phi-2",
+    #"microsoft/phi-2",
     #"TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-    #"Qwen/Qwen2.5-3B-Instruct"
+    "Qwen/Qwen2.5-3B-Instruct"
 ]
 
 
-SHOT_SETTINGS = [0, 3, 6]
+SHOT_SETTINGS = [0, 1, 3, 4, 6]
 
 FEW_SHOT_STRATEGIES = [
     "random",
@@ -23,7 +25,7 @@ FEW_SHOT_STRATEGIES = [
 ]
 
 
-N_SAMPLES = 40
+N_SAMPLES = 100
 
 
 DATASET_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/dev.json"
@@ -35,7 +37,10 @@ DATABASES_ROOT = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-
 FEW_SHOT_SOURCE_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/train_spider.json"
 
 
-RESULTS_DIR = "results"
+RESULTS_DIR = os.path.join(
+    "results",
+    f"fewshot_sweep_{N_SAMPLES}samples"
+)
 
 os.makedirs(
     RESULTS_DIR,
@@ -266,6 +271,11 @@ for model_name in MODELS:
                     "execution_accuracy":
                         n_exec_partial / n_done,
 
+                    "pipeline_errors": sum(
+                        1 for r in model_results
+                        if r.get("error")
+                    ),
+
                 }
 
 
@@ -341,6 +351,8 @@ for model_name in MODELS:
 
             all_results[run_id] = summary
 
+    free_gpu_memory(model_name)
+
 
 save_json(
     os.path.join(
@@ -353,5 +365,8 @@ save_json(
 
 print(
     "\nAvaliação completa. "
-    "Resultados salvos em results/"
+    f"Resultados salvos em {RESULTS_DIR}/"
 )
+
+
+generate_plots(RESULTS_DIR)
