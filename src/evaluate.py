@@ -4,17 +4,27 @@ import os
 import traceback
 import gc
 import torch
+import transformers
 
 from spider_files.spider_pipeline import SpiderPipeline
 from model_loader import unload_model
 from plot_results import generate_plots
+from pipeline import GEN_CONFIG, PROMPT_FORMAT, print_generation_config
+
+
+SEED = 42
 
 
 MODELS = [
-    #"microsoft/phi-2",
-    #"TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "microsoft/phi-2",
+    "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
     "Qwen/Qwen2.5-3B-Instruct"
 ]
+
+# Permite rodar subconjuntos sem editar o arquivo, ex:
+# EVAL_MODELS=Qwen/Qwen2.5-3B-Instruct EVAL_N_SAMPLES=10 python evaluate.py
+if os.environ.get("EVAL_MODELS"):
+    MODELS = os.environ["EVAL_MODELS"].split(",")
 
 
 SHOT_SETTINGS = [0, 1, 3, 4, 6]
@@ -24,8 +34,16 @@ FEW_SHOT_STRATEGIES = [
     "similarity"
 ]
 
+if os.environ.get("EVAL_SHOT_SETTINGS"):
+    SHOT_SETTINGS = [
+        int(n) for n in os.environ["EVAL_SHOT_SETTINGS"].split(",")
+    ]
 
-N_SAMPLES = 100
+if os.environ.get("EVAL_STRATEGIES"):
+    FEW_SHOT_STRATEGIES = os.environ["EVAL_STRATEGIES"].split(",")
+
+
+N_SAMPLES = int(os.environ.get("EVAL_N_SAMPLES", 5))
 
 
 DATASET_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/dev.json"
@@ -37,9 +55,12 @@ DATABASES_ROOT = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-
 FEW_SHOT_SOURCE_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/train_spider.json"
 
 
-RESULTS_DIR = os.path.join(
-    "results",
-    f"fewshot_sweep_{N_SAMPLES}samples"
+RESULTS_DIR = os.environ.get(
+    "EVAL_RESULTS_DIR",
+    os.path.join(
+        "results",
+        f"fewshot_sweep_{N_SAMPLES}samples_{PROMPT_FORMAT}"
+    )
 )
 
 os.makedirs(
@@ -98,6 +119,18 @@ def free_gpu_memory(model_name):
         torch.cuda.empty_cache()
 
 
+def split_name(path):
+
+    return os.path.splitext(
+        os.path.basename(path)
+    )[0]
+
+
+# Seed global (random, numpy, torch) definida uma única vez, antes de
+# carregar qualquer modelo.
+transformers.set_seed(SEED)
+
+
 all_results = {}
 
 previous_model = None
@@ -132,8 +165,11 @@ for model_name in MODELS:
             tables_path=TABLES_PATH,
             databases_root=DATABASES_ROOT,
             model_name=model_name,
-            few_shot_source_path=FEW_SHOT_SOURCE_PATH
+            few_shot_source_path=FEW_SHOT_SOURCE_PATH,
+            seed=SEED
         )
+
+        print_generation_config(model_name)
 
     except Exception:
 
@@ -179,6 +215,18 @@ for model_name in MODELS:
                 f"{n_shots}-shot | "
                 f"strategy={strategy} ---"
             )
+
+
+            run_config = {
+                "seed": SEED,
+                "gen_config": GEN_CONFIG,
+                "prompt_format": PROMPT_FORMAT,
+                "model": model_name,
+                "split": split_name(DATASET_PATH),
+                "few_shot_split": split_name(FEW_SHOT_SOURCE_PATH),
+                "n_samples": N_SAMPLES,
+                "transformers_version": transformers.__version__,
+            }
 
 
             model_results = []
@@ -282,6 +330,7 @@ for model_name in MODELS:
                 save_json(
                     result_path,
                     {
+                        "run_config": run_config,
                         "summary": partial_summary,
                         "results": model_results
                     }
@@ -343,6 +392,7 @@ for model_name in MODELS:
             save_json(
                 result_path,
                 {
+                    "run_config": run_config,
                     "summary": summary,
                     "results": model_results
                 }
