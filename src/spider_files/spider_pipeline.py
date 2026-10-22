@@ -2,7 +2,7 @@ from spider_files.spider_dataset import SpiderDataset
 from spider_files.prompt_builder import PromptBuilder
 from spider_files.few_shot_examples import FewShotExampleBank
 
-from pipeline import generate_sql
+from pipeline import generate_sql, PROMPT_FORMAT
 from sqlite_executor import SQLiteExecutor
 from metrics import exact_match, execution_match
 
@@ -15,7 +15,8 @@ class SpiderPipeline:
         tables_path,
         databases_root,
         model_name,
-        few_shot_source_path=None
+        few_shot_source_path=None,
+        seed=42
     ):
 
         self.dataset = SpiderDataset(
@@ -36,7 +37,8 @@ class SpiderPipeline:
             )
 
             self.few_shot_bank = FewShotExampleBank(
-                few_shot_dataset
+                few_shot_dataset,
+                seed=seed
             )
 
     def evaluate_sample(
@@ -67,7 +69,9 @@ class SpiderPipeline:
             if few_shot_strategy == "random":
 
                 examples = self.few_shot_bank.sample(
-                    n_shots
+                    n_shots,
+                    index,
+                    question
                 )
 
             elif few_shot_strategy == "similarity":
@@ -84,16 +88,25 @@ class SpiderPipeline:
                     f"{few_shot_strategy}"
                 )
 
-        prompt = self.prompt_builder.build(
-            question,
-            schema,
-            examples=examples
-        )
+        if PROMPT_FORMAT == "legacy":
+            prompt = self.prompt_builder.build(
+                question,
+                schema,
+                examples=examples
+            )
+        else:
+            prompt = self.prompt_builder.build_parts(
+                question,
+                schema,
+                examples=examples
+            )
 
-        predicted_sql = generate_sql(
+        generation = generate_sql(
             prompt,
             self.model_name
         )
+
+        predicted_sql = generation["sql"]
 
         pred_result, pred_error = self.executor.execute(
             db_id,
@@ -109,7 +122,13 @@ class SpiderPipeline:
             "db_id": db_id,
             "question": question,
             "gold_sql": gold_sql,
+            "prompt": generation["prompt"],
+            "raw_response": generation["raw_response"],
             "predicted_sql": predicted_sql,
+            "generation_time_s": generation["generation_time_s"],
+            "few_shot_questions": [
+                ex["question"] for ex in (examples or [])
+            ],
             "n_shots": n_shots,
             "few_shot_strategy": few_shot_strategy,
             "execution_error": pred_error,
