@@ -1,6 +1,7 @@
 
 import json
 import os
+import subprocess
 import traceback
 import gc
 import torch
@@ -9,7 +10,14 @@ import transformers
 from spider_files.spider_pipeline import SpiderPipeline
 from model_loader import unload_model
 from plot_results import generate_plots
-from pipeline import GEN_CONFIG, PROMPT_FORMAT, print_generation_config
+from pipeline import (
+    GEN_CONFIG,
+    MIN_GEN_BUDGET,
+    PROMPT_FORMAT,
+    print_generation_config,
+)
+from metrics import summarize_results
+from spider_files.few_shot_examples import parse_max_per_db
 
 
 SEED = 42
@@ -43,7 +51,39 @@ if os.environ.get("EVAL_STRATEGIES"):
     FEW_SHOT_STRATEGIES = os.environ["EVAL_STRATEGIES"].split(",")
 
 
+def parse_shot_settings_by_model(value):
+    """
+    "modelo=0,1,2;outro=0,3" -> {"modelo": [0, 1, 2], "outro": [0, 3]}
+    """
+
+    settings = {}
+
+    for entry in value.split(";"):
+
+        entry = entry.strip()
+
+        if not entry:
+            continue
+
+        model, shots = entry.split("=")
+        settings[model.strip()] = [int(n) for n in shots.split(",")]
+
+    return settings
+
+
+# Lista de k específica por modelo, ex:
+# EVAL_SHOT_SETTINGS_BY_MODEL="microsoft/phi-2=0,1,2,3;Qwen/Qwen2.5-3B-Instruct=0,1,3,4,6,8,10"
+# Modelos sem entrada usam SHOT_SETTINGS (padrão ou EVAL_SHOT_SETTINGS).
+SHOT_SETTINGS_BY_MODEL = parse_shot_settings_by_model(
+    os.environ.get("EVAL_SHOT_SETTINGS_BY_MODEL", "")
+)
+
+
 N_SAMPLES = int(os.environ.get("EVAL_N_SAMPLES", 5))
+
+
+# Máximo de exemplos few-shot vindos do mesmo banco por pergunta.
+MAX_PER_DB = parse_max_per_db(os.environ.get("EVAL_MAX_PER_DB"))
 
 
 DATASET_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/dev.json"
@@ -60,6 +100,7 @@ RESULTS_DIR = os.environ.get(
     os.path.join(
         "results",
         f"fewshot_sweep_{N_SAMPLES}samples_{PROMPT_FORMAT}"
+        + (f"_maxdb{MAX_PER_DB}" if MAX_PER_DB is not None else "")
     )
 )
 
@@ -119,6 +160,43 @@ def free_gpu_memory(model_name):
         torch.cuda.empty_cache()
 
 
+def git_state():
+    """
+    (hash do commit atual, git_dirty). git_dirty é True se houver mudança em
+    arquivo versionado ou arquivo não versionado dentro de src/ -- results/,
+    hf_cache/ e data/datasets/ ficam de fora. (None, None) se o git não
+    estiver disponível.
+    """
+
+    repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def git(*args):
+        return subprocess.run(
+            ["git", "-C", repo_dir, *args],
+            capture_output=True, text=True, check=True
+        ).stdout
+
+    try:
+        commit = git("rev-parse", "HEAD").strip()
+        tracked_changes = git("status", "--porcelain", "--untracked-files=no").strip()
+        untracked_src = git(
+            "ls-files", "--others", "--exclude-standard", "--", "src"
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None, None
+
+    return commit, bool(tracked_changes or untracked_src)
+
+
+GIT_COMMIT, GIT_DIRTY = git_state()
+
+if GIT_DIRTY:
+    print(
+        f"AVISO: git_dirty=True -- há alterações não commitadas; "
+        f"o commit {GIT_COMMIT} não representa todo o código desta rodada."
+    )
+
+
 def split_name(path):
 
     return os.path.splitext(
@@ -166,7 +244,8 @@ for model_name in MODELS:
             databases_root=DATABASES_ROOT,
             model_name=model_name,
             few_shot_source_path=FEW_SHOT_SOURCE_PATH,
-            seed=SEED
+            seed=SEED,
+            max_per_db=MAX_PER_DB
         )
 
         print_generation_config(model_name)
@@ -185,7 +264,7 @@ for model_name in MODELS:
         continue
 
 
-    for n_shots in SHOT_SETTINGS:
+    for n_shots in SHOT_SETTINGS_BY_MODEL.get(model_name, SHOT_SETTINGS):
 
         # Zero-shot não possui estratégia de seleção.
         if n_shots == 0:
@@ -221,11 +300,15 @@ for model_name in MODELS:
                 "seed": SEED,
                 "gen_config": GEN_CONFIG,
                 "prompt_format": PROMPT_FORMAT,
+                "min_gen_budget": MIN_GEN_BUDGET,
+                "max_per_db": MAX_PER_DB,
                 "model": model_name,
                 "split": split_name(DATASET_PATH),
                 "few_shot_split": split_name(FEW_SHOT_SOURCE_PATH),
                 "n_samples": N_SAMPLES,
                 "transformers_version": transformers.__version__,
+                "git_commit": GIT_COMMIT,
+                "git_dirty": GIT_DIRTY,
             }
 
 
@@ -250,6 +333,7 @@ for model_name in MODELS:
 
                     result = {
                         "index": i,
+                        "status": "pipeline_error",
                         "error": str(e),
                         "error_type": type(e).__name__,
                         "traceback": traceback.format_exc(),
@@ -264,13 +348,15 @@ for model_name in MODELS:
 
                 else:
 
-                    status = (
-                        "OK"
-                        if result.get(
-                            "execution_match"
+                    if result["status"] == "context_overflow":
+                        status = (
+                            f"OVERFLOW ({result['prompt_tokens']}"
+                            f"/{result['context_limit']} tokens)"
                         )
-                        else "FAIL"
-                    )
+                    elif result.get("execution_match"):
+                        status = "OK"
+                    else:
+                        status = "FAIL"
 
                     print(
                         f"[{i+1}/{N_SAMPLES}] "
@@ -284,46 +370,12 @@ for model_name in MODELS:
                 )
 
 
-                n_exact_partial = sum(
-                    1
-                    for r in model_results
-                    if r.get("exact_match")
-                )
-
-                n_exec_partial = sum(
-                    1
-                    for r in model_results
-                    if r.get("execution_match")
-                )
-
-                n_done = len(
-                    model_results
-                )
-
-
                 partial_summary = {
-
                     "model": model_name,
-
                     "n_shots": n_shots,
-
                     "few_shot_strategy": strategy,
-
-                    "n_samples": n_done,
-
                     "n_samples_planned": N_SAMPLES,
-
-                    "exact_match_accuracy":
-                        n_exact_partial / n_done,
-
-                    "execution_accuracy":
-                        n_exec_partial / n_done,
-
-                    "pipeline_errors": sum(
-                        1 for r in model_results
-                        if r.get("error")
-                    ),
-
+                    **summarize_results(model_results),
                 }
 
 
@@ -337,44 +389,13 @@ for model_name in MODELS:
                 )
 
 
-            n_exact = sum(
-                1
-                for r in model_results
-                if r.get("exact_match")
-            )
-
-            n_exec = sum(
-                1
-                for r in model_results
-                if r.get("execution_match")
-            )
-
-            n_errors = sum(
-                1
-                for r in model_results
-                if r.get("error")
-            )
-
-
+            # Métricas sobre todas as amostras (overflow conta como falha)
+            # e só sobre as que couberam no contexto (*_fit, com n_fit).
             summary = {
-
                 "model": model_name,
-
                 "n_shots": n_shots,
-
                 "few_shot_strategy": strategy,
-
-                "n_samples": N_SAMPLES,
-
-                "exact_match_accuracy":
-                    n_exact / N_SAMPLES,
-
-                "execution_accuracy":
-                    n_exec / N_SAMPLES,
-
-                "pipeline_errors":
-                    n_errors,
-
+                **summarize_results(model_results),
             }
 
 

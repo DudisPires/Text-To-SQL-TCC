@@ -40,6 +40,26 @@ PREFILL = "SELECT"
 STOP_STRINGS = [";"]
 
 
+# Orçamento mínimo de geração: se o contexto do modelo não deixar pelo menos
+# esse número de tokens livres após o prompt, a amostra não é gerada e recebe
+# status "context_overflow" (sem truncar schema nem exemplos).
+MIN_GEN_BUDGET = int(os.environ.get("EVAL_MIN_GEN_BUDGET", 128))
+
+
+def generation_budget(prompt_tokens, context_limit):
+    """
+    Retorna o max_new_tokens efetivo da amostra, ou None se o orçamento
+    (context_limit - prompt_tokens) for menor que MIN_GEN_BUDGET.
+    """
+
+    budget = context_limit - prompt_tokens
+
+    if budget < MIN_GEN_BUDGET:
+        return None
+
+    return min(GEN_CONFIG["max_new_tokens"], budget)
+
+
 def print_generation_config(model_name):
     """
     Imprime o generation_config padrão do modelo e o efetivo após aplicar
@@ -107,9 +127,12 @@ def build_model_input(tokenizer, prompt):
 def generate_sql(prompt, model_name):
     """
     Retorna um dict com:
+    - status: "ok" ou "context_overflow" (prompt sem orçamento de geração;
+      nesse caso generate não é chamado e sql/raw_response são None);
     - sql: SQL extraída;
     - raw_response: apenas os tokens gerados, sem o prompt (e sem o prefill);
     - prompt: texto final enviado ao modelo, incluindo o prefill;
+    - prompt_tokens, context_limit, effective_max_new_tokens;
     - generation_time_s: tempo de geração da amostra.
     """
 
@@ -133,12 +156,34 @@ def generate_sql(prompt, model_name):
             return_tensors="pt"
         ).to(model.device)
 
+        # Mesmos tokens que vão ao generate.
+        prompt_tokens = inputs["input_ids"].shape[1]
+        context_limit = model.config.max_position_embeddings
+
+        max_new_tokens = generation_budget(prompt_tokens, context_limit)
+
+        result = {
+            "status": "ok",
+            "sql": None,
+            "raw_response": None,
+            "prompt": input_text,
+            "prompt_tokens": prompt_tokens,
+            "context_limit": context_limit,
+            "effective_max_new_tokens": max_new_tokens,
+            "generation_time_s": None,
+        }
+
+        if max_new_tokens is None:
+            result["status"] = "context_overflow"
+            return result
+
         start = time.perf_counter()
 
+        # GEN_CONFIG global não é alterado; só max_new_tokens muda por chamada.
         with torch.no_grad():
             outputs = model.generate(
                 **inputs,
-                **GEN_CONFIG,
+                **{**GEN_CONFIG, "max_new_tokens": max_new_tokens},
                 **stop_kwargs,
                 pad_token_id=tokenizer.eos_token_id
             )
@@ -152,12 +197,13 @@ def generate_sql(prompt, model_name):
             skip_special_tokens=True
         )
 
-        return {
+        result.update({
             "sql": extract_sql(raw_response, prefill=prefill),
             "raw_response": raw_response,
-            "prompt": input_text,
             "generation_time_s": generation_time_s,
-        }
+        })
+
+        return result
 
     finally:
         # Libera tensores intermediários e cache CUDA mesmo se a geração falhar
