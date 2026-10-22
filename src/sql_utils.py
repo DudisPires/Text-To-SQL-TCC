@@ -1,7 +1,7 @@
 import re
 
 
-def extract_sql(raw_output: str) -> str:
+def extract_sql(raw_output: str, prefill: str = "") -> str:
     """
     Extrai uma única instrução SQL limpa a partir da saída bruta do modelo.
 
@@ -11,6 +11,18 @@ def extract_sql(raw_output: str) -> str:
     - explicações em linguagem natural após a query
     - múltiplas instruções separadas por ';' (sqlite3 só executa uma por vez)
     """
+    # Com prefill (ex: "SELECT" no fim do prompt), o modelo gera apenas a
+    # continuação; o prefill é recolocado antes da extração. O espaço entre
+    # os dois é necessário porque tokenizers SentencePiece (ex: TinyLlama)
+    # decodificam o primeiro token gerado sem o espaço inicial, o que geraria
+    # "SELECTsinger.Name ...". Se o modelo repetir o prefill por conta
+    # própria, ele não é duplicado. Com prefill="" (formato "legacy") o
+    # comportamento é o original.
+    if prefill and not re.match(
+        rf"\s*{re.escape(prefill)}\b", raw_output, re.IGNORECASE
+    ):
+        raw_output = prefill + " " + raw_output
+
     text = raw_output.strip()
 
     # Remove blocos de markdown, se existirem

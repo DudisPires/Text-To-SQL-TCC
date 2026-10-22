@@ -22,7 +22,7 @@ class FewShotExampleBank:
         embedding_model_name="sentence-transformers/all-MiniLM-L6-v2"
     ):
         self.dataset = dataset
-        self.rng = random.Random(seed)
+        self.seed = seed
 
         print(
             f"Carregando modelo de embeddings: "
@@ -56,14 +56,43 @@ class FewShotExampleBank:
             f"{len(self.questions)} perguntas."
         )
 
-    def sample(self, n):
+        self.normalized_questions = [
+            self._normalize(q) for q in self.questions
+        ]
+
+    @staticmethod
+    def _normalize(question):
+
+        return " ".join(question.lower().split())
+
+    def _excluding(self, question, indices):
+        """
+        Remove dos índices os exemplos cuja pergunta é idêntica à pergunta
+        avaliada (algumas perguntas do dev se repetem no train).
+        """
+
+        target = self._normalize(question)
+
+        return [
+            int(idx) for idx in indices
+            if self.normalized_questions[idx] != target
+        ]
+
+    def sample(self, n, index, question):
         """
         Seleciona n exemplos aleatoriamente.
+
+        Para cada pergunta avaliada (index) é sorteada uma única ordem dos
+        exemplos, com gerador semeado por (seed, index), e são usados os n
+        primeiros -- assim a seleção com k exemplos é prefixo da seleção com
+        mais exemplos, e a quantidade de exemplos fica isolada como variável.
         """
-        indices = self.rng.sample(
-            range(len(self.dataset.dataset)),
-            n
-        )
+        rng = random.Random(f"{self.seed}:{index}")
+
+        order = list(range(len(self.dataset.dataset)))
+        rng.shuffle(order)
+
+        indices = self._excluding(question, order)[:n]
 
         return self._build_examples(indices)
 
@@ -84,8 +113,11 @@ class FewShotExampleBank:
 
         similarities = self.question_embeddings @ question_embedding
 
-        # Índices ordenados da maior para a menor similaridade.
-        top_indices = np.argsort(-similarities)[:n]
+        # Índices ordenados da maior para a menor similaridade; a ordenação
+        # estável fixa a ordem dos empates, então o top-k é prefixo do top-(k+1).
+        ranked = np.argsort(-similarities, kind="stable")
+
+        top_indices = self._excluding(question, ranked)[:n]
 
         return self._build_examples(top_indices)
 
