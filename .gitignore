@@ -6,6 +6,13 @@ __pycache__/
 # C extensions
 *.so
 
+#Minhas pastas
+
+data/
+hf_cache/
+results/
+
+
 # Distribution / packaging
 .Python
 build/
