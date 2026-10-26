@@ -29,7 +29,7 @@ import torch
 from transformers import AutoTokenizer
 
 import pipeline
-import compare_conditions
+from analysis import compare_conditions
 from metrics import summarize_results
 from spider_files.spider_pipeline import SpiderPipeline
 

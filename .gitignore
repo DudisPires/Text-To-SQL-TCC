@@ -11,6 +11,8 @@ __pycache__/
 data/
 hf_cache/
 results/
+# Já coberto por results/; explícito para não ser versionado se a regra acima mudar.
+results/session_log.csv
 
 
 # Distribution / packaging
