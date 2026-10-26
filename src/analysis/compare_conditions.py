@@ -5,11 +5,11 @@ para que a diferença de métricas não venha de conjuntos de perguntas
 diferentes.
 
 Uso:
-    python compare_conditions.py DIR_A DIR_B
+    python -m analysis.compare_conditions DIR_A DIR_B
         pareia os arquivos de rodada com o mesmo nome (mesmo modelo, k e
         estratégia) nos dois diretórios;
 
-    python compare_conditions.py RODADA_A.json RODADA_B.json
+    python -m analysis.compare_conditions RODADA_A.json RODADA_B.json
         compara duas rodadas específicas (ex: k=3 e k=6 do mesmo diretório).
 """
 

@@ -8,7 +8,7 @@ Usa apenas tokenizer e config (sem GPU) e a mesma regra de overflow da
 avaliação (pipeline.generation_budget, com EVAL_MIN_GEN_BUDGET).
 
 Uso (a partir de src/):
-    HF_HUB_CACHE=../hf_cache HF_HUB_OFFLINE=1 ../venv/bin/python context_overflow_breakdown.py
+    HF_HUB_CACHE=../hf_cache HF_HUB_OFFLINE=1 ../venv/bin/python -m analysis.context_overflow_breakdown
 
 Saída: results/context_overflow_breakdown.csv (uma linha por pergunta e exemplo)
 """
@@ -20,8 +20,8 @@ from collections import Counter
 import numpy as np
 from transformers import AutoConfig, AutoTokenizer
 
-import context_budget_report as budget
-from context_budget_report import pipeline
+from analysis import context_budget_report as budget
+from analysis.context_budget_report import pipeline
 
 
 MODEL = "microsoft/phi-2"

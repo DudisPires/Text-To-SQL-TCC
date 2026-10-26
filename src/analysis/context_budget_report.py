@@ -7,7 +7,7 @@ FewShotExampleBank carrega o modelo de embeddings na CPU para a seleção por
 similaridade, como na avaliação.
 
 Uso (respeita HF_HUB_OFFLINE e HF_HUB_CACHE), a partir de src/:
-    HF_HUB_CACHE=../hf_cache HF_HUB_OFFLINE=1 ../venv/bin/python context_budget_report.py
+    HF_HUB_CACHE=../hf_cache HF_HUB_OFFLINE=1 ../venv/bin/python -m analysis.context_budget_report
 
 Respeita EVAL_MAX_PER_DB (diversidade por banco na seleção few-shot).
 
@@ -17,14 +17,13 @@ Saídas:
 
 Modo de comparação da restrição max_per_db (desligada x 1), para Phi-2 e
 TinyLlama, k = 1, 2, 3, 4, 6, nas duas estratégias:
-    ../venv/bin/python context_budget_report.py --compare-maxdb
+    ../venv/bin/python -m analysis.context_budget_report --compare-maxdb
     -> results/context_budget_maxdb.csv
 """
 
 import argparse
 import csv
 import os
-import sys
 from collections import defaultdict
 
 import numpy as np
@@ -32,23 +31,19 @@ import numpy as np
 # O formato é lido de EVAL_PROMPT_FORMAT na importação de pipeline.py.
 os.environ["EVAL_PROMPT_FORMAT"] = "model_specific"
 
-SRC_DIR = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, SRC_DIR)
-
 from transformers import AutoConfig, AutoTokenizer
 
 import pipeline
 from spider_files.spider_pipeline import SpiderPipeline
 from spider_files.few_shot_examples import parse_max_per_db
+from experiments import paths
 
 assert pipeline.PROMPT_FORMAT == "model_specific", pipeline.PROMPT_FORMAT
 
 
-REPO_DIR = os.path.dirname(SRC_DIR)
+SPIDER_DIR = paths.spider_dir()
 
-SPIDER_DIR = os.path.join(REPO_DIR, "data", "datasets", "archive", "spider")
-
-RESULTS_DIR = os.path.join(REPO_DIR, "results")
+RESULTS_DIR = paths.results_dir()
 
 MODELS = [
     "microsoft/phi-2",
