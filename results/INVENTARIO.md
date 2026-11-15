@@ -1,11 +1,11 @@
 # Inventário dos resultados
 
-- Commit atual (HEAD): `c9ed27b028b014128cf876c00aba619d31abfe2e` (branch `reeval-final`); as alterações de análise desta etapa ainda não estão commitadas.
+- Código de análise e resultados: commit `1d1f5ba` (branch `reeval-final`); os `run.json` foram gerados até o commit `c9ed27b` (ver a coluna "commit da última sessão").
 - Gerado em: 2026-11-13
 - Número de `run.json` em `results/runs/`: **30**
 - Ordem das perguntas: permutação fixa do dev (`order_seed=42`); N = as N primeiras da permutação.
 - Métricas finais: reavaliação offline (`results/reeval/`, versão `reeval-v2.0`).
-- Tag sugerida para o commit com estes resultados: **`resultados-v1`**
+- Tag: **`resultados-v1`**, no commit que atualiza este inventário (logo após `1d1f5ba`).
 
 ## Configurações
 
