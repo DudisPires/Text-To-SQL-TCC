@@ -10,9 +10,26 @@ __pycache__/
 
 data/
 hf_cache/
-results/
-# Já coberto por results/; explícito para não ser versionado se a regra acima mudar.
+
+# results/: tudo ignorado (runs, logs, JSON por run), exceto as tabelas e figuras
+# finais. "results/*" (e não "results/") para que as exceções "!" funcionem.
+results/*
+!results/context_*.csv
+!results/INVENTARIO.md
+!results/reeval/
+results/reeval/*
+!results/reeval/*.csv
+!results/reeval/manifesto.json
+!results/reeval/relatorio_consistencia.txt
+!results/figures/
+results/figures/*
+!results/figures/*.png
+!results/figures/*.pdf
+!results/figures/*.csv
+# Já coberto por results/*; explícito para não ser versionado se a regra acima mudar.
 results/session_log.csv
+results/runs/
+results/reeval/reeval_*.json
 
 
 # Distribution / packaging
