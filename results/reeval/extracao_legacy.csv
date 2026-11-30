@@ -1,0 +1,8 @@
+modelo,n,EX_extrator_original,EX_extrator_robusto,SQL_executavel_original,SQL_executavel_robusto,n_sql_alterada,EX_model_specific_extrator_original,EX_model_specific_extrator_robusto,n_sql_alterada_model_specific,n_pareado,b_so_legacy_robusto,c_so_model_specific_robusto,p_mcnemar_robusto
+Qwen2.5-3B,300,0.5800,0.5800,0.8867,0.8900,1,0.5900,0.5900,1,300,12,15,0.7011
+TinyLlama-1.1B,300,0.1367,0.1367,0.4733,0.4867,4,0.1100,0.1100,2,300,24,16,0.2682
+Phi-2,300,0.0700,0.2133,0.1733,0.4933,96,0.1967,0.1967,2,300,35,30,0.6201
+# N = 300 primeiras perguntas da permutação (order_seed=42) - as mesmas nos dois formatos
+# colunas sem sufixo = formato legacy; *_model_specific = model_specific k=0 (prefill SELECT recolocado antes do extrator robusto)
+# overflow/pipeline_error sem saída bruta contam como falha nos dois extratores; nada é excluído
+# McNemar exato bilateral (binomial, math.comb), extrator robusto nos dois formatos, pareado por pergunta; b = só legacy acerta; c = só model_specific acerta; sem correção para múltiplas comparações

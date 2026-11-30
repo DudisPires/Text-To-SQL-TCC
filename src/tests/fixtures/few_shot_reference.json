@@ -1,0 +1,1310 @@
+{
+ "seed": 42,
+ "k": 6,
+ "indices": [
+  188,
+  191,
+  259,
+  298,
+  430,
+  474,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "random": {
+  "188": [
+   {
+    "question": "Find the number of customers in the banks at New York City.",
+    "sql": "SELECT sum(no_of_customers) FROM bank WHERE city  =  'New York City'",
+    "db_id": "loan_1"
+   },
+   {
+    "question": "Show the names of authors from college \"Florida\" or \"Temple\"",
+    "sql": "SELECT Author FROM submission WHERE College  =  \"Florida\" OR College  =  \"Temple\"",
+    "db_id": "workshop_paper"
+   },
+   {
+    "question": "What is the least popular kind of decor?",
+    "sql": "SELECT T2.decor FROM Reservations AS T1 JOIN Rooms AS T2 ON T1.Room  =  T2.RoomId GROUP BY T2.decor ORDER BY count(T2.decor) ASC LIMIT 1;",
+    "db_id": "inn_1"
+   },
+   {
+    "question": "What is the average ticket sales gross in dollars of films?",
+    "sql": "SELECT avg(Gross_in_dollar) FROM film",
+    "db_id": "film_rank"
+   },
+   {
+    "question": "What are the ids of all reviewers who have not given 4 stars at least once?",
+    "sql": "SELECT rID FROM Rating WHERE stars != 4",
+    "db_id": "movie_1"
+   },
+   {
+    "question": "How much did the the player with first name Len and last name Barker earn between 1985 to 1990 in total?",
+    "sql": "SELECT sum(T1.salary) FROM salary AS T1 JOIN player AS T2 ON T1.player_id = T2.player_id WHERE T2.name_first  =  'Len' AND T2.name_last = 'Barker' AND T1.year BETWEEN 1985 AND 1990;",
+    "db_id": "baseball_1"
+   }
+  ],
+  "191": [
+   {
+    "question": "Show the order ids and the number of items in each order.",
+    "sql": "SELECT order_id ,  count(*) FROM Order_items GROUP BY order_id",
+    "db_id": "customers_and_invoices"
+   },
+   {
+    "question": "Who directed Avatar?",
+    "sql": "SELECT director FROM Movie WHERE title  = 'Avatar'",
+    "db_id": "movie_1"
+   },
+   {
+    "question": "What are the names of the aircraft that the least people are certified to fly?",
+    "sql": "SELECT T2.name FROM Certificate AS T1 JOIN Aircraft AS T2 ON T2.aid  =  T1.aid GROUP BY T1.aid ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "What are the names of the different artists that have produced a song in English but have never receieved a rating higher than 8?",
+    "sql": "SELECT DISTINCT artist_name FROM song WHERE languages  =  \"english\" EXCEPT SELECT DISTINCT artist_name FROM song WHERE rating  >  8",
+    "db_id": "music_1"
+   },
+   {
+    "question": "display the full name (first and last), hire date, salary, and department number for those employees whose first name does not containing the letter M.",
+    "sql": "SELECT first_name ,  last_name ,  hire_date ,  salary ,  department_id FROM employees WHERE first_name NOT LIKE '%M%'",
+    "db_id": "hr_1"
+   },
+   {
+    "question": "What is the number of wins the team Boston Red Stockings got in the postseasons each year in history?",
+    "sql": "SELECT count(*) ,  T1.year FROM postseason AS T1 JOIN team AS T2 ON T1.team_id_winner  =  T2.team_id_br WHERE T2.name  =  'Boston Red Stockings' GROUP BY T1.year",
+    "db_id": "baseball_1"
+   }
+  ],
+  "259": [
+   {
+    "question": "List the name of rooms with king or queen bed.",
+    "sql": "SELECT roomName FROM Rooms WHERE bedType  =  \"King\" OR bedType  =  \"Queen\";",
+    "db_id": "inn_1"
+   },
+   {
+    "question": "Please show different types of artworks with the corresponding number of artworks of each type.",
+    "sql": "SELECT TYPE ,  COUNT(*) FROM artwork GROUP BY TYPE",
+    "db_id": "entertainment_awards"
+   },
+   {
+    "question": "What are the names of all instructors with a higher salary than any of the instructors in the Biology department?",
+    "sql": "SELECT name FROM instructor WHERE salary  >  (SELECT max(salary) FROM instructor WHERE dept_name  =  'Biology')",
+    "db_id": "college_2"
+   },
+   {
+    "question": "Find the phone numbers of customers using the most common policy type among the available policies.",
+    "sql": "SELECT customer_phone FROM available_policies WHERE policy_type_code  =  (SELECT policy_type_code FROM available_policies GROUP BY policy_type_code ORDER BY count(*) DESC LIMIT 1)",
+    "db_id": "insurance_fnol"
+   },
+   {
+    "question": "Which member names corresponding to members who are not in the Progress Party?",
+    "sql": "SELECT T1.member_name FROM Member AS T1 JOIN party AS T2 ON T1.party_id  =  T2.party_id WHERE T2.Party_name != \"Progress Party\"",
+    "db_id": "party_people"
+   },
+   {
+    "question": "Which student visited restaurant most often? List student's first name and last name.",
+    "sql": "SELECT Student.Fname , Student.Lname FROM Student JOIN Visits_Restaurant ON Student.StuID = Visits_Restaurant.StuID GROUP BY Student.StuID ORDER BY count(*) DESC LIMIT 1;",
+    "db_id": "restaurant_1"
+   }
+  ],
+  "298": [
+   {
+    "question": "What are the titles of papers published by \"Jeremy Gibbons\"?",
+    "sql": "SELECT t3.title FROM authors AS t1 JOIN authorship AS t2 ON t1.authid  =  t2.authid JOIN papers AS t3 ON t2.paperid  =  t3.paperid WHERE  t1.fname  =  \"Jeremy\" AND t1.lname  =  \"Gibbons\"",
+    "db_id": "icfp_1"
+   },
+   {
+    "question": "Give the color description that is least common across products.",
+    "sql": "SELECT t2.color_description FROM products AS t1 JOIN ref_colors AS t2 ON t1.color_code  =  t2.color_code GROUP BY t2.color_description ORDER BY count(*) ASC LIMIT 1",
+    "db_id": "products_gen_characteristics"
+   },
+   {
+    "question": "How many times the number of adults and kids staying in a room reached the maximum capacity of the room?",
+    "sql": "SELECT count(*) FROM Reservations AS T1 JOIN Rooms AS T2 ON T1.Room  =  T2.RoomId WHERE T2.maxOccupancy  =  T1.Adults + T1.Kids;",
+    "db_id": "inn_1"
+   },
+   {
+    "question": "What are the names of documents that have both one of the three most common types and one of three most common structures?",
+    "sql": "SELECT document_name FROM documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 3 INTERSECT SELECT document_name FROM documents GROUP BY document_structure_code ORDER BY count(*) DESC LIMIT 3",
+    "db_id": "document_management"
+   },
+   {
+    "question": "List the names of all music genres.",
+    "sql": "SELECT Name FROM GENRE",
+    "db_id": "chinook_1"
+   },
+   {
+    "question": "How many different advisors are listed?",
+    "sql": "SELECT count(DISTINCT advisor) FROM Student",
+    "db_id": "allergy_1"
+   }
+  ],
+  "430": [
+   {
+    "question": "Return the names of the gymnasts.",
+    "sql": "SELECT T2.Name FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID",
+    "db_id": "gymnast"
+   },
+   {
+    "question": "How many scientists do not have any projects assigned to them?",
+    "sql": "SELECT count(*) FROM scientists WHERE ssn NOT IN (SELECT scientist FROM AssignedTo)",
+    "db_id": "scientist_1"
+   },
+   {
+    "question": "How many students have cat allergies?",
+    "sql": "SELECT count(*) FROM Has_allergy WHERE Allergy  =  \"Cat\"",
+    "db_id": "allergy_1"
+   },
+   {
+    "question": "Find the state and country of all cities with post code starting with 4.",
+    "sql": "SELECT state_province_county ,  country FROM addresses WHERE zip_postcode LIKE \"4%\"",
+    "db_id": "customers_and_addresses"
+   },
+   {
+    "question": "Return the category code and typical price of 'cumin'.",
+    "sql": "SELECT product_category_code ,  typical_buying_price FROM products WHERE product_name  =  \"cumin\"",
+    "db_id": "products_gen_characteristics"
+   },
+   {
+    "question": "What are the first names of all teachers who have taught a course and the corresponding descriptions?",
+    "sql": "SELECT T2.emp_fname ,  T3.crs_description FROM CLASS AS T1 JOIN employee AS T2 ON T1.prof_num  =  T2.emp_num JOIN course AS T3 ON T1.crs_code  =  T3.crs_code",
+    "db_id": "college_1"
+   }
+  ],
+  "474": [
+   {
+    "question": "What are the three largest cities in terms of regional population?",
+    "sql": "SELECT city FROM city ORDER BY regional_population DESC LIMIT 3",
+    "db_id": "city_record"
+   },
+   {
+    "question": "Which catalog contents has price above 700 dollars? Show their catalog entry names and capacities.",
+    "sql": "SELECT catalog_entry_name ,  capacity FROM Catalog_Contents WHERE price_in_dollars  >  700",
+    "db_id": "product_catalog"
+   },
+   {
+    "question": "What is the count of aircrafts that have a distance between 1000 and 5000?",
+    "sql": "SELECT count(*) FROM Aircraft WHERE distance BETWEEN 1000 AND 5000",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "What are the hometowns that are shared by at least two gymnasts?",
+    "sql": "SELECT T2.Hometown FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID GROUP BY T2.Hometown HAVING COUNT(*)  >=  2",
+    "db_id": "gymnast"
+   },
+   {
+    "question": "return the smallest salary for every departments.",
+    "sql": "SELECT MIN(salary) ,  department_id FROM employees GROUP BY department_id",
+    "db_id": "hr_1"
+   },
+   {
+    "question": "What is the name of the tourist attraction that is associated with the photo \"game1\"?",
+    "sql": "SELECT T2.Name FROM PHOTOS AS T1 JOIN TOURIST_ATTRACTIONS AS T2 ON T1.Tourist_Attraction_ID  =  T2.Tourist_Attraction_ID WHERE T1.Name  =  \"game1\"",
+    "db_id": "cre_Theme_park"
+   }
+  ],
+  "0": [
+   {
+    "question": "Which catalog content has the highest height? Give me the catalog entry name.",
+    "sql": "SELECT catalog_entry_name FROM catalog_contents ORDER BY height DESC LIMIT 1",
+    "db_id": "product_catalog"
+   },
+   {
+    "question": "Show ids for all employees with at least 100000 salary.",
+    "sql": "SELECT eid FROM Employee WHERE salary  >  100000",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "Count the number of all the calendar items.",
+    "sql": "SELECT count(*) FROM Ref_calendar",
+    "db_id": "cre_Doc_Tracking_DB"
+   },
+   {
+    "question": "List the name of film studio that have the most number of films.",
+    "sql": "SELECT Studio FROM film GROUP BY Studio ORDER BY COUNT(*) DESC LIMIT 1",
+    "db_id": "film_rank"
+   },
+   {
+    "question": "Who is the oldest person whose job is student?",
+    "sql": "SELECT name FROM Person WHERE job  =  'student' AND age  =  (SELECT max(age) FROM person WHERE job  =  'student' )",
+    "db_id": "network_2"
+   },
+   {
+    "question": "Show all the distinct buildings that have faculty rooms.",
+    "sql": "SELECT DISTINCT building FROM Faculty",
+    "db_id": "activity_1"
+   }
+  ],
+  "1": [
+   {
+    "question": "Find the phone number of all the customers and staff.",
+    "sql": "SELECT phone_number FROM customers UNION SELECT phone_number FROM staff",
+    "db_id": "customer_complaints"
+   },
+   {
+    "question": "Return the first names of the 5 staff members who have handled the most complaints.",
+    "sql": "SELECT t1.first_name FROM staff AS t1 JOIN complaints AS t2 ON t1.staff_id  =  t2.staff_id GROUP BY t2.staff_id ORDER BY count(*) LIMIT 5",
+    "db_id": "customer_complaints"
+   },
+   {
+    "question": "Find the names of all reviewers who rated Gone with the Wind.",
+    "sql": "SELECT DISTINCT T3.name FROM Rating AS T1 JOIN Movie AS T2 ON T1.mID  =  T2.mID JOIN Reviewer AS T3 ON T1.rID  =  T3.rID WHERE T2.title  =  'Gone with the Wind'",
+    "db_id": "movie_1"
+   },
+   {
+    "question": "What are the forenames and surnames of all unique drivers who had a lap time of less than 93000 milliseconds?",
+    "sql": "SELECT DISTINCT T1.forename ,  T1.surname FROM drivers AS T1 JOIN laptimes AS T2 ON T1.driverid = T2.driverid WHERE T2.milliseconds < 93000",
+    "db_id": "formula_1"
+   },
+   {
+    "question": "What is the total point count of the youngest gymnast?",
+    "sql": "SELECT T1.Total_Points FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID ORDER BY T2.Age ASC LIMIT 1",
+    "db_id": "gymnast"
+   },
+   {
+    "question": "Find the total credits of courses provided by different department.",
+    "sql": "SELECT sum(credits) ,  dept_name FROM course GROUP BY dept_name",
+    "db_id": "college_2"
+   }
+  ],
+  "2": [
+   {
+    "question": "What are the average amount purchased and value purchased for the supplier who supplies the most products.",
+    "sql": "SELECT avg(total_amount_purchased) ,  avg(total_value_purchased) FROM Product_Suppliers WHERE supplier_id  =  (SELECT supplier_id FROM Product_Suppliers GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1)",
+    "db_id": "department_store"
+   },
+   {
+    "question": "What is maximum group equity shareholding of the companies?",
+    "sql": "SELECT max(group_equity_shareholding) FROM operate_company",
+    "db_id": "flight_company"
+   },
+   {
+    "question": "What is the average number of attendees for performances?",
+    "sql": "SELECT avg(Attendance) FROM performance",
+    "db_id": "performance_attendance"
+   },
+   {
+    "question": "Show all the locations with at least two cinemas with capacity above 300.",
+    "sql": "SELECT LOCATION FROM cinema WHERE capacity  >  300 GROUP BY LOCATION HAVING count(*)  >=  2",
+    "db_id": "cinema"
+   },
+   {
+    "question": "What are the distinct visit dates?",
+    "sql": "SELECT DISTINCT Visit_Date FROM VISITS",
+    "db_id": "cre_Theme_park"
+   },
+   {
+    "question": "What are the product id and product type of the cheapest product?",
+    "sql": "SELECT product_id ,  product_type_code FROM products ORDER BY product_price LIMIT 1",
+    "db_id": "department_store"
+   }
+  ],
+  "3": [
+   {
+    "question": "Count the number of companies.",
+    "sql": "SELECT count(*) FROM Companies",
+    "db_id": "company_office"
+   },
+   {
+    "question": "List the dates of enrollment and completion of the student with personal name \"Karson\".",
+    "sql": "SELECT T1.date_of_enrolment ,  T1.date_of_completion FROM Student_Course_Enrolment AS T1 JOIN Students AS T2 ON T1.student_id  =  T2.student_id WHERE T2.personal_name  =  \"Karson\"",
+    "db_id": "e_learning"
+   },
+   {
+    "question": "When did the staff member Janessa Sawayn leave the company?",
+    "sql": "SELECT date_left_staff FROM Staff WHERE first_name = \"Janessa\" AND last_name = \"Sawayn\";",
+    "db_id": "driving_school"
+   },
+   {
+    "question": "How many heads of the departments are older than 56 ?",
+    "sql": "SELECT count(*) FROM head WHERE age  >  56",
+    "db_id": "department_management"
+   },
+   {
+    "question": "Return the ids of the two department store chains with the most department stores.",
+    "sql": "SELECT dept_store_chain_id FROM department_stores GROUP BY dept_store_chain_id ORDER BY count(*) DESC LIMIT 2",
+    "db_id": "department_store"
+   },
+   {
+    "question": "What is the total amount of payment?",
+    "sql": "SELECT sum(Amount_Payment) FROM Payments",
+    "db_id": "insurance_policies"
+   }
+  ],
+  "4": [
+   {
+    "question": "What is the average age of all artists?",
+    "sql": "SELECT avg(Age) FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Give the classes that have more than two captains.",
+    "sql": "SELECT CLASS FROM captain GROUP BY CLASS HAVING count(*)  >  2",
+    "db_id": "ship_1"
+   },
+   {
+    "question": "Show different occupations along with the number of players in each occupation.",
+    "sql": "SELECT Occupation ,  COUNT(*) FROM player GROUP BY Occupation",
+    "db_id": "riding_club"
+   },
+   {
+    "question": "What is the description of document status code 'working'?",
+    "sql": "SELECT document_status_description FROM Ref_Document_Status WHERE document_status_code = \"working\";",
+    "db_id": "cre_Doc_Control_Systems"
+   },
+   {
+    "question": "What are the total purchases for members rated at level 6?",
+    "sql": "SELECT count(*) FROM purchase AS T1 JOIN member AS T2 ON T1.member_id  =  T2.member_id WHERE T2.level  =  6",
+    "db_id": "shop_membership"
+   },
+   {
+    "question": "Show the name of the shop that has the most kind of devices in stock.",
+    "sql": "SELECT T2.Shop_Name FROM stock AS T1 JOIN shop AS T2 ON T1.Shop_ID  =  T2.Shop_ID GROUP BY T1.Shop_ID ORDER BY COUNT(*) DESC LIMIT 1",
+    "db_id": "device"
+   }
+  ],
+  "5": [
+   {
+    "question": "What are the phone and email for customer Harold?",
+    "sql": "SELECT Customer_Phone ,  Customer_Email_Address FROM CUSTOMERS WHERE Customer_Name  =  \"Harold\"",
+    "db_id": "cre_Drama_Workshop_Groups"
+   },
+   {
+    "question": "Show the names of companies and the number of employees they have",
+    "sql": "SELECT T3.Name ,  COUNT(*) FROM employment AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID JOIN company AS T3 ON T1.Company_ID  =  T3.Company_ID GROUP BY T3.Name",
+    "db_id": "company_employee"
+   },
+   {
+    "question": "How many documents have expenses?",
+    "sql": "SELECT count(*) FROM Documents_with_expenses",
+    "db_id": "cre_Docs_and_Epenses"
+   },
+   {
+    "question": "What is the average latitude and longitude of stations located in San Jose city?",
+    "sql": "SELECT avg(lat) ,  avg(long) FROM station WHERE city  =  \"San Jose\"",
+    "db_id": "bike_1"
+   },
+   {
+    "question": "What is the gender of the student Linda Smith?",
+    "sql": "SELECT Sex FROM Student WHERE Fname = \"Linda\" AND Lname = \"Smith\";",
+    "db_id": "restaurant_1"
+   },
+   {
+    "question": "Return the structure description of the document that has been accessed the fewest number of times.",
+    "sql": "SELECT t2.document_structure_description FROM documents AS t1 JOIN document_structures AS t2 ON t1.document_structure_code  =  t2.document_structure_code GROUP BY t1.document_structure_code ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "document_management"
+   }
+  ],
+  "6": [
+   {
+    "question": "What is the project id and detail for the project with at least two documents?",
+    "sql": "SELECT T1.project_id ,  T1.project_details FROM Projects AS T1 JOIN Documents AS T2 ON T1.project_id  =  T2.project_id GROUP BY T1.project_id HAVING count(*)  >  2",
+    "db_id": "cre_Docs_and_Epenses"
+   },
+   {
+    "question": "Which classrooms are used by grade 5?",
+    "sql": "SELECT DISTINCT classroom FROM list WHERE grade  =  5",
+    "db_id": "student_1"
+   },
+   {
+    "question": "Count the number of customers who hold an account.",
+    "sql": "SELECT count(DISTINCT customer_id) FROM Accounts",
+    "db_id": "customers_card_transactions"
+   },
+   {
+    "question": "What is the booking status code of the apartment with apartment number \"Suite 634\"?",
+    "sql": "SELECT T1.booking_status_code FROM Apartment_Bookings AS T1 JOIN Apartments AS T2 ON T1.apt_id  =  T2.apt_id WHERE T2.apt_number  =  \"Suite 634\"",
+    "db_id": "apartment_rentals"
+   },
+   {
+    "question": "Which ministers are not a part of the Progress Party?",
+    "sql": "SELECT minister FROM party WHERE party_name != 'Progress Party'",
+    "db_id": "party_people"
+   },
+   {
+    "question": "What are the different states that had students successfully try out?",
+    "sql": "SELECT DISTINCT T1.state FROM college AS T1 JOIN tryout AS T2 ON T1.cName  =  T2.cName WHERE T2.decision  =  'yes'",
+    "db_id": "soccer_2"
+   }
+  ],
+  "7": [
+   {
+    "question": "Show all the distinct president votes made on 08/30/2015.",
+    "sql": "SELECT DISTINCT PRESIDENT_Vote FROM VOTING_RECORD WHERE Registration_Date  =  \"08/30/2015\"",
+    "db_id": "voter_2"
+   },
+   {
+    "question": "Show all video game types.",
+    "sql": "SELECT DISTINCT gtype FROM Video_games",
+    "db_id": "game_1"
+   },
+   {
+    "question": "What are the draft pick numbers and draft classes for players who play the Defender position?",
+    "sql": "SELECT Draft_Pick_Number ,  Draft_Class FROM match_season WHERE POSITION  =  \"Defender\"",
+    "db_id": "match_season"
+   },
+   {
+    "question": "What are the names of enzymes in the medicine named 'Amisulpride' that can serve as an 'inhibitor'?",
+    "sql": "SELECT T1.name FROM enzyme AS T1 JOIN medicine_enzyme_interaction AS T2 ON T1.id  =  T2.enzyme_id JOIN medicine AS T3 ON T2.medicine_id  =  T3.id WHERE T3.name  =  'Amisulpride' AND T2.interaction_type  =  'inhibitor'",
+    "db_id": "medicine_enzyme_interaction"
+   },
+   {
+    "question": "What are the three largest cities in terms of regional population?",
+    "sql": "SELECT city FROM city ORDER BY regional_population DESC LIMIT 3",
+    "db_id": "city_record"
+   },
+   {
+    "question": "How many kids stay in the room DAMIEN TRACHSEL checked in on Sep 21, 2010?",
+    "sql": "SELECT Kids FROM Reservations WHERE CheckIn  =  \"2010-09-21\" AND FirstName  =  \"DAMIEN\" AND LastName  =  \"TRACHSEL\";",
+    "db_id": "inn_1"
+   }
+  ],
+  "8": [
+   {
+    "question": "Give me the claim date, settlement date for all the claims whose claimed amount is larger than the average.",
+    "sql": "SELECT Date_Claim_Made ,  Date_Claim_Settled FROM Claims WHERE Amount_Claimed  >  ( SELECT avg(Amount_Claimed) FROM Claims )",
+    "db_id": "insurance_policies"
+   },
+   {
+    "question": "Find the number of characteristics that the product \"flax\" has.",
+    "sql": "SELECT count(*) FROM products AS t1 JOIN product_characteristics AS t2 ON t1.product_id  =  t2.product_id JOIN CHARACTERISTICS AS t3 ON t2.characteristic_id  =  t3.characteristic_id WHERE t1.product_name  =  \"flax\"",
+    "db_id": "products_gen_characteristics"
+   },
+   {
+    "question": "List the names of wrestlers in descending order of days held.",
+    "sql": "SELECT Name FROM wrestler ORDER BY Days_held DESC",
+    "db_id": "wrestler"
+   },
+   {
+    "question": "display the first and last name, department, city, and state province for each employee.",
+    "sql": "SELECT T1.first_name ,  T1.last_name ,  T2.department_name ,  T3.city ,  T3.state_province FROM employees AS T1 JOIN departments AS T2 ON T1.department_id  =  T2.department_id JOIN locations AS T3 ON T2.location_id  =  T3.location_id",
+    "db_id": "hr_1"
+   },
+   {
+    "question": "How many distinct characteristic names does the product \"cumin\" have?",
+    "sql": "SELECT count(DISTINCT t3.characteristic_name) FROM products AS t1 JOIN product_characteristics AS t2 ON t1.product_id  =  t2.product_id JOIN CHARACTERISTICS AS t3 ON t2.characteristic_id  =  t3.characteristic_id WHERE t1.product_name  =  \"sesame\"",
+    "db_id": "products_gen_characteristics"
+   },
+   {
+    "question": "Find id of the candidate who most recently accessed the course?",
+    "sql": "SELECT candidate_id FROM candidate_assessments ORDER BY assessment_date DESC LIMIT 1",
+    "db_id": "student_assessment"
+   }
+  ],
+  "9": [
+   {
+    "question": "How many exhibitions have a attendance more than 100 or have a ticket price below 10?",
+    "sql": "SELECT count(*) FROM exhibition_record AS T1 JOIN exhibition AS T2 ON T1.exhibition_id  =  T2.exhibition_id WHERE T1.attendance  >  100 OR T2.ticket_price  <  10",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "What is the largest major?",
+    "sql": "SELECT major FROM Student GROUP BY major ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "allergy_1"
+   },
+   {
+    "question": "Which physician was trained in the procedure that costs the most.",
+    "sql": "SELECT T1.name FROM physician AS T1 JOIN trained_in AS T2 ON T1.employeeid  =  T2.physician JOIN procedures AS T3 ON T3.code  =  T2.treatment ORDER BY T3.cost DESC LIMIT 1",
+    "db_id": "hospital_1"
+   },
+   {
+    "question": "How many ships are there?",
+    "sql": "SELECT count(*) FROM ship",
+    "db_id": "ship_mission"
+   },
+   {
+    "question": "Which course authors teach two or more courses? Give me their addresses and author IDs.",
+    "sql": "SELECT T1.address_line_1 ,  T2.author_id FROM Course_Authors_and_Tutors AS T1 JOIN Courses AS T2 ON T1.author_id  =  T2.author_id GROUP BY T2.author_id HAVING Count(*)  >=  2",
+    "db_id": "e_learning"
+   },
+   {
+    "question": "How many courses does the student with id 171 actually attend?",
+    "sql": "SELECT count(*) FROM courses AS T1 JOIN student_course_attendance AS T2 ON T1.course_id = T2.course_id WHERE T2.student_id = 171",
+    "db_id": "student_assessment"
+   }
+  ],
+  "10": [
+   {
+    "question": "How many tasks does each project have? List the task count and the project detail.",
+    "sql": "SELECT count(*) ,  T1.project_details FROM Projects AS T1 JOIN Tasks AS T2 ON T1.project_id  =  T2.project_id GROUP BY T1.project_id",
+    "db_id": "tracking_grants_for_research"
+   },
+   {
+    "question": "What is the name of each course and the corresponding number of student enrollment?",
+    "sql": "SELECT T1.course_name ,  COUNT(*) FROM Courses AS T1 JOIN Student_Course_Enrolment AS T2 ON T1.course_id  =  T2.course_id GROUP BY T1.course_name",
+    "db_id": "e_learning"
+   },
+   {
+    "question": "Find the department name of the instructor whose name contains 'Soisalon'.",
+    "sql": "SELECT dept_name FROM instructor WHERE name LIKE '%Soisalon%'",
+    "db_id": "college_2"
+   },
+   {
+    "question": "When was the document named \"Marry CV\" stored? Give me the date.",
+    "sql": "SELECT date_stored FROM All_documents WHERE Document_name  =  \"Marry CV\"",
+    "db_id": "cre_Doc_Tracking_DB"
+   },
+   {
+    "question": "What is the description for the CIS-220 and how many credits does it have?",
+    "sql": "SELECT crs_credit ,  crs_description FROM course WHERE crs_code  =  'CIS-220'",
+    "db_id": "college_1"
+   },
+   {
+    "question": "Find the first name and last name for the \"CTO\" of the club \"Hopkins Student Enterprises\"?",
+    "sql": "SELECT t3.fname ,  t3.lname FROM club AS t1 JOIN member_of_club AS t2 ON t1.clubid  =  t2.clubid JOIN student AS t3 ON t2.stuid  =  t3.stuid WHERE t1.clubname  =  \"Hopkins Student Enterprises\" AND t2.position  =  \"CTO\"",
+    "db_id": "club_1"
+   }
+  ],
+  "11": [
+   {
+    "question": "Show all party names and the number of members in each party.",
+    "sql": "SELECT T2.party_name ,  count(*) FROM Member AS T1 JOIN party AS T2 ON T1.party_id  =  T2.party_id GROUP BY T1.party_id",
+    "db_id": "party_people"
+   },
+   {
+    "question": "Which clubs have one or more members whose advisor is \"1121\"?",
+    "sql": "SELECT DISTINCT t1.clubname FROM club AS t1 JOIN member_of_club AS t2 ON t1.clubid  =  t2.clubid JOIN student AS t3 ON t2.stuid  =  t3.stuid WHERE t3.advisor  =  1121",
+    "db_id": "club_1"
+   },
+   {
+    "question": "What is the total kills of the perpetrators with height more than 1.84.",
+    "sql": "SELECT sum(T2.Killed) FROM people AS T1 JOIN perpetrator AS T2 ON T1.People_ID  =  T2.People_ID WHERE T1.Height  >  1.84",
+    "db_id": "perpetrator"
+   },
+   {
+    "question": "How many schools do not participate in the basketball match?",
+    "sql": "SELECT count(*) FROM university WHERE school_id NOT IN (SELECT school_id FROM basketball_match)",
+    "db_id": "university_basketball"
+   },
+   {
+    "question": "What are the invoice dates, order ids, and order details for all invoices?",
+    "sql": "SELECT T1.invoice_date ,  T1.order_id ,  T2.order_details FROM Invoices AS T1 JOIN Orders AS T2 ON T1.order_id  =  T2.order_id",
+    "db_id": "customers_and_invoices"
+   },
+   {
+    "question": "What are the ids of the two department store chains with the largest number of department stores?",
+    "sql": "SELECT dept_store_chain_id FROM department_stores GROUP BY dept_store_chain_id ORDER BY count(*) DESC LIMIT 2",
+    "db_id": "department_store"
+   }
+  ],
+  "12": [
+   {
+    "question": "Find the number of items without any review.",
+    "sql": "SELECT count(*) FROM item WHERE i_id NOT IN (SELECT i_id FROM review)",
+    "db_id": "epinions_1"
+   },
+   {
+    "question": "When do all the researcher role staff start to work, and when do they stop working?",
+    "sql": "SELECT date_from ,  date_to FROM Project_Staff WHERE role_code  =  'researcher'",
+    "db_id": "tracking_grants_for_research"
+   },
+   {
+    "question": "What are the numbers of races for each constructor id?",
+    "sql": "SELECT count(*) ,  constructorid FROM constructorStandings GROUP BY constructorid",
+    "db_id": "formula_1"
+   },
+   {
+    "question": "Find the name of the swimmer who has at least 2 records.",
+    "sql": "SELECT t1.name FROM swimmer AS t1 JOIN record AS t2 ON t1.id  =  t2.swimmer_id GROUP BY t2.swimmer_id HAVING count(*)  >=  2",
+    "db_id": "swimming"
+   },
+   {
+    "question": "Show the names of employees that work for companies with sales bigger than 200.",
+    "sql": "SELECT T2.Name FROM employment AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID JOIN company AS T3 ON T1.Company_ID  =  T3.Company_ID WHERE T3.Sales_in_Billion  >  200",
+    "db_id": "company_employee"
+   },
+   {
+    "question": "Find the average elevation of all airports for each country.",
+    "sql": "SELECT avg(elevation) ,  country FROM airports GROUP BY country",
+    "db_id": "flight_4"
+   }
+  ],
+  "13": [
+   {
+    "question": "What are the grapes, wineries and years for wines with price higher than 100, sorted by year?",
+    "sql": "SELECT Grape ,  Winery ,  YEAR FROM WINE WHERE Price  >   100 ORDER BY YEAR",
+    "db_id": "wine_1"
+   },
+   {
+    "question": "Find the id and surname of the driver who participated the most number of races?",
+    "sql": "SELECT T1.driverid ,  T1.surname FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid JOIN races AS T3 ON T2.raceid = T3.raceid GROUP BY T1.driverid ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "formula_1"
+   },
+   {
+    "question": "Who is the friend of Zach with longest year relationship?",
+    "sql": "SELECT friend FROM PersonFriend WHERE name =  'Zach' AND YEAR  =  (SELECT max(YEAR) FROM PersonFriend WHERE name =  'Zach')",
+    "db_id": "network_2"
+   },
+   {
+    "question": "What is the name and hours for the project which has the most scientists assigned to it?",
+    "sql": "SELECT T1.name ,  T1.hours FROM projects AS T1 JOIN assignedto AS T2 ON T1.code  =  T2.project GROUP BY T2.project ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "scientist_1"
+   },
+   {
+    "question": "Count the number of tracks that are part of the rock genre.",
+    "sql": "SELECT COUNT(*) FROM GENRE AS T1 JOIN TRACK AS T2 ON T1.GenreId  =  T2.GenreId WHERE T1.Name  =  \"Rock\"",
+    "db_id": "chinook_1"
+   },
+   {
+    "question": "Return the description for the courses named \"database\".",
+    "sql": "SELECT course_description FROM COURSES WHERE course_name  =  \"database\"",
+    "db_id": "e_learning"
+   }
+  ]
+ },
+ "similarity": {
+  "188": [
+   {
+    "question": "How many airlines are there?",
+    "sql": "SELECT count(*) FROM airlines",
+    "db_id": "flight_4"
+   },
+   {
+    "question": "What is the number of flights?",
+    "sql": "SELECT count(*) FROM Flight",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "Which countries has the most number of airlines?",
+    "sql": "SELECT country FROM airlines GROUP BY country ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "flight_4"
+   },
+   {
+    "question": "How many companies operates airlines in each airport?",
+    "sql": "SELECT T3.id ,  count(*) FROM operate_company AS T1 JOIN flight AS t2 ON T1.id  =  T2.company_id JOIN airport AS T3 ON T2.airport_id  =  T3.id GROUP BY T3.id",
+    "db_id": "flight_company"
+   },
+   {
+    "question": "What is the number of airlines based in Russia?",
+    "sql": "SELECT count(*) FROM airlines WHERE country  =  'Russia'",
+    "db_id": "flight_4"
+   },
+   {
+    "question": "What is the name of the country with the most number of home airlines?",
+    "sql": "SELECT country FROM airlines GROUP BY country ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "flight_4"
+   }
+  ],
+  "191": [
+   {
+    "question": "What is the number of flights?",
+    "sql": "SELECT count(*) FROM Flight",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "How many airlines are there?",
+    "sql": "SELECT count(*) FROM airlines",
+    "db_id": "flight_4"
+   },
+   {
+    "question": "How many aircrafts do we have?",
+    "sql": "SELECT count(*) FROM Aircraft",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "What is the total number of airlines?",
+    "sql": "SELECT count(*) FROM airlines",
+    "db_id": "flight_4"
+   },
+   {
+    "question": "What are the destinations and number of flights to each one?",
+    "sql": "SELECT destination ,  count(*) FROM Flight GROUP BY destination",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "What are the numbers of the shortest flights?",
+    "sql": "SELECT flno FROM Flight ORDER BY distance ASC LIMIT 3",
+    "db_id": "flight_1"
+   }
+  ],
+  "259": [
+   {
+    "question": "What is the number of employees?",
+    "sql": "SELECT count(*) FROM Employee",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "How many employees are there all together?",
+    "sql": "SELECT count(*) FROM employee",
+    "db_id": "college_1"
+   },
+   {
+    "question": "How many employees do we have?",
+    "sql": "SELECT count(*) FROM Employee",
+    "db_id": "flight_1"
+   },
+   {
+    "question": "How many employees do we have?",
+    "sql": "SELECT count(*) FROM Employees;",
+    "db_id": "cre_Doc_Control_Systems"
+   },
+   {
+    "question": "How many employees do we have?",
+    "sql": "SELECT count(*) FROM Employees",
+    "db_id": "cre_Doc_Tracking_DB"
+   },
+   {
+    "question": "How many employees who are IT staff are from each city?",
+    "sql": "SELECT count(*) ,  city FROM employees WHERE title  =  'IT Staff' GROUP BY city",
+    "db_id": "store_1"
+   }
+  ],
+  "298": [
+   {
+    "question": "Show the number of documents.",
+    "sql": "SELECT count(*) FROM Documents",
+    "db_id": "cre_Docs_and_Epenses"
+   },
+   {
+    "question": "Count the number of documents with expenses.",
+    "sql": "SELECT count(*) FROM Documents_with_expenses",
+    "db_id": "cre_Docs_and_Epenses"
+   },
+   {
+    "question": "Count the number of total papers.",
+    "sql": "SELECT count(*) FROM papers",
+    "db_id": "icfp_1"
+   },
+   {
+    "question": "Find the name and access counts of all documents, in alphabetic order of the document name.",
+    "sql": "SELECT document_name ,  access_count FROM documents ORDER BY document_name",
+    "db_id": "document_management"
+   },
+   {
+    "question": "Count the number of documents that do not have expenses.",
+    "sql": "SELECT count(*) FROM Documents WHERE document_id NOT IN ( SELECT document_id FROM Documents_with_expenses )",
+    "db_id": "cre_Docs_and_Epenses"
+   },
+   {
+    "question": "Find the total access count of all documents in the most popular document type.",
+    "sql": "SELECT sum(access_count) FROM documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "document_management"
+   }
+  ],
+  "430": [
+   {
+    "question": "How many players played each position?",
+    "sql": "SELECT POSITION ,  COUNT(*) FROM match_season GROUP BY POSITION",
+    "db_id": "match_season"
+   },
+   {
+    "question": "How many different positions of players are there?",
+    "sql": "SELECT count(DISTINCT POSITION) FROM player",
+    "db_id": "school_player"
+   },
+   {
+    "question": "How many players are from each country?",
+    "sql": "SELECT Country_name ,  COUNT(*) FROM country AS T1 JOIN match_season AS T2 ON T1.Country_id  =  T2.Country GROUP BY T1.Country_name",
+    "db_id": "match_season"
+   },
+   {
+    "question": "What is the total number of points for all players?",
+    "sql": "SELECT sum(Points) FROM player",
+    "db_id": "sports_competition"
+   },
+   {
+    "question": "Who are the different players and how many years has each played?",
+    "sql": "SELECT Player ,  Years_Played FROM player",
+    "db_id": "match_season"
+   },
+   {
+    "question": "How many different position for players are listed?",
+    "sql": "SELECT count(DISTINCT POSITION) FROM player",
+    "db_id": "sports_competition"
+   }
+  ],
+  "474": [
+   {
+    "question": "Show the country names and the corresponding number of players.",
+    "sql": "SELECT Country_name ,  COUNT(*) FROM country AS T1 JOIN match_season AS T2 ON T1.Country_id  =  T2.Country GROUP BY T1.Country_name",
+    "db_id": "match_season"
+   },
+   {
+    "question": "What are the three countries that the least players are from?",
+    "sql": "SELECT birth_country FROM player GROUP BY birth_country ORDER BY count(*) ASC LIMIT 3;",
+    "db_id": "baseball_1"
+   },
+   {
+    "question": "How many players are there?",
+    "sql": "SELECT count(*) FROM player",
+    "db_id": "riding_club"
+   },
+   {
+    "question": "For each player, what are their name, season, and country that they belong to?",
+    "sql": "SELECT T2.Season ,  T2.Player ,  T1.Country_name FROM country AS T1 JOIN match_season AS T2 ON T1.Country_id  =  T2.Country",
+    "db_id": "match_season"
+   },
+   {
+    "question": "List three countries which are the origins of the least players.",
+    "sql": "SELECT birth_country FROM player GROUP BY birth_country ORDER BY count(*) ASC LIMIT 3;",
+    "db_id": "baseball_1"
+   },
+   {
+    "question": "Who are the different players and how many years has each played?",
+    "sql": "SELECT Player ,  Years_Played FROM player",
+    "db_id": "match_season"
+   }
+  ],
+  "0": [
+   {
+    "question": "How many artists do we have?",
+    "sql": "SELECT count(*) FROM artist",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "How many songs are there?",
+    "sql": "SELECT count(*) FROM Songs",
+    "db_id": "music_2"
+   },
+   {
+    "question": "How many artists are there?",
+    "sql": "SELECT count(*) FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "How many songs have a shared vocal?",
+    "sql": "SELECT count(DISTINCT title) FROM vocals AS T1 JOIN songs AS T2 ON T1.songid  =  T2.songid WHERE TYPE  =  \"shared\"",
+    "db_id": "music_2"
+   },
+   {
+    "question": "How many albums are there?",
+    "sql": "SELECT count(*) FROM ALBUM",
+    "db_id": "chinook_1"
+   },
+   {
+    "question": "How many songs have a lead vocal?",
+    "sql": "SELECT count(DISTINCT title) FROM vocals AS T1 JOIN songs AS T2 ON T1.songid  =  T2.songid WHERE TYPE  =  \"lead\"",
+    "db_id": "music_2"
+   }
+  ],
+  "1": [
+   {
+    "question": "How many artists are there?",
+    "sql": "SELECT count(*) FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Count the number of artists.",
+    "sql": "SELECT count(*) FROM artist",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "Count the number of artists.",
+    "sql": "SELECT count(*) FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "How many songs are there?",
+    "sql": "SELECT count(*) FROM Songs",
+    "db_id": "music_2"
+   },
+   {
+    "question": "Count the number of songs.",
+    "sql": "SELECT count(*) FROM Songs",
+    "db_id": "music_2"
+   },
+   {
+    "question": "What is the last name of the musician that have produced the most number of songs?",
+    "sql": "SELECT T2.lastname FROM Performance AS T1 JOIN Band AS T2 ON T1.bandmate  =  T2.id JOIN Songs AS T3 ON T3.SongId  =  T1.SongId GROUP BY lastname ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "music_2"
+   }
+  ],
+  "2": [
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Please list the age and famous title of artists in descending order of age.",
+    "sql": "SELECT Famous_Title ,  Age FROM artist ORDER BY Age DESC",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the famous titles and ages of each artist, listed in descending order by age?",
+    "sql": "SELECT Famous_Title ,  Age FROM artist ORDER BY Age DESC",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Show all artist name, age, and country ordered by the yeared they joined.",
+    "sql": "SELECT name ,  age ,  country FROM artist ORDER BY Year_Join",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "List all people names in the order of their date of birth from old to young.",
+    "sql": "SELECT name FROM people ORDER BY date_of_birth",
+    "db_id": "candidate_poll"
+   }
+  ],
+  "3": [
+   {
+    "question": "Please list the age and famous title of artists in descending order of age.",
+    "sql": "SELECT Famous_Title ,  Age FROM artist ORDER BY Age DESC",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the famous titles and ages of each artist, listed in descending order by age?",
+    "sql": "SELECT Famous_Title ,  Age FROM artist ORDER BY Age DESC",
+    "db_id": "music_4"
+   },
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "How many artists are above age 46 and joined after 1990?",
+    "sql": "SELECT count(*) FROM artist WHERE age  >  46 AND year_join  >  1990",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "What are the names, ages, and countries of artists, sorted by the year they joined?",
+    "sql": "SELECT name ,  age ,  country FROM artist ORDER BY Year_Join",
+    "db_id": "theme_gallery"
+   }
+  ],
+  "4": [
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What is the average age of all artists?",
+    "sql": "SELECT avg(Age) FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What is the average and minimum age of all artists from United States.",
+    "sql": "SELECT avg(age) ,  min(age) FROM artist WHERE country  =  'United States'",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "How many artists are above age 46 and joined after 1990?",
+    "sql": "SELECT count(*) FROM artist WHERE age  >  46 AND year_join  >  1990",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Return the average and minimum ages across artists from the United States.",
+    "sql": "SELECT avg(age) ,  min(age) FROM artist WHERE country  =  'United States'",
+    "db_id": "theme_gallery"
+   }
+  ],
+  "5": [
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What is the average age of all artists?",
+    "sql": "SELECT avg(Age) FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What is the average and minimum age of all artists from United States.",
+    "sql": "SELECT avg(age) ,  min(age) FROM artist WHERE country  =  'United States'",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "How many artists are above age 46 and joined after 1990?",
+    "sql": "SELECT count(*) FROM artist WHERE age  >  46 AND year_join  >  1990",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Return the average and minimum ages across artists from the United States.",
+    "sql": "SELECT avg(age) ,  min(age) FROM artist WHERE country  =  'United States'",
+    "db_id": "theme_gallery"
+   }
+  ],
+  "6": [
+   {
+    "question": "What is the famous release date of the artist with the oldest age?",
+    "sql": "SELECT Famous_Release_date FROM artist ORDER BY Age DESC LIMIT 1",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Return the famous release date for the oldest artist.",
+    "sql": "SELECT Famous_Release_date FROM artist ORDER BY Age DESC LIMIT 1",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Return names of songs in volumes that are by artists that are at least 32 years old.",
+    "sql": "SELECT T2.Song FROM artist AS T1 JOIN volume AS T2 ON T1.Artist_ID  =  T2.Artist_ID WHERE T1.age  >=  32",
+    "db_id": "music_4"
+   },
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Show all artist name, age, and country ordered by the yeared they joined.",
+    "sql": "SELECT name ,  age ,  country FROM artist ORDER BY Year_Join",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "What is the gender and name of the artist who sang the song with the smallest resolution?",
+    "sql": "SELECT T1.gender ,  T1.artist_name FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name ORDER BY T2.resolution LIMIT 1",
+    "db_id": "music_1"
+   }
+  ],
+  "7": [
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What is the famous release date of the artist with the oldest age?",
+    "sql": "SELECT Famous_Release_date FROM artist ORDER BY Age DESC LIMIT 1",
+    "db_id": "music_4"
+   },
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the names and genders of all artists who released songs in the month of March?",
+    "sql": "SELECT T1.artist_name ,  T1.gender FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T2.releasedate LIKE \"%Mar%\"",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What is the last name of the artist who sang the most songs?",
+    "sql": "SELECT T2.lastname FROM Performance AS T1 JOIN Band AS T2 ON T1.bandmate  =  T2.id JOIN Songs AS T3 ON T3.SongId  =  T1.SongId GROUP BY lastname ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "music_2"
+   },
+   {
+    "question": "What is the last name of the musician who was in the most songs?",
+    "sql": "SELECT T2.lastname FROM Performance AS T1 JOIN Band AS T2 ON T1.bandmate  =  T2.id JOIN Songs AS T3 ON T3.SongId  =  T1.SongId GROUP BY lastname ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "music_2"
+   }
+  ],
+  "8": [
+   {
+    "question": "How many artists are above age 46 and joined after 1990?",
+    "sql": "SELECT count(*) FROM artist WHERE age  >  46 AND year_join  >  1990",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "What are the names of all singers that are from the UK and released a song in English?",
+    "sql": "SELECT artist_name FROM artist WHERE country  =  \"UK\" INTERSECT SELECT T1.artist_name FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T2.languages  =  \"english\"",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are all distinct country for artists?",
+    "sql": "SELECT DISTINCT country FROM artist",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "What countries are the female artists who sung in the language Bangla from?",
+    "sql": "SELECT T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T1.gender  =  \"Female\" AND T2.languages  =  \"bangla\"",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are the names of the singers who sang the top 3 most highly rated songs and what countries do they hail from?",
+    "sql": "SELECT T1.artist_name ,  T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name ORDER BY T2.rating DESC LIMIT 3",
+    "db_id": "music_1"
+   }
+  ],
+  "9": [
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "How many artists are above age 46 and joined after 1990?",
+    "sql": "SELECT count(*) FROM artist WHERE age  >  46 AND year_join  >  1990",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "What countries are the female artists who sung in the language Bangla from?",
+    "sql": "SELECT T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T1.gender  =  \"Female\" AND T2.languages  =  \"bangla\"",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are the names of all singers that are from the UK and released a song in English?",
+    "sql": "SELECT artist_name FROM artist WHERE country  =  \"UK\" INTERSECT SELECT T1.artist_name FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T2.languages  =  \"english\"",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are the names of the singers who sang the top 3 most highly rated songs and what countries do they hail from?",
+    "sql": "SELECT T1.artist_name ,  T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name ORDER BY T2.rating DESC LIMIT 3",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are all distinct country for artists?",
+    "sql": "SELECT DISTINCT country FROM artist",
+    "db_id": "theme_gallery"
+   }
+  ],
+  "10": [
+   {
+    "question": "Show all countries and the number of people from each country.",
+    "sql": "SELECT country ,  count(*) FROM people GROUP BY country",
+    "db_id": "wedding"
+   },
+   {
+    "question": "Show the different countries and the number of members from each.",
+    "sql": "SELECT Country ,  COUNT(*) FROM member GROUP BY Country",
+    "db_id": "decoration_competition"
+   },
+   {
+    "question": "Show the country names and the corresponding number of players.",
+    "sql": "SELECT Country_name ,  COUNT(*) FROM country AS T1 JOIN match_season AS T2 ON T1.Country_id  =  T2.Country GROUP BY T1.Country_name",
+    "db_id": "match_season"
+   },
+   {
+    "question": "Show all artist name, age, and country ordered by the yeared they joined.",
+    "sql": "SELECT name ,  age ,  country FROM artist ORDER BY Year_Join",
+    "db_id": "theme_gallery"
+   },
+   {
+    "question": "display the country ID and number of cities for each country.",
+    "sql": "SELECT country_id ,  COUNT(*) FROM locations GROUP BY country_id",
+    "db_id": "hr_1"
+   },
+   {
+    "question": "Count the number of countries.",
+    "sql": "SELECT count(*) FROM country",
+    "db_id": "match_season"
+   }
+  ],
+  "11": [
+   {
+    "question": "Find the country of origin for the artist who made the least number of songs?",
+    "sql": "SELECT T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name GROUP BY T2.artist_name ORDER BY count(*) LIMIT 1",
+    "db_id": "music_1"
+   },
+   {
+    "question": "List the name and country of origin for all singers who have produced songs with rating above 9.",
+    "sql": "SELECT DISTINCT T1.artist_name ,  T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T2.rating  >  9",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What country is the artist who made the fewest songs from?",
+    "sql": "SELECT T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name GROUP BY T2.artist_name ORDER BY count(*) LIMIT 1",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are the names of all singers that are from the UK and released a song in English?",
+    "sql": "SELECT artist_name FROM artist WHERE country  =  \"UK\" INTERSECT SELECT T1.artist_name FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T2.languages  =  \"english\"",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are the names of the singers who sang the top 3 most highly rated songs and what countries do they hail from?",
+    "sql": "SELECT T1.artist_name ,  T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name ORDER BY T2.rating DESC LIMIT 3",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What countries are the female artists who sung in the language Bangla from?",
+    "sql": "SELECT T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T1.gender  =  \"Female\" AND T2.languages  =  \"bangla\"",
+    "db_id": "music_1"
+   }
+  ],
+  "12": [
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Please list the age and famous title of artists in descending order of age.",
+    "sql": "SELECT Famous_Title ,  Age FROM artist ORDER BY Age DESC",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the famous titles and ages of each artist, listed in descending order by age?",
+    "sql": "SELECT Famous_Title ,  Age FROM artist ORDER BY Age DESC",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the songs in volumes associated with the artist aged 32 or older?",
+    "sql": "SELECT T2.Song FROM artist AS T1 JOIN volume AS T2 ON T1.Artist_ID  =  T2.Artist_ID WHERE T1.age  >=  32",
+    "db_id": "music_4"
+   },
+   {
+    "question": "Return names of songs in volumes that are by artists that are at least 32 years old.",
+    "sql": "SELECT T2.Song FROM artist AS T1 JOIN volume AS T2 ON T1.Artist_ID  =  T2.Artist_ID WHERE T1.age  >=  32",
+    "db_id": "music_4"
+   }
+  ],
+  "13": [
+   {
+    "question": "What are the songs in volumes associated with the artist aged 32 or older?",
+    "sql": "SELECT T2.Song FROM artist AS T1 JOIN volume AS T2 ON T1.Artist_ID  =  T2.Artist_ID WHERE T1.age  >=  32",
+    "db_id": "music_4"
+   },
+   {
+    "question": "List the age of all music artists.",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What are the ages of all music artists?",
+    "sql": "SELECT Age FROM artist",
+    "db_id": "music_4"
+   },
+   {
+    "question": "What is the last name of the artist who sang the most songs?",
+    "sql": "SELECT T2.lastname FROM Performance AS T1 JOIN Band AS T2 ON T1.bandmate  =  T2.id JOIN Songs AS T3 ON T3.SongId  =  T1.SongId GROUP BY lastname ORDER BY count(*) DESC LIMIT 1",
+    "db_id": "music_2"
+   },
+   {
+    "question": "What are the names of all singers that are from the UK and released a song in English?",
+    "sql": "SELECT artist_name FROM artist WHERE country  =  \"UK\" INTERSECT SELECT T1.artist_name FROM artist AS T1 JOIN song AS T2 ON T1.artist_name  =  T2.artist_name WHERE T2.languages  =  \"english\"",
+    "db_id": "music_1"
+   },
+   {
+    "question": "What are the famous titles and ages of each artist, listed in descending order by age?",
+    "sql": "SELECT Famous_Title ,  Age FROM artist ORDER BY Age DESC",
+    "db_id": "music_4"
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+modelo,dimensao,condicao_A,condicao_B,n_comum,EX_A,EX_B,b_so_A,c_so_B,p_mcnemar
+Phi-2,formato,legacy k=0,model_specific k=0,300,0.0700,0.1967,8,46,1.38e-07
+Phi-2,estrategia,model_specific k=1 aleatoria,model_specific k=1 similaridade,498,0.2871,0.3353,40,64,0.0236
+Phi-2,estrategia,model_specific k=2 aleatoria,model_specific k=2 similaridade,474,0.3059,0.3481,46,66,0.0721
+Phi-2,estrategia,model_specific k=3 aleatoria,model_specific k=3 similaridade,398,0.3141,0.3241,35,39,0.7275
+Phi-2,k_vs_k0,model_specific k=0,model_specific k=1 aleatoria,498,0.2048,0.2871,30,71,5.53e-05
+Phi-2,k_vs_k0,model_specific k=0,model_specific k=2 aleatoria,486,0.2037,0.3086,22,73,1.46e-07
+Phi-2,k_vs_anterior,model_specific k=1 aleatoria,model_specific k=2 aleatoria,486,0.2881,0.3086,25,35,0.2451
+Phi-2,k_vs_k0,model_specific k=0,model_specific k=3 aleatoria,462,0.2078,0.2987,28,70,2.64e-05
+Phi-2,k_vs_anterior,model_specific k=2 aleatoria,model_specific k=3 aleatoria,462,0.3030,0.2987,27,25,0.8899
+Phi-2,k_vs_k0,model_specific k=0,model_specific k=1 similaridade,499,0.2044,0.3347,25,90,8.37e-10
+Phi-2,k_vs_k0,model_specific k=0,model_specific k=2 similaridade,487,0.2094,0.3511,34,103,2.90e-09
+Phi-2,k_vs_anterior,model_specific k=1 similaridade,model_specific k=2 similaridade,487,0.3388,0.3511,28,34,0.5258
+Phi-2,k_vs_k0,model_specific k=0,model_specific k=3 similaridade,426,0.2230,0.3310,33,79,1.64e-05
+Phi-2,k_vs_anterior,model_specific k=2 similaridade,model_specific k=3 similaridade,426,0.3685,0.3310,36,20,0.0440
+Qwen2.5-3B,formato,legacy k=0,model_specific k=0,300,0.5800,0.5900,12,15,0.7011
+Qwen2.5-3B,estrategia,model_specific k=1 aleatoria,model_specific k=1 similaridade,498,0.5683,0.5643,48,46,0.9179
+Qwen2.5-3B,estrategia,model_specific k=3 aleatoria,model_specific k=3 similaridade,498,0.5442,0.5542,49,54,0.6937
+Qwen2.5-3B,estrategia,model_specific k=4 aleatoria,model_specific k=4 similaridade,499,0.5511,0.5691,44,53,0.4168
+Qwen2.5-3B,estrategia,model_specific k=6 aleatoria,model_specific k=6 similaridade,499,0.5431,0.5852,41,62,0.0482
+Qwen2.5-3B,estrategia,model_specific k=8 aleatoria,model_specific k=8 similaridade,499,0.5511,0.5671,45,53,0.4797
+Qwen2.5-3B,estrategia,model_specific k=10 aleatoria,model_specific k=10 similaridade,499,0.5411,0.5571,47,55,0.4884
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=1 aleatoria,498,0.5823,0.5683,53,46,0.5467
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=3 aleatoria,499,0.5812,0.5431,58,39,0.0671
+Qwen2.5-3B,k_vs_anterior,model_specific k=1 aleatoria,model_specific k=3 aleatoria,498,0.5683,0.5442,39,27,0.1753
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=4 aleatoria,499,0.5812,0.5511,54,39,0.1462
+Qwen2.5-3B,k_vs_anterior,model_specific k=3 aleatoria,model_specific k=4 aleatoria,499,0.5431,0.5511,21,25,0.6587
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=6 aleatoria,499,0.5812,0.5431,56,37,0.0614
+Qwen2.5-3B,k_vs_anterior,model_specific k=4 aleatoria,model_specific k=6 aleatoria,499,0.5511,0.5431,26,22,0.6655
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=8 aleatoria,499,0.5812,0.5511,58,43,0.1633
+Qwen2.5-3B,k_vs_anterior,model_specific k=6 aleatoria,model_specific k=8 aleatoria,499,0.5431,0.5511,21,25,0.6587
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=10 aleatoria,499,0.5812,0.5411,59,39,0.0544
+Qwen2.5-3B,k_vs_anterior,model_specific k=8 aleatoria,model_specific k=10 aleatoria,499,0.5511,0.5411,32,27,0.6029
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=1 similaridade,499,0.5812,0.5631,52,43,0.4119
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=3 similaridade,498,0.5823,0.5542,60,46,0.2065
+Qwen2.5-3B,k_vs_anterior,model_specific k=1 similaridade,model_specific k=3 similaridade,498,0.5643,0.5542,42,37,0.6530
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=4 similaridade,499,0.5812,0.5691,53,47,0.6173
+Qwen2.5-3B,k_vs_anterior,model_specific k=3 similaridade,model_specific k=4 similaridade,498,0.5542,0.5703,21,29,0.3222
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=6 similaridade,499,0.5812,0.5852,46,48,0.9179
+Qwen2.5-3B,k_vs_anterior,model_specific k=4 similaridade,model_specific k=6 similaridade,499,0.5691,0.5852,25,33,0.3581
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=8 similaridade,499,0.5812,0.5671,56,49,0.5584
+Qwen2.5-3B,k_vs_anterior,model_specific k=6 similaridade,model_specific k=8 similaridade,499,0.5852,0.5671,28,19,0.2430
+Qwen2.5-3B,k_vs_k0,model_specific k=0,model_specific k=10 similaridade,499,0.5812,0.5571,61,49,0.2942
+Qwen2.5-3B,k_vs_anterior,model_specific k=8 similaridade,model_specific k=10 similaridade,499,0.5671,0.5571,26,21,0.5601
+TinyLlama-1.1B,formato,legacy k=0,model_specific k=0,300,0.1367,0.1100,24,16,0.2682
+TinyLlama-1.1B,estrategia,model_specific k=1 aleatoria,model_specific k=1 similaridade,497,0.1288,0.1590,24,39,0.0769
+TinyLlama-1.1B,estrategia,model_specific k=2 aleatoria,model_specific k=2 similaridade,451,0.1463,0.1530,33,36,0.8099
+TinyLlama-1.1B,estrategia,model_specific k=3 aleatoria,model_specific k=3 similaridade,385,0.1740,0.1481,36,26,0.2529
+TinyLlama-1.1B,k_vs_k0,model_specific k=0,model_specific k=1 aleatoria,497,0.1268,0.1288,25,26,1.0000
+TinyLlama-1.1B,k_vs_k0,model_specific k=0,model_specific k=2 aleatoria,485,0.1278,0.1381,25,30,0.5901
+TinyLlama-1.1B,k_vs_anterior,model_specific k=1 aleatoria,model_specific k=2 aleatoria,485,0.1299,0.1381,15,19,0.6076
+TinyLlama-1.1B,k_vs_k0,model_specific k=0,model_specific k=3 aleatoria,452,0.1305,0.1615,21,35,0.0814
+TinyLlama-1.1B,k_vs_anterior,model_specific k=2 aleatoria,model_specific k=3 aleatoria,452,0.1372,0.1615,17,28,0.1352
+TinyLlama-1.1B,k_vs_k0,model_specific k=0,model_specific k=1 similaridade,498,0.1265,0.1586,25,41,0.0640
+TinyLlama-1.1B,k_vs_k0,model_specific k=0,model_specific k=2 similaridade,464,0.1336,0.1552,33,43,0.3019
+TinyLlama-1.1B,k_vs_anterior,model_specific k=1 similaridade,model_specific k=2 similaridade,464,0.1638,0.1552,26,22,0.6655
+TinyLlama-1.1B,k_vs_k0,model_specific k=0,model_specific k=3 similaridade,416,0.1394,0.1466,31,34,0.8043
+TinyLlama-1.1B,k_vs_anterior,model_specific k=2 similaridade,model_specific k=3 similaridade,416,0.1635,0.1466,19,12,0.2810

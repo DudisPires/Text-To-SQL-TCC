@@ -1,0 +1,499 @@
+{
+  "description": "Fila do baseline. Fases em ordem de prioridade; C2/D2 estendem os mesmos arquivos de C1/D1 (N=300 -> 500). k=0 roda uma vez por modelo e formato.",
+  "phases": [
+    "A",
+    "B",
+    "C1",
+    "D1",
+    "C2",
+    "D2"
+  ],
+  "entries": [
+    {
+      "phase": "A",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 0,
+      "strategy": "none",
+      "schema": "simple",
+      "n_target": 1034
+    },
+    {
+      "phase": "A",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 0,
+      "strategy": "none",
+      "schema": "simple",
+      "n_target": 1034
+    },
+    {
+      "phase": "A",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 0,
+      "strategy": "none",
+      "schema": "simple",
+      "n_target": 1034
+    },
+    {
+      "phase": "B",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "legacy",
+      "k": 0,
+      "strategy": "none",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "B",
+      "model": "microsoft/phi-2",
+      "format": "legacy",
+      "k": 0,
+      "strategy": "none",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "B",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "legacy",
+      "k": 0,
+      "strategy": "none",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 4,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 4,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 6,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 6,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 8,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 8,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 10,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C1",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 10,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "D1",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 300
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 4,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 4,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 6,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 6,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 8,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 8,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 10,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "C2",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "model_specific",
+      "k": 10,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "microsoft/phi-2",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 1,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 2,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "random",
+      "schema": "simple",
+      "n_target": 500
+    },
+    {
+      "phase": "D2",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "format": "model_specific",
+      "k": 3,
+      "strategy": "similarity",
+      "schema": "simple",
+      "n_target": 500
+    }
+  ]
+}

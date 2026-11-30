@@ -1,0 +1,409 @@
+index,db_id,question,prompt_tokens,context_limit,budget,target_schema_tokens,example_position,example_db_id,example_schema_tokens,example_question_tokens,example_sql_tokens,example_db_schema_tokens
+129,car_1,Which countries in europe have at least 3 car manufacturers?,1952,2048,96,160,1,sakila_1,685,8,52,685
+129,car_1,Which countries in europe have at least 3 car manufacturers?,1952,2048,96,160,2,sakila_1,685,11,52,685
+129,car_1,Which countries in europe have at least 3 car manufacturers?,1952,2048,96,160,3,wine_1,90,14,57,90
+134,car_1,What is the car wmodel with the highest mpg?,2123,2048,-75,160,1,formula_1,538,15,54,538
+134,car_1,What is the car wmodel with the highest mpg?,2123,2048,-75,160,2,formula_1,538,19,54,538
+134,car_1,What is the car wmodel with the highest mpg?,2123,2048,-75,160,3,formula_1,538,15,54,538
+155,car_1,What is the horsepower of the car with the largest accelerate?,2123,2048,-75,160,1,formula_1,538,15,54,538
+155,car_1,What is the horsepower of the car with the largest accelerate?,2123,2048,-75,160,2,formula_1,538,15,54,538
+155,car_1,What is the horsepower of the car with the largest accelerate?,2123,2048,-75,160,3,formula_1,538,19,54,538
+156,car_1,What is the horsepower of the car with the greatest accelerate?,2123,2048,-75,160,1,formula_1,538,15,54,538
+156,car_1,What is the horsepower of the car with the greatest accelerate?,2123,2048,-75,160,2,formula_1,538,15,54,538
+156,car_1,What is the horsepower of the car with the greatest accelerate?,2123,2048,-75,160,3,formula_1,538,19,54,538
+173,car_1,What are the name of the countries where there is not a single car maker?,1977,2048,71,160,1,sakila_1,685,8,52,685
+173,car_1,What are the name of the countries where there is not a single car maker?,1977,2048,71,160,2,sakila_1,685,11,52,685
+173,car_1,What are the name of the countries where there is not a single car maker?,1977,2048,71,160,3,manufacturer,126,24,32,126
+174,car_1,What are the names of the countries with no car makers?,1944,2048,104,160,1,sakila_1,685,8,52,685
+174,car_1,What are the names of the countries with no car makers?,1944,2048,104,160,2,sakila_1,685,11,52,685
+174,car_1,What are the names of the countries with no car makers?,1944,2048,104,160,3,match_season,133,10,10,133
+178,car_1,What are the ids and names of all countries that either have more than 3 car makers or produce fiats?,1984,2048,64,160,1,sakila_1,685,11,52,685
+178,car_1,What are the ids and names of all countries that either have more than 3 car makers or produce fiats?,1984,2048,64,160,2,manufacturer,126,24,32,126
+178,car_1,What are the ids and names of all countries that either have more than 3 car makers or produce fiats?,1984,2048,64,160,3,sakila_1,685,8,52,685
+275,employee_hire_evaluation,Find the names of stores whose number products is more than the average number of products.,2769,2048,-721,128,1,department_store,631,17,38,631
+275,employee_hire_evaluation,Find the names of stores whose number products is more than the average number of products.,2769,2048,-721,128,2,cre_Drama_Workshop_Groups,1074,13,27,1074
+275,employee_hire_evaluation,Find the names of stores whose number products is more than the average number of products.,2769,2048,-721,128,3,sakila_1,685,6,7,685
+278,employee_hire_evaluation,Which employee received the most awards in evaluations? Give me the employee name.,3875,2048,-1827,128,1,baseball_1,1496,19,72,1496
+278,employee_hire_evaluation,Which employee received the most awards in evaluations? Give me the employee name.,3875,2048,-1827,128,2,baseball_1,1496,21,72,1496
+278,employee_hire_evaluation,Which employee received the most awards in evaluations? Give me the employee name.,3875,2048,-1827,128,3,hr_1,352,30,48,352
+337,cre_Doc_Template_Mgt,"What is the template type code of the template used by document with the name ""Data base""?",1955,2048,93,158,1,cre_Doc_Tracking_DB,509,12,24,509
+337,cre_Doc_Template_Mgt,"What is the template type code of the template used by document with the name ""Data base""?",1955,2048,93,158,2,cre_Doc_Tracking_DB,509,12,32,509
+337,cre_Doc_Template_Mgt,"What is the template type code of the template used by document with the name ""Data base""?",1955,2048,93,158,3,cre_Doc_Tracking_DB,509,13,32,509
+349,cre_Doc_Template_Mgt,"What is the template type descriptions for template type code ""AD"".",1949,2048,99,158,1,cre_Doc_Tracking_DB,509,12,32,509
+349,cre_Doc_Template_Mgt,"What is the template type descriptions for template type code ""AD"".",1949,2048,99,158,2,cre_Doc_Tracking_DB,509,12,24,509
+349,cre_Doc_Template_Mgt,"What is the template type descriptions for template type code ""AD"".",1949,2048,99,158,3,cre_Doc_Tracking_DB,509,13,32,509
+351,cre_Doc_Template_Mgt,"What is the template type code for template type description ""Book"".",1986,2048,62,158,1,cre_Doc_Tracking_DB,509,12,32,509
+351,cre_Doc_Template_Mgt,"What is the template type code for template type description ""Book"".",1986,2048,62,158,2,cre_Doc_Tracking_DB,509,12,24,509
+351,cre_Doc_Template_Mgt,"What is the template type code for template type description ""Book"".",1986,2048,62,158,3,cre_Doc_Tracking_DB,509,18,64,509
+362,cre_Doc_Template_Mgt,What are the details for the paragraph that includes the text 'Korea'?,2635,2048,-587,158,1,cre_Drama_Workshop_Groups,1074,8,26,1074
+362,cre_Doc_Template_Mgt,What are the details for the paragraph that includes the text 'Korea'?,2635,2048,-587,158,2,allergy_1,89,14,15,89
+362,cre_Doc_Template_Mgt,What are the details for the paragraph that includes the text 'Korea'?,2635,2048,-587,158,3,cre_Drama_Workshop_Groups,1074,10,26,1074
+415,museum_visit,Find the id and name of the museum that has the most staff members?,2494,2048,-446,99,1,cre_Theme_park,693,17,59,693
+415,museum_visit,Find the id and name of the museum that has the most staff members?,2494,2048,-446,99,2,cre_Theme_park,693,19,59,693
+415,museum_visit,Find the id and name of the museum that has the most staff members?,2494,2048,-446,99,3,cre_Theme_park,693,11,10,693
+417,museum_visit,What are the opening year and staff number of the museum named Plaza Museum?,2535,2048,-487,99,1,cre_Theme_park,693,11,58,693
+417,museum_visit,What are the opening year and staff number of the museum named Plaza Museum?,2535,2048,-487,99,2,cre_Theme_park,693,11,58,693
+417,museum_visit,What are the opening year and staff number of the museum named Plaza Museum?,2535,2048,-487,99,3,cre_Theme_park,693,19,59,693
+419,museum_visit,"find the id, name and age for visitors who visited some museums more than once.",2609,2048,-561,99,1,cre_Theme_park,693,17,81,693
+419,museum_visit,"find the id, name and age for visitors who visited some museums more than once.",2609,2048,-561,99,2,cre_Theme_park,693,16,81,693
+419,museum_visit,"find the id, name and age for visitors who visited some museums more than once.",2609,2048,-561,99,3,cre_Theme_park,693,17,76,693
+421,museum_visit,What are the id and name of the museum visited most times?,2540,2048,-492,99,1,cre_Theme_park,693,11,58,693
+421,museum_visit,What are the id and name of the museum visited most times?,2540,2048,-492,99,2,cre_Theme_park,693,17,59,693
+421,museum_visit,What are the id and name of the museum visited most times?,2540,2048,-492,99,3,cre_Theme_park,693,19,59,693
+422,museum_visit,What is the name of the museum that had no visitor yet?,2540,2048,-492,99,1,cre_Theme_park,693,19,59,693
+422,museum_visit,What is the name of the museum that had no visitor yet?,2540,2048,-492,99,2,cre_Theme_park,693,17,59,693
+422,museum_visit,What is the name of the museum that had no visitor yet?,2540,2048,-492,99,3,cre_Theme_park,693,11,58,693
+426,museum_visit,What is the name of the visitor who visited both a museum opened before 2009 and a museum opened after 2011?,2549,2048,-501,99,1,cre_Theme_park,693,19,59,693
+426,museum_visit,What is the name of the visitor who visited both a museum opened before 2009 and a museum opened after 2011?,2549,2048,-501,99,2,cre_Theme_park,693,17,59,693
+426,museum_visit,What is the name of the visitor who visited both a museum opened before 2009 and a museum opened after 2011?,2549,2048,-501,99,3,cre_Theme_park,693,11,58,693
+433,wta_1,List the first name and birth date of all players from the country with code USA.,2643,2048,-595,222,1,match_season,133,11,46,133
+433,wta_1,List the first name and birth date of all players from the country with code USA.,2643,2048,-595,222,2,soccer_1,509,7,37,509
+433,wta_1,List the first name and birth date of all players from the country with code USA.,2643,2048,-595,222,3,baseball_1,1496,17,22,1496
+434,wta_1,What are the first names and birth dates of players from the USA?,3607,2048,-1559,222,1,match_season,133,13,11,133
+434,wta_1,What are the first names and birth dates of players from the USA?,3607,2048,-1559,222,2,baseball_1,1496,17,18,1496
+434,wta_1,What are the first names and birth dates of players from the USA?,3607,2048,-1559,222,3,baseball_1,1496,16,45,1496
+442,wta_1,How many distinct countries do players come from?,3602,2048,-1554,222,1,match_season,133,8,46,133
+442,wta_1,How many distinct countries do players come from?,3602,2048,-1554,222,2,baseball_1,1496,12,21,1496
+442,wta_1,How many distinct countries do players come from?,3602,2048,-1554,222,3,baseball_1,1496,12,21,1496
+447,wta_1,List the names of all winners who played in both 2013 and 2016.,4091,2048,-2043,222,1,baseball_1,1496,16,72,1496
+447,wta_1,List the names of all winners who played in both 2013 and 2016.,4091,2048,-2043,222,2,baseball_1,1496,20,72,1496
+447,wta_1,List the names of all winners who played in both 2013 and 2016.,4091,2048,-2043,222,3,formula_1,538,10,9,538
+448,wta_1,What are the names of players who won in both 2013 and 2016?,3691,2048,-1643,222,1,baseball_1,1496,16,72,1496
+448,wta_1,What are the names of players who won in both 2013 and 2016?,3691,2048,-1643,222,2,baseball_1,1496,20,72,1496
+448,wta_1,What are the names of players who won in both 2013 and 2016?,3691,2048,-1643,222,3,match_season,133,13,11,133
+451,wta_1,What are the country code and first name of the players who won in both tourney WTA Championships and Australian Open?,2463,2048,-415,222,1,aircraft,221,16,29,221
+451,wta_1,What are the country code and first name of the players who won in both tourney WTA Championships and Australian Open?,2463,2048,-415,222,2,aircraft,221,18,29,221
+451,wta_1,What are the country code and first name of the players who won in both tourney WTA Championships and Australian Open?,2463,2048,-415,222,3,baseball_1,1496,16,45,1496
+452,wta_1,What are the first names and country codes for players who won both the WTA Championships and the Australian Open?,2430,2048,-382,222,1,aircraft,221,16,29,221
+452,wta_1,What are the first names and country codes for players who won both the WTA Championships and the Australian Open?,2430,2048,-382,222,2,baseball_1,1496,16,45,1496
+452,wta_1,What are the first names and country codes for players who won both the WTA Championships and the Australian Open?,2430,2048,-382,222,3,sports_competition,190,14,33,190
+453,wta_1,Find the first name and country code of the oldest player.,2248,2048,-200,222,1,school_player,157,11,13,157
+453,wta_1,Find the first name and country code of the oldest player.,2248,2048,-200,222,2,baseball_1,1496,16,18,1496
+453,wta_1,Find the first name and country code of the oldest player.,2248,2048,-200,222,3,school_player,157,7,13,157
+454,wta_1,What is the first name and country code of the oldest player?,2250,2048,-202,222,1,school_player,157,7,13,157
+454,wta_1,What is the first name and country code of the oldest player?,2250,2048,-202,222,2,school_player,157,11,13,157
+454,wta_1,What is the first name and country code of the oldest player?,2250,2048,-202,222,3,baseball_1,1496,17,18,1496
+458,wta_1,"What are the full names of all left handed players, in order of birth date?",2616,2048,-568,222,1,soccer_2,71,12,18,71
+458,wta_1,"What are the full names of all left handed players, in order of birth date?",2616,2048,-568,222,2,soccer_1,509,18,83,509
+458,wta_1,"What are the full names of all left handed players, in order of birth date?",2616,2048,-568,222,3,baseball_1,1496,22,22,1496
+459,wta_1,Find the first name and country code of the player who did the most number of tours.,2342,2048,-294,222,1,match_season,133,11,46,133
+459,wta_1,Find the first name and country code of the player who did the most number of tours.,2342,2048,-294,222,2,baseball_1,1496,20,72,1496
+459,wta_1,Find the first name and country code of the player who did the most number of tours.,2342,2048,-294,222,3,match_season,133,18,47,133
+463,wta_1,Find the name and rank points of the winner who won the most times.,2260,2048,-212,222,1,epinions_1,123,14,63,123
+463,wta_1,Find the name and rank points of the winner who won the most times.,2260,2048,-212,222,2,baseball_1,1496,20,72,1496
+463,wta_1,Find the name and rank points of the winner who won the most times.,2260,2048,-212,222,3,workshop_paper,84,12,13,84
+464,wta_1,"What is the name of the winner who has won the most matches, and how many rank points does this player have?",3750,2048,-1702,222,1,riding_club,177,14,15,177
+464,wta_1,"What is the name of the winner who has won the most matches, and how many rank points does this player have?",3750,2048,-1702,222,2,baseball_1,1496,16,72,1496
+464,wta_1,"What is the name of the winner who has won the most matches, and how many rank points does this player have?",3750,2048,-1702,222,3,baseball_1,1496,20,72,1496
+474,wta_1,How many players are from each country?,2265,2048,-217,222,1,match_season,133,11,46,133
+474,wta_1,How many players are from each country?,2265,2048,-217,222,2,baseball_1,1496,12,21,1496
+474,wta_1,How many players are from each country?,2265,2048,-217,222,3,riding_club,177,6,7,177
+476,wta_1,What is the code of the country with the most players?,3605,2048,-1557,222,1,match_season,133,8,46,133
+476,wta_1,What is the code of the country with the most players?,3605,2048,-1557,222,2,baseball_1,1496,12,21,1496
+476,wta_1,What is the code of the country with the most players?,3605,2048,-1557,222,3,baseball_1,1496,12,21,1496
+477,wta_1,Find the codes of countries that have more than 50 players.,2266,2048,-218,222,1,match_season,133,11,46,133
+477,wta_1,Find the codes of countries that have more than 50 players.,2266,2048,-218,222,2,match_season,133,8,46,133
+477,wta_1,Find the codes of countries that have more than 50 players.,2266,2048,-218,222,3,baseball_1,1496,12,21,1496
+478,wta_1,What are the codes of countries with more than 50 players?,2266,2048,-218,222,1,match_season,133,8,46,133
+478,wta_1,What are the codes of countries with more than 50 players?,2266,2048,-218,222,2,baseball_1,1496,12,21,1496
+478,wta_1,What are the codes of countries with more than 50 players?,2266,2048,-218,222,3,match_season,133,11,46,133
+479,wta_1,Find the total number of tours for each ranking date.,2321,2048,-273,222,1,cre_Drama_Workshop_Groups,1074,9,8,1074
+479,wta_1,Find the total number of tours for each ranking date.,2321,2048,-273,222,2,cre_Theme_park,693,7,12,693
+479,wta_1,Find the total number of tours for each ranking date.,2321,2048,-273,222,3,music_4,109,23,27,109
+487,wta_1,"Find the first name, country code and birth date of the winner who has the highest rank points in all matches.",2327,2048,-279,222,1,epinions_1,123,14,63,123
+487,wta_1,"Find the first name, country code and birth date of the winner who has the highest rank points in all matches.",2327,2048,-279,222,2,baseball_1,1496,20,72,1496
+487,wta_1,"Find the first name, country code and birth date of the winner who has the highest rank points in all matches.",2327,2048,-279,222,3,city_record,144,9,15,144
+488,wta_1,"What is the first name, country code, and birth date of the player with the most winner rank points across all matches?",3751,2048,-1703,222,1,baseball_1,1496,20,72,1496
+488,wta_1,"What is the first name, country code, and birth date of the player with the most winner rank points across all matches?",3751,2048,-1703,222,2,baseball_1,1496,16,72,1496
+488,wta_1,"What is the first name, country code, and birth date of the player with the most winner rank points across all matches?",3751,2048,-1703,222,3,riding_club,177,14,15,177
+501,battle_death,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,2030,2048,18,109,1,formula_1,538,13,47,538
+501,battle_death,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,2030,2048,18,109,2,formula_1,538,13,51,538
+501,battle_death,What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?,2030,2048,18,109,3,formula_1,538,13,16,538
+507,student_transcripts_tracking,what are all the addresses including line 1 and line 2?,2483,2048,-435,564,1,behavior_monitoring,625,15,74,625
+507,student_transcripts_tracking,what are all the addresses including line 1 and line 2?,2483,2048,-435,564,2,customers_campaigns_ecommerce,395,12,16,395
+507,student_transcripts_tracking,what are all the addresses including line 1 and line 2?,2483,2048,-435,564,3,behavior_monitoring,625,10,9,625
+508,student_transcripts_tracking,What is the first and second line for all addresses?,2482,2048,-434,564,1,behavior_monitoring,625,15,74,625
+508,student_transcripts_tracking,What is the first and second line for all addresses?,2482,2048,-434,564,2,customers_campaigns_ecommerce,395,12,16,395
+508,student_transcripts_tracking,What is the first and second line for all addresses?,2482,2048,-434,564,3,behavior_monitoring,625,10,9,625
+511,student_transcripts_tracking,How is the math course described?,1982,2048,66,564,1,college_1,455,8,19,455
+511,student_transcripts_tracking,How is the math course described?,1982,2048,66,564,2,college_1,455,8,19,455
+511,student_transcripts_tracking,How is the math course described?,1982,2048,66,564,3,e_learning,303,8,10,303
+513,student_transcripts_tracking,What is the zip code of the address in the city Port Chelsea?,2754,2048,-706,564,1,behavior_monitoring,625,21,51,625
+513,student_transcripts_tracking,What is the zip code of the address in the city Port Chelsea?,2754,2048,-706,564,2,behavior_monitoring,625,8,20,625
+513,student_transcripts_tracking,What is the zip code of the address in the city Port Chelsea?,2754,2048,-706,564,3,behavior_monitoring,625,16,59,625
+514,student_transcripts_tracking,What is the zip code for Port Chelsea?,2458,2048,-410,564,1,behavior_monitoring,625,8,20,625
+514,student_transcripts_tracking,What is the zip code for Port Chelsea?,2458,2048,-410,564,2,behavior_monitoring,625,16,59,625
+514,student_transcripts_tracking,What is the zip code for Port Chelsea?,2458,2048,-410,564,3,driving_school,325,20,61,325
+515,student_transcripts_tracking,Which department offers the most number of degrees? List department name and id.,2255,2048,-207,564,1,college_1,455,21,83,455
+515,student_transcripts_tracking,Which department offers the most number of degrees? List department name and id.,2255,2048,-207,564,2,college_2,457,13,24,457
+515,student_transcripts_tracking,Which department offers the most number of degrees? List department name and id.,2255,2048,-207,564,3,college_2,457,16,24,457
+516,student_transcripts_tracking,"For each department id, what is the name of the department with the most number of degrees?",2233,2048,-185,564,1,college_1,455,7,15,455
+516,student_transcripts_tracking,"For each department id, what is the name of the department with the most number of degrees?",2233,2048,-185,564,2,college_1,455,21,83,455
+516,student_transcripts_tracking,"For each department id, what is the name of the department with the most number of degrees?",2233,2048,-185,564,3,college_1,455,8,25,455
+517,student_transcripts_tracking,How many departments offer any degree?,2130,2048,-82,564,1,college_2,457,6,15,457
+517,student_transcripts_tracking,How many departments offer any degree?,2130,2048,-82,564,2,college_1,455,7,15,455
+517,student_transcripts_tracking,How many departments offer any degree?,2130,2048,-82,564,3,college_1,455,8,15,455
+518,student_transcripts_tracking,How many different departments offer degrees?,2130,2048,-82,564,1,college_2,457,6,15,457
+518,student_transcripts_tracking,How many different departments offer degrees?,2130,2048,-82,564,2,college_1,455,7,15,455
+518,student_transcripts_tracking,How many different departments offer degrees?,2130,2048,-82,564,3,college_1,455,8,15,455
+521,student_transcripts_tracking,How many degrees does the engineering department offer?,2146,2048,-98,564,1,college_2,457,6,15,457
+521,student_transcripts_tracking,How many degrees does the engineering department offer?,2146,2048,-98,564,2,college_2,457,9,25,457
+521,student_transcripts_tracking,How many degrees does the engineering department offer?,2146,2048,-98,564,3,college_1,455,8,15,455
+522,student_transcripts_tracking,How many degrees does the engineering department have?,2132,2048,-84,564,1,college_1,455,8,15,455
+522,student_transcripts_tracking,How many degrees does the engineering department have?,2132,2048,-84,564,2,college_2,457,6,15,457
+522,student_transcripts_tracking,How many degrees does the engineering department have?,2132,2048,-84,564,3,college_1,455,7,15,455
+523,student_transcripts_tracking,What are the names and descriptions of all the sections?,2087,2048,-39,564,1,document_management,353,14,55,353
+523,student_transcripts_tracking,What are the names and descriptions of all the sections?,2087,2048,-39,564,2,college_1,455,8,19,455
+523,student_transcripts_tracking,What are the names and descriptions of all the sections?,2087,2048,-39,564,3,college_1,455,8,19,455
+524,student_transcripts_tracking,What are the names and descriptions for all the sections?,2087,2048,-39,564,1,document_management,353,14,55,353
+524,student_transcripts_tracking,What are the names and descriptions for all the sections?,2087,2048,-39,564,2,college_1,455,8,19,455
+524,student_transcripts_tracking,What are the names and descriptions for all the sections?,2087,2048,-39,564,3,college_1,455,8,19,455
+525,student_transcripts_tracking,What are the names and id of courses having at most 2 sections?,1989,2048,59,564,1,college_1,455,8,19,455
+525,student_transcripts_tracking,What are the names and id of courses having at most 2 sections?,1989,2048,59,564,2,college_1,455,8,19,455
+525,student_transcripts_tracking,What are the names and id of courses having at most 2 sections?,1989,2048,59,564,3,e_learning,303,8,10,303
+526,student_transcripts_tracking,What are the names and ids of every course with less than 2 sections?,2132,2048,-84,564,1,college_1,455,8,19,455
+526,student_transcripts_tracking,What are the names and ids of every course with less than 2 sections?,2132,2048,-84,564,2,college_1,455,8,19,455
+526,student_transcripts_tracking,What are the names and ids of every course with less than 2 sections?,2132,2048,-84,564,3,student_assessment,396,19,47,396
+529,student_transcripts_tracking,What is the semester which most student registered in? Show both the name and the id.,1927,2048,121,564,1,e_learning,303,19,68,303
+529,student_transcripts_tracking,What is the semester which most student registered in? Show both the name and the id.,1927,2048,121,564,2,e_learning,303,18,69,303
+529,student_transcripts_tracking,What is the semester which most student registered in? Show both the name and the id.,1927,2048,121,564,3,student_assessment,396,16,27,396
+530,student_transcripts_tracking,"For each semester, what is the name and id of the one with the most students registered?",1974,2048,74,564,1,e_learning,303,19,68,303
+530,student_transcripts_tracking,"For each semester, what is the name and id of the one with the most students registered?",1974,2048,74,564,2,student_assessment,396,17,72,396
+530,student_transcripts_tracking,"For each semester, what is the name and id of the one with the most students registered?",1974,2048,74,564,3,e_learning,303,18,69,303
+537,student_transcripts_tracking,Find the kind of program which most number of students are enrolled in?,2227,2048,-179,564,1,college_1,455,16,103,455
+537,student_transcripts_tracking,Find the kind of program which most number of students are enrolled in?,2227,2048,-179,564,2,college_1,455,13,103,455
+537,student_transcripts_tracking,Find the kind of program which most number of students are enrolled in?,2227,2048,-179,564,3,e_learning,303,14,61,303
+538,student_transcripts_tracking,What is the degree summary name that has the most number of students enrolled?,2228,2048,-180,564,1,e_learning,303,14,61,303
+538,student_transcripts_tracking,What is the degree summary name that has the most number of students enrolled?,2228,2048,-180,564,2,college_1,455,13,103,455
+538,student_transcripts_tracking,What is the degree summary name that has the most number of students enrolled?,2228,2048,-180,564,3,college_1,455,16,103,455
+545,student_transcripts_tracking,What are all the course names of the courses which ever have students enrolled in?,1930,2048,118,564,1,e_learning,303,14,61,303
+545,student_transcripts_tracking,What are all the course names of the courses which ever have students enrolled in?,1930,2048,118,564,2,student_assessment,396,13,57,396
+545,student_transcripts_tracking,What are all the course names of the courses which ever have students enrolled in?,1930,2048,118,564,3,e_learning,303,16,61,303
+547,student_transcripts_tracking,What's the name of the course with most number of enrollments?,1926,2048,122,564,1,e_learning,303,14,61,303
+547,student_transcripts_tracking,What's the name of the course with most number of enrollments?,1926,2048,122,564,2,student_assessment,396,13,57,396
+547,student_transcripts_tracking,What's the name of the course with most number of enrollments?,1926,2048,122,564,3,e_learning,303,14,61,303
+548,student_transcripts_tracking,What is the name of the course with the most students enrolled?,1927,2048,121,564,1,student_assessment,396,13,57,396
+548,student_transcripts_tracking,What is the name of the course with the most students enrolled?,1927,2048,121,564,2,e_learning,303,14,61,303
+548,student_transcripts_tracking,What is the name of the course with the most students enrolled?,1927,2048,121,564,3,e_learning,303,16,61,303
+552,student_transcripts_tracking,What is the date and id of the transcript with at least 2 courses listed?,1993,2048,55,564,1,college_2,457,13,12,457
+552,student_transcripts_tracking,What is the date and id of the transcript with at least 2 courses listed?,1993,2048,55,564,2,college_2,457,19,43,457
+552,student_transcripts_tracking,What is the date and id of the transcript with at least 2 courses listed?,1993,2048,55,564,3,college_3,266,10,10,266
+554,student_transcripts_tracking,What is the mobile phone number of the student named Timothy Ward?,2429,2048,-381,564,1,e_learning,303,14,16,303
+554,student_transcripts_tracking,What is the mobile phone number of the student named Timothy Ward?,2429,2048,-381,564,2,behavior_monitoring,625,17,54,625
+554,student_transcripts_tracking,What is the mobile phone number of the student named Timothy Ward?,2429,2048,-381,564,3,behavior_monitoring,625,21,51,625
+559,student_transcripts_tracking,Whose permanent address is different from his or her current address? List his or her first name.,2098,2048,-50,564,1,coffee_shop,138,14,24,138
+559,student_transcripts_tracking,Whose permanent address is different from his or her current address? List his or her first name.,2098,2048,-50,564,2,sakila_1,685,21,64,685
+559,student_transcripts_tracking,Whose permanent address is different from his or her current address? List his or her first name.,2098,2048,-50,564,3,student_assessment,396,8,38,396
+560,student_transcripts_tracking,What is the first name of the student whose permanent address is different from his or her current one?,2564,2048,-516,564,1,college_1,455,25,91,455
+560,student_transcripts_tracking,What is the first name of the student whose permanent address is different from his or her current one?,2564,2048,-516,564,2,college_1,455,24,91,455
+560,student_transcripts_tracking,What is the first name of the student whose permanent address is different from his or her current one?,2564,2048,-516,564,3,behavior_monitoring,625,19,69,625
+561,student_transcripts_tracking,Which address holds the most number of students currently? List the address id and all lines.,2327,2048,-279,564,1,college_1,455,16,66,455
+561,student_transcripts_tracking,Which address holds the most number of students currently? List the address id and all lines.,2327,2048,-279,564,2,college_1,455,21,71,455
+561,student_transcripts_tracking,Which address holds the most number of students currently? List the address id and all lines.,2327,2048,-279,564,3,college_1,455,14,66,455
+562,student_transcripts_tracking,"What is the id, line 1, and line 2 of the address with the most students?",2348,2048,-300,564,1,behavior_monitoring,625,15,74,625
+562,student_transcripts_tracking,"What is the id, line 1, and line 2 of the address with the most students?",2348,2048,-300,564,2,college_1,455,14,66,455
+562,student_transcripts_tracking,"What is the id, line 1, and line 2 of the address with the most students?",2348,2048,-300,564,3,e_learning,303,19,68,303
+564,student_transcripts_tracking,What is the average transcript date?,1985,2048,63,564,1,e_learning,303,12,25,303
+564,student_transcripts_tracking,What is the average transcript date?,1985,2048,63,564,2,tracking_grants_for_research,452,21,92,452
+564,student_transcripts_tracking,What is the average transcript date?,1985,2048,63,564,3,e_learning,303,15,65,303
+568,student_transcripts_tracking,How many transcripts are listed?,2017,2048,31,564,1,college_1,455,12,59,455
+568,student_transcripts_tracking,How many transcripts are listed?,2017,2048,31,564,2,college_1,455,8,23,455
+568,student_transcripts_tracking,How many transcripts are listed?,2017,2048,31,564,3,product_catalog,290,9,10,290
+573,student_transcripts_tracking,"Show the date of the transcript which shows the least number of results, also list the id.",2367,2048,-319,564,1,hospital_1,599,13,14,599
+573,student_transcripts_tracking,"Show the date of the transcript which shows the least number of results, also list the id.",2367,2048,-319,564,2,behavior_monitoring,625,14,15,625
+573,student_transcripts_tracking,"Show the date of the transcript which shows the least number of results, also list the id.",2367,2048,-319,564,3,tracking_software_problems,336,18,24,336
+575,student_transcripts_tracking,Find the semester when both Master students and Bachelor students got enrolled in.,1955,2048,93,564,1,e_learning,303,13,61,303
+575,student_transcripts_tracking,Find the semester when both Master students and Bachelor students got enrolled in.,1955,2048,93,564,2,college_2,457,18,27,457
+575,student_transcripts_tracking,Find the semester when both Master students and Bachelor students got enrolled in.,1955,2048,93,564,3,e_learning,303,13,56,303
+576,student_transcripts_tracking,What is the id of the semester that had both Masters and Bachelors students enrolled?,1962,2048,86,564,1,student_assessment,396,16,27,396
+576,student_transcripts_tracking,What is the id of the semester that had both Masters and Bachelors students enrolled?,1962,2048,86,564,2,e_learning,303,18,69,303
+576,student_transcripts_tracking,What is the id of the semester that had both Masters and Bachelors students enrolled?,1962,2048,86,564,3,student_assessment,396,16,13,396
+581,student_transcripts_tracking,Describe the section h.,2082,2048,-34,564,1,document_management,353,14,55,353
+581,student_transcripts_tracking,Describe the section h.,2082,2048,-34,564,2,college_1,455,8,19,455
+581,student_transcripts_tracking,Describe the section h.,2082,2048,-34,564,3,college_1,455,8,19,455
+582,student_transcripts_tracking,What is the description for the section named h?,2065,2048,-17,564,1,document_management,353,14,55,353
+582,student_transcripts_tracking,What is the description for the section named h?,2065,2048,-17,564,2,document_management,353,14,50,353
+582,student_transcripts_tracking,What is the description for the section named h?,2065,2048,-17,564,3,tracking_grants_for_research,452,17,57,452
+583,student_transcripts_tracking,Find the first name of the students who permanently live in the country Haiti or have the cell phone number 09700166582.,2175,2048,-127,564,1,behavior_monitoring,625,12,15,625
+583,student_transcripts_tracking,Find the first name of the students who permanently live in the country Haiti or have the cell phone number 09700166582.,2175,2048,-127,564,2,behavior_monitoring,625,17,54,625
+583,student_transcripts_tracking,Find the first name of the students who permanently live in the country Haiti or have the cell phone number 09700166582.,2175,2048,-127,564,3,club_1,93,7,10,93
+636,tvshow,What are the countries that are not playing cartoons written by Todd Casey?,2047,2048,1,144,1,storm_record,100,9,15,100
+636,tvshow,What are the countries that are not playing cartoons written by Todd Casey?,2047,2048,1,144,2,baseball_1,1496,12,21,1496
+636,tvshow,What are the countries that are not playing cartoons written by Todd Casey?,2047,2048,1,144,3,theme_gallery,93,8,9,93
+650,poker_player,"What are the earnings of poker players, ordered descending by value?",4802,2048,-2754,74,1,baseball_1,1496,13,23,1496
+650,poker_player,"What are the earnings of poker players, ordered descending by value?",4802,2048,-2754,74,2,baseball_1,1496,12,23,1496
+650,poker_player,"What are the earnings of poker players, ordered descending by value?",4802,2048,-2754,74,3,baseball_1,1496,11,19,1496
+651,poker_player,List the final tables made and the best finishes of poker players.,2615,2048,-567,74,1,baseball_1,1496,20,72,1496
+651,poker_player,List the final tables made and the best finishes of poker players.,2615,2048,-567,74,2,sports_competition,190,17,17,190
+651,poker_player,List the final tables made and the best finishes of poker players.,2615,2048,-567,74,3,soccer_1,509,14,67,509
+653,poker_player,What is the average earnings of poker players?,4836,2048,-2788,74,1,baseball_1,1496,18,51,1496
+653,poker_player,What is the average earnings of poker players?,4836,2048,-2788,74,2,baseball_1,1496,13,23,1496
+653,poker_player,What is the average earnings of poker players?,4836,2048,-2788,74,3,baseball_1,1496,15,19,1496
+655,poker_player,What is the money rank of the poker player with the highest earnings?,3470,2048,-1422,74,1,baseball_1,1496,11,19,1496
+655,poker_player,What is the money rank of the poker player with the highest earnings?,3470,2048,-1422,74,2,epinions_1,123,14,63,123
+655,poker_player,What is the money rank of the poker player with the highest earnings?,3470,2048,-1422,74,3,baseball_1,1496,15,19,1496
+656,poker_player,Return the money rank of the player with the greatest earnings.,4017,2048,-1969,74,1,sakila_1,685,8,13,685
+656,poker_player,Return the money rank of the player with the greatest earnings.,4017,2048,-1969,74,2,baseball_1,1496,18,59,1496
+656,poker_player,Return the money rank of the player with the greatest earnings.,4017,2048,-1969,74,3,baseball_1,1496,11,19,1496
+658,poker_player,Return the maximum final tables made across all poker players who have earnings below 200000.,2345,2048,-297,74,1,company_1,126,18,17,126
+658,poker_player,Return the maximum final tables made across all poker players who have earnings below 200000.,2345,2048,-297,74,2,baseball_1,1496,18,59,1496
+658,poker_player,Return the maximum final tables made across all poker players who have earnings below 200000.,2345,2048,-297,74,3,hr_1,352,20,22,352
+659,poker_player,What are the names of poker players?,2108,2048,-60,74,1,soccer_2,71,12,18,71
+659,poker_player,What are the names of poker players?,2108,2048,-60,74,2,sports_competition,190,11,41,190
+659,poker_player,What are the names of poker players?,2108,2048,-60,74,3,baseball_1,1496,16,45,1496
+661,poker_player,What are the names of poker players whose earnings is higher than 300000?,2355,2048,-307,74,1,baseball_1,1496,11,19,1496
+661,poker_player,What are the names of poker players whose earnings is higher than 300000?,2355,2048,-307,74,2,sports_competition,190,17,18,190
+661,poker_player,What are the names of poker players whose earnings is higher than 300000?,2355,2048,-307,74,3,hr_1,352,15,22,352
+662,poker_player,Give the names of poker players who have earnings above 300000.,3658,2048,-1610,74,1,baseball_1,1496,11,19,1496
+662,poker_player,Give the names of poker players who have earnings above 300000.,3658,2048,-1610,74,2,hr_1,352,15,22,352
+662,poker_player,Give the names of poker players who have earnings above 300000.,3658,2048,-1610,74,3,baseball_1,1496,15,19,1496
+665,poker_player,What is the birth date of the poker player with the lowest earnings?,3454,2048,-1406,74,1,baseball_1,1496,22,72,1496
+665,poker_player,What is the birth date of the poker player with the lowest earnings?,3454,2048,-1406,74,2,baseball_1,1496,11,19,1496
+665,poker_player,What is the birth date of the poker player with the lowest earnings?,3454,2048,-1406,74,3,flight_1,93,13,18,93
+671,poker_player,What are the names of poker players in descending order of earnings?,2075,2048,-27,74,1,sports_competition,190,17,18,190
+671,poker_player,What are the names of poker players in descending order of earnings?,2075,2048,-27,74,2,baseball_1,1496,11,19,1496
+671,poker_player,What are the names of poker players in descending order of earnings?,2075,2048,-27,74,3,soccer_2,71,20,20,71
+786,world_1,Whic`h unique cities are in  Asian countries where Chinese is the official language?,2858,2048,-810,113,1,sakila_1,685,8,52,685
+786,world_1,Whic`h unique cities are in  Asian countries where Chinese is the official language?,2858,2048,-810,113,2,cre_Drama_Workshop_Groups,1074,8,26,1074
+786,world_1,Whic`h unique cities are in  Asian countries where Chinese is the official language?,2858,2048,-810,113,3,sakila_1,685,11,52,685
+804,world_1,What are the names of the nations with the 3 lowest populations?,2047,2048,1,113,1,election,106,17,14,106
+804,world_1,What are the names of the nations with the 3 lowest populations?,2047,2048,1,113,2,election,106,9,14,106
+804,world_1,What are the names of the nations with the 3 lowest populations?,2047,2048,1,113,3,baseball_1,1496,12,21,1496
+831,orchestra,Return the average attendance across all shows.,2073,2048,-25,161,1,performance_attendance,93,11,11,93
+831,orchestra,Return the average attendance across all shows.,2073,2048,-25,161,2,baseball_1,1496,17,19,1496
+831,orchestra,Return the average attendance across all shows.,2073,2048,-25,161,3,news_report,97,12,22,97
+922,dog_kennels,"Which professionals live in the state of Indiana or have done treatment on more than 2 treatments? List his or her id, last name and cell phone.",2467,2048,-419,351,1,hospital_1,599,19,46,599
+922,dog_kennels,"Which professionals live in the state of Indiana or have done treatment on more than 2 treatments? List his or her id, last name and cell phone.",2467,2048,-419,351,2,hospital_1,599,15,46,599
+922,dog_kennels,"Which professionals live in the state of Indiana or have done treatment on more than 2 treatments? List his or her id, last name and cell phone.",2467,2048,-419,351,3,hospital_1,599,10,27,599
+923,dog_kennels,"Find the id, last name and cell phone of the professionals who live in the state of Indiana or have performed more than two treatments.",2471,2048,-423,351,1,hospital_1,599,16,45,599
+923,dog_kennels,"Find the id, last name and cell phone of the professionals who live in the state of Indiana or have performed more than two treatments.",2471,2048,-423,351,2,hospital_1,599,15,46,599
+923,dog_kennels,"Find the id, last name and cell phone of the professionals who live in the state of Indiana or have performed more than two treatments.",2471,2048,-423,351,3,hospital_1,599,10,38,599
+924,dog_kennels,Which dogs have not cost their owner more than 1000 for treatment? List the dog names.,2579,2048,-531,351,1,hospital_1,599,21,75,599
+924,dog_kennels,Which dogs have not cost their owner more than 1000 for treatment? List the dog names.,2579,2048,-531,351,2,hospital_1,599,18,75,599
+924,dog_kennels,Which dogs have not cost their owner more than 1000 for treatment? List the dog names.,2579,2048,-531,351,3,hospital_1,599,22,76,599
+925,dog_kennels,What are the names of the dogs for which the owner spent more than 1000 for treatment?,2660,2048,-612,351,1,hospital_1,599,21,75,599
+925,dog_kennels,What are the names of the dogs for which the owner spent more than 1000 for treatment?,2660,2048,-612,351,2,cre_Theme_park,693,11,26,693
+925,dog_kennels,What are the names of the dogs for which the owner spent more than 1000 for treatment?,2660,2048,-612,351,3,cre_Theme_park,693,14,33,693
+928,dog_kennels,"Which professional did not operate any treatment on dogs? List the professional's id, role and email.",2435,2048,-387,351,1,hospital_1,599,11,38,599
+928,dog_kennels,"Which professional did not operate any treatment on dogs? List the professional's id, role and email.",2435,2048,-387,351,2,hospital_1,599,12,38,599
+928,dog_kennels,"Which professional did not operate any treatment on dogs? List the professional's id, role and email.",2435,2048,-387,351,3,hospital_1,599,10,32,599
+929,dog_kennels,"Give me the id, role and email of the professionals who did not perform any treatment on dogs.",2477,2048,-429,351,1,hospital_1,599,19,46,599
+929,dog_kennels,"Give me the id, role and email of the professionals who did not perform any treatment on dogs.",2477,2048,-429,351,2,hospital_1,599,16,78,599
+929,dog_kennels,"Give me the id, role and email of the professionals who did not perform any treatment on dogs.",2477,2048,-429,351,3,hospital_1,599,9,15,599
+930,dog_kennels,"Which owner owns the most dogs? List the owner id, first name and last name.",2286,2048,-238,351,1,store_1,413,25,73,413
+930,dog_kennels,"Which owner owns the most dogs? List the owner id, first name and last name.",2286,2048,-238,351,2,sakila_1,685,20,64,685
+930,dog_kennels,"Which owner owns the most dogs? List the owner id, first name and last name.",2286,2048,-238,351,3,e_government,461,20,30,461
+931,dog_kennels,"Return the owner id, first name and last name of the owner who has the most dogs.",2012,2048,36,351,1,customers_and_invoices,517,14,79,517
+931,dog_kennels,"Return the owner id, first name and last name of the owner who has the most dogs.",2012,2048,36,351,2,customers_card_transactions,196,16,80,196
+931,dog_kennels,"Return the owner id, first name and last name of the owner who has the most dogs.",2012,2048,36,351,3,customers_and_invoices,517,21,76,517
+932,dog_kennels,"Which professionals have done at least two treatments? List the professional's id, role, and first name.",2393,2048,-345,351,1,hospital_1,599,10,27,599
+932,dog_kennels,"Which professionals have done at least two treatments? List the professional's id, role, and first name.",2393,2048,-345,351,2,hospital_1,599,10,27,599
+932,dog_kennels,"Which professionals have done at least two treatments? List the professional's id, role, and first name.",2393,2048,-345,351,3,hospital_1,599,9,15,599
+933,dog_kennels,"What are the id, role, and first name of the professionals who have performed two or more treatments?",2463,2048,-415,351,1,hospital_1,599,10,27,599
+933,dog_kennels,"What are the id, role, and first name of the professionals who have performed two or more treatments?",2463,2048,-415,351,2,hospital_1,599,16,50,599
+933,dog_kennels,"What are the id, role, and first name of the professionals who have performed two or more treatments?",2463,2048,-415,351,3,hospital_1,599,19,46,599
+936,dog_kennels,Which owner has paid for the most treatments on his or her dogs? List the owner id and last name.,2455,2048,-407,351,1,hospital_1,599,16,42,599
+936,dog_kennels,Which owner has paid for the most treatments on his or her dogs? List the owner id and last name.,2455,2048,-407,351,2,hospital_1,599,11,15,599
+936,dog_kennels,Which owner has paid for the most treatments on his or her dogs? List the owner id and last name.,2455,2048,-407,351,3,hospital_1,599,12,63,599
+937,dog_kennels,Tell me the owner id and last name of the owner who spent the most on treatments of his or her dogs.,2495,2048,-447,351,1,hospital_1,599,19,46,599
+937,dog_kennels,Tell me the owner id and last name of the owner who spent the most on treatments of his or her dogs.,2495,2048,-447,351,2,hospital_1,599,16,42,599
+937,dog_kennels,Tell me the owner id and last name of the owner who spent the most on treatments of his or her dogs.,2495,2048,-447,351,3,hospital_1,599,12,63,599
+938,dog_kennels,What is the description of the treatment type that costs the least money in total?,2452,2048,-404,351,1,hospital_1,599,14,21,599
+938,dog_kennels,What is the description of the treatment type that costs the least money in total?,2452,2048,-404,351,2,hospital_1,599,13,21,599
+938,dog_kennels,What is the description of the treatment type that costs the least money in total?,2452,2048,-404,351,3,hospital_1,599,18,75,599
+939,dog_kennels,Give me the description of the treatment type whose total cost is the lowest.,2451,2048,-403,351,1,hospital_1,599,14,21,599
+939,dog_kennels,Give me the description of the treatment type whose total cost is the lowest.,2451,2048,-403,351,2,hospital_1,599,13,21,599
+939,dog_kennels,Give me the description of the treatment type whose total cost is the lowest.,2451,2048,-403,351,3,hospital_1,599,18,75,599
+941,dog_kennels,Find the owner id and zip code of the owner who spent the most money in total for his or her dogs.,2161,2048,-113,351,1,inn_1,69,19,54,69
+941,dog_kennels,Find the owner id and zip code of the owner who spent the most money in total for his or her dogs.,2161,2048,-113,351,2,cre_Theme_park,693,11,26,693
+941,dog_kennels,Find the owner id and zip code of the owner who spent the most money in total for his or her dogs.,2161,2048,-113,351,3,sakila_1,685,31,73,685
+942,dog_kennels,Which professionals have done at least two types of treatments? List the professional id and cell phone.,2456,2048,-408,351,1,hospital_1,599,19,46,599
+942,dog_kennels,Which professionals have done at least two types of treatments? List the professional id and cell phone.,2456,2048,-408,351,2,hospital_1,599,10,27,599
+942,dog_kennels,Which professionals have done at least two types of treatments? List the professional id and cell phone.,2456,2048,-408,351,3,hospital_1,599,15,46,599
+943,dog_kennels,Find the id and cell phone of the professionals who operate two or more types of treatments.,2469,2048,-421,351,1,hospital_1,599,16,45,599
+943,dog_kennels,Find the id and cell phone of the professionals who operate two or more types of treatments.,2469,2048,-421,351,2,hospital_1,599,12,39,599
+943,dog_kennels,Find the id and cell phone of the professionals who operate two or more types of treatments.,2469,2048,-421,351,3,hospital_1,599,15,50,599
+944,dog_kennels,What are the first name and last name of the professionals who have done treatment with cost below average?,2531,2048,-483,351,1,hospital_1,599,16,50,599
+944,dog_kennels,What are the first name and last name of the professionals who have done treatment with cost below average?,2531,2048,-483,351,2,hospital_1,599,12,63,599
+944,dog_kennels,What are the first name and last name of the professionals who have done treatment with cost below average?,2531,2048,-483,351,3,hospital_1,599,21,75,599
+945,dog_kennels,Which professionals have operated a treatment that costs less than the average? Give me theor first names and last names.,2498,2048,-450,351,1,hospital_1,599,14,21,599
+945,dog_kennels,Which professionals have operated a treatment that costs less than the average? Give me theor first names and last names.,2498,2048,-450,351,2,hospital_1,599,13,61,599
+945,dog_kennels,Which professionals have operated a treatment that costs less than the average? Give me theor first names and last names.,2498,2048,-450,351,3,hospital_1,599,18,75,599
+946,dog_kennels,"List the date of each treatment, together with the first name of the professional who operated it.",2409,2048,-361,351,1,hospital_1,599,10,32,599
+946,dog_kennels,"List the date of each treatment, together with the first name of the professional who operated it.",2409,2048,-361,351,2,hospital_1,599,10,27,599
+946,dog_kennels,"List the date of each treatment, together with the first name of the professional who operated it.",2409,2048,-361,351,3,hospital_1,599,10,27,599
+947,dog_kennels,What are the date and the operating professional's first name of each treatment?,2405,2048,-357,351,1,hospital_1,599,10,27,599
+947,dog_kennels,What are the date and the operating professional's first name of each treatment?,2405,2048,-357,351,2,hospital_1,599,10,27,599
+947,dog_kennels,What are the date and the operating professional's first name of each treatment?,2405,2048,-357,351,3,hospital_1,599,10,32,599
+951,dog_kennels,"What are each owner's first name, last name, and the size of their dog?",1937,2048,111,351,1,e_government,461,19,30,461
+951,dog_kennels,"What are each owner's first name, last name, and the size of their dog?",1937,2048,111,351,2,student_assessment,396,13,12,396
+951,dog_kennels,"What are each owner's first name, last name, and the size of their dog?",1937,2048,111,351,3,e_government,461,20,30,461
+954,dog_kennels,List the names of the dogs of the rarest breed and the treatment dates of them.,1944,2048,104,351,1,hospital_1,599,11,15,599
+954,dog_kennels,List the names of the dogs of the rarest breed and the treatment dates of them.,1944,2048,104,351,2,farm,171,12,15,171
+954,dog_kennels,List the names of the dogs of the rarest breed and the treatment dates of them.,1944,2048,104,351,3,hospital_1,599,15,12,599
+955,dog_kennels,Which dogs are of the rarest breed? Show their names and treatment dates.,2309,2048,-261,351,1,hospital_1,599,11,15,599
+955,dog_kennels,Which dogs are of the rarest breed? Show their names and treatment dates.,2309,2048,-261,351,2,hospital_1,599,9,15,599
+955,dog_kennels,Which dogs are of the rarest breed? Show their names and treatment dates.,2309,2048,-261,351,3,formula_1,538,13,17,538
+956,dog_kennels,Which dogs are owned by someone who lives in Virginia? List the owner's first name and the dog's name.,2133,2048,-85,351,1,customer_deliveries,636,14,59,636
+956,dog_kennels,Which dogs are owned by someone who lives in Virginia? List the owner's first name and the dog's name.,2133,2048,-85,351,2,county_public_safety,98,12,45,98
+956,dog_kennels,Which dogs are owned by someone who lives in Virginia? List the owner's first name and the dog's name.,2133,2048,-85,351,3,sakila_1,685,20,64,685
+958,dog_kennels,What are the arriving date and the departing date of the dogs who have gone through a treatment?,2116,2048,-68,351,1,hospital_1,599,11,15,599
+958,dog_kennels,What are the arriving date and the departing date of the dogs who have gone through a treatment?,2116,2048,-68,351,2,hospital_1,599,9,15,599
+958,dog_kennels,What are the arriving date and the departing date of the dogs who have gone through a treatment?,2116,2048,-68,351,3,customers_and_addresses,297,17,58,297
+959,dog_kennels,Find the arriving date and the departing date of the dogs that received a treatment.,2145,2048,-97,351,1,hospital_1,599,17,39,599
+959,dog_kennels,Find the arriving date and the departing date of the dogs that received a treatment.,2145,2048,-97,351,2,hospital_1,599,11,15,599
+959,dog_kennels,Find the arriving date and the departing date of the dogs that received a treatment.,2145,2048,-97,351,3,customers_and_addresses,297,17,58,297
+962,dog_kennels,List the emails of the professionals who live in the state of Hawaii or the state of Wisconsin.,2594,2048,-546,351,1,behavior_monitoring,625,16,60,625
+962,dog_kennels,List the emails of the professionals who live in the state of Hawaii or the state of Wisconsin.,2594,2048,-546,351,2,cre_Drama_Workshop_Groups,1074,16,58,1074
+962,dog_kennels,List the emails of the professionals who live in the state of Hawaii or the state of Wisconsin.,2594,2048,-546,351,3,customer_complaints,218,15,16,218
+963,dog_kennels,What are the emails of the professionals living in either the state of Hawaii or the state of Wisconsin?,2598,2048,-550,351,1,cre_Drama_Workshop_Groups,1074,16,58,1074
+963,dog_kennels,What are the emails of the professionals living in either the state of Hawaii or the state of Wisconsin?,2598,2048,-550,351,2,behavior_monitoring,625,16,60,625
+963,dog_kennels,What are the emails of the professionals living in either the state of Hawaii or the state of Wisconsin?,2598,2048,-550,351,3,customer_complaints,218,18,16,218
+964,dog_kennels,What are the arriving date and the departing date of all the dogs?,2826,2048,-778,351,1,cre_Drama_Workshop_Groups,1074,14,18,1074
+964,dog_kennels,What are the arriving date and the departing date of all the dogs?,2826,2048,-778,351,2,flight_1,93,15,30,93
+964,dog_kennels,What are the arriving date and the departing date of all the dogs?,2826,2048,-778,351,3,cre_Drama_Workshop_Groups,1074,9,8,1074
+965,dog_kennels,List the arrival date and the departure date for all the dogs.,2828,2048,-780,351,1,flight_1,93,17,30,93
+965,dog_kennels,List the arrival date and the departure date for all the dogs.,2828,2048,-780,351,2,cre_Drama_Workshop_Groups,1074,14,18,1074
+965,dog_kennels,List the arrival date and the departure date for all the dogs.,2828,2048,-780,351,3,cre_Drama_Workshop_Groups,1074,10,8,1074
+967,dog_kennels,Count the number of dogs that went through a treatment.,1928,2048,120,351,1,farm,171,8,12,171
+967,dog_kennels,Count the number of dogs that went through a treatment.,1928,2048,120,351,2,hospital_1,599,11,15,599
+967,dog_kennels,Count the number of dogs that went through a treatment.,1928,2048,120,351,3,hospital_1,599,11,14,599
+969,dog_kennels,Find the number of professionals who have ever treated dogs.,2496,2048,-448,351,1,hospital_1,599,16,45,599
+969,dog_kennels,Find the number of professionals who have ever treated dogs.,2496,2048,-448,351,2,hospital_1,599,15,50,599
+969,dog_kennels,Find the number of professionals who have ever treated dogs.,2496,2048,-448,351,3,hospital_1,599,14,71,599
+972,dog_kennels,"Which owners live in the state whose name contains the substring 'North'? List his first name, last name and email.",1986,2048,62,351,1,customers_and_addresses,297,11,79,297
+972,dog_kennels,"Which owners live in the state whose name contains the substring 'North'? List his first name, last name and email.",1986,2048,62,351,2,customers_and_addresses,297,12,79,297
+972,dog_kennels,"Which owners live in the state whose name contains the substring 'North'? List his first name, last name and email.",1986,2048,62,351,3,customer_deliveries,636,14,59,636
+976,dog_kennels,How much does the most recent treatment cost?,2481,2048,-433,351,1,hospital_1,599,15,66,599
+976,dog_kennels,How much does the most recent treatment cost?,2481,2048,-433,351,2,hospital_1,599,18,75,599
+976,dog_kennels,How much does the most recent treatment cost?,2481,2048,-433,351,3,hospital_1,599,9,15,599
+977,dog_kennels,Show me the cost of the most recently performed treatment.,2413,2048,-365,351,1,hospital_1,599,14,21,599
+977,dog_kennels,Show me the cost of the most recently performed treatment.,2413,2048,-365,351,2,hospital_1,599,7,11,599
+977,dog_kennels,Show me the cost of the most recently performed treatment.,2413,2048,-365,351,3,hospital_1,599,12,63,599
+982,dog_kennels,How many professionals did not operate any treatment on dogs?,1942,2048,106,351,1,medicine_enzyme_interaction,112,10,16,112
+982,dog_kennels,How many professionals did not operate any treatment on dogs?,1942,2048,106,351,2,hospital_1,599,19,75,599
+982,dog_kennels,How many professionals did not operate any treatment on dogs?,1942,2048,106,351,3,hospital_1,599,9,15,599
+983,dog_kennels,Find the number of professionals who have not treated any dogs.,2023,2048,25,351,1,allergy_1,89,21,80,89
+983,dog_kennels,Find the number of professionals who have not treated any dogs.,2023,2048,25,351,2,hospital_1,599,16,45,599
+983,dog_kennels,Find the number of professionals who have not treated any dogs.,2023,2048,25,351,3,hospital_1,599,14,71,599
+990,dog_kennels,How much does each charge type costs? List both charge type and amount.,2575,2048,-527,351,1,cre_Drama_Workshop_Groups,1074,18,22,1074
+990,dog_kennels,How much does each charge type costs? List both charge type and amount.,2575,2048,-527,351,2,assets_maintenance,824,16,23,824
+990,dog_kennels,How much does each charge type costs? List both charge type and amount.,2575,2048,-527,351,3,inn_1,69,19,18,69
+991,dog_kennels,List each charge type and its amount.,2262,2048,-214,351,1,assets_maintenance,824,16,23,824
+991,dog_kennels,List each charge type and its amount.,2262,2048,-214,351,2,driving_school,325,13,24,325
+991,dog_kennels,List each charge type and its amount.,2262,2048,-214,351,3,customers_and_invoices,517,11,24,517
+993,dog_kennels,What is the charge amount of the most expensive charge type?,2566,2048,-518,351,1,cre_Drama_Workshop_Groups,1074,10,18,1074
+993,dog_kennels,What is the charge amount of the most expensive charge type?,2566,2048,-518,351,2,assets_maintenance,824,16,23,824
+993,dog_kennels,What is the charge amount of the most expensive charge type?,2566,2048,-518,351,3,manufactory_1,43,17,52,43
+994,dog_kennels,"List the email, cell phone and home phone of all the professionals.",2525,2048,-477,351,1,cre_Drama_Workshop_Groups,1074,15,57,1074
+994,dog_kennels,"List the email, cell phone and home phone of all the professionals.",2525,2048,-477,351,2,customers_card_transactions,196,16,29,196
+994,dog_kennels,"List the email, cell phone and home phone of all the professionals.",2525,2048,-477,351,3,hospital_1,599,10,38,599
+995,dog_kennels,"What are the email, cell phone and home phone of each professional?",2000,2048,48,351,1,customers_card_transactions,196,15,29,196
+995,dog_kennels,"What are the email, cell phone and home phone of each professional?",2000,2048,48,351,2,cre_Drama_Workshop_Groups,1074,10,27,1074
+995,dog_kennels,"What are the email, cell phone and home phone of each professional?",2000,2048,48,351,3,phone_1,129,10,19,129
+998,dog_kennels,List the first name of all the professionals along with the description of the treatment they have done.,2409,2048,-361,351,1,hospital_1,599,10,32,599
+998,dog_kennels,List the first name of all the professionals along with the description of the treatment they have done.,2409,2048,-361,351,2,hospital_1,599,10,27,599
+998,dog_kennels,List the first name of all the professionals along with the description of the treatment they have done.,2409,2048,-361,351,3,hospital_1,599,10,27,599
+999,dog_kennels,What are each professional's first name and description of the treatment they have performed?,2543,2048,-495,351,1,hospital_1,599,10,27,599
+999,dog_kennels,What are each professional's first name and description of the treatment they have performed?,2543,2048,-495,351,2,hospital_1,599,16,50,599
+999,dog_kennels,What are each professional's first name and description of the treatment they have performed?,2543,2048,-495,351,3,hospital_1,599,16,134,599

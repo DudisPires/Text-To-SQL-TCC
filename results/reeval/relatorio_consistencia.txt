@@ -1,0 +1,56 @@
+RELATÓRIO DE CONSISTÊNCIA (item 1.6)
+======================================================================
+Amostras sem ORDER BY externo, sem tipos mistos, sem erro de gold, sem UTF-8
+substituído e sem interrupção por limite de passos: divergências v1 x v2 = 0
+
+Mudanças por causa (soma de todos os runs; uma amostra por run):
+  UTF-8                      EX igual, sql_invalid->wrong_result      5
+  UTF-8                      incorreto->correto                       40
+  limite de passos           EX igual, wrong_result->sql_invalid      1
+  limite de passos           correto->incorreto                       1
+  ordem (ORDER BY externo)   correto->incorreto                       11
+  tipos mistos: nenhuma mudança possível -- todas as amostras afetadas no v1 viraram
+  pipeline_error SEM predicted_sql gravado e continuam pipeline_error no v2.
+
+Gold vazia: acertos v2 em perguntas com gold de zero linhas (somados nos runs):
+  Phi-2            108
+  Qwen2.5-3B       274
+  TinyLlama-1.1B   76
+
+Pergunta 433 (wta_1): gold='SELECT first_name ,  birth_date FROM players WHERE country_code  =  'USA'' | order_matters=False | gold_error=None | linhas_gold=2217 | tipos mistos na gold=True | UTF-8 substituído na gold=False
+     2 runs: v1=pipeline_error/False -> v2=pipeline_error/False
+     1 runs: v1=sql_invalid/False -> v2=sql_invalid/False
+Pergunta 434 (wta_1): gold='SELECT first_name ,  birth_date FROM players WHERE country_code  =  'USA'' | order_matters=False | gold_error=None | linhas_gold=2217 | tipos mistos na gold=True | UTF-8 substituído na gold=False
+    21 runs: v1=pipeline_error/False -> v2=pipeline_error/False
+     4 runs: v1=context_overflow/False -> v2=context_overflow/False
+     2 runs: v1=sql_invalid/False -> v2=sql_invalid/False
+Pergunta 455 (wta_1): gold='SELECT first_name ,  last_name FROM players ORDER BY birth_date' | order_matters=True | gold_error=None | linhas_gold=20662 | tipos mistos na gold=False | UTF-8 substituído na gold=True
+    24 runs: v1=sql_invalid/False -> v2=correct/True
+     4 runs: v1=sql_invalid/False -> v2=sql_invalid/False
+     1 runs: v1=sql_invalid/False -> v2=wrong_result/False
+     1 runs: v1=wrong_result/False -> v2=wrong_result/False
+Pergunta 456 (wta_1): gold='SELECT first_name ,  last_name FROM players ORDER BY birth_date' | order_matters=True | gold_error=None | linhas_gold=20662 | tipos mistos na gold=False | UTF-8 substituído na gold=True
+    16 runs: v1=sql_invalid/False -> v2=correct/True
+     9 runs: v1=sql_invalid/False -> v2=sql_invalid/False
+     3 runs: v1=sql_invalid/False -> v2=wrong_result/False
+     2 runs: v1=wrong_result/False -> v2=wrong_result/False
+
+ORDER BY externo: 237 de 1034 golds
+Casos de borda:
+  [159] order_matters=False | SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate  >  ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 );
+  [954] order_matters=False | SELECT T1.name ,  T2.date_of_treatment FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id WHERE T1.breed_code  =  ( SELECT breed_code FROM Dogs GROUP BY breed_code ORDER BY count(*) ASC LIMIT 1 )
+  [157] order_matters=True | SELECT T1.cylinders FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Model  =  'volvo' ORDER BY T1.accelerate ASC LIMIT 1;
+  [457] order_matters=True | SELECT first_name ,  last_name FROM players WHERE hand  =  'L' ORDER BY birth_date
+  [465] order_matters=True | SELECT winner_name FROM matches WHERE tourney_name  =  'Australian Open' ORDER BY winner_rank_points DESC LIMIT 1
+
+Top-10 mensagens 'outros' (todas as configs):
+     83  parser stack overflow
+     20  no such function: ...
+      8  'sqlite_sequence' is not a function
+      7  1st ORDER BY term does not match any column in the result set
+      2  aggregate functions are not allowed in the GROUP BY clause
+      2  interrupted: ...
+      1  ORDER BY clause should come after EXCEPT not before
+      1  SELECTs to the left and right of INTERSECT do not have the same number of result columns
+      1  row value misused
+      1  HAVING clause on a non-aggregate query

@@ -1,0 +1,20 @@
+modelo,estrategia,k,n,EX_v2,EM_v1,EM_v2,EM_oficial,n_nao_interpretadas
+Qwen2.5-3B,nenhuma,0,500,0.5800,0.0800,0.1780,0.2400,257
+Qwen2.5-3B,aleatoria,1,500,0.5660,0.1080,0.1840,0.2600,216
+Qwen2.5-3B,aleatoria,3,500,0.5420,0.1440,0.2100,0.3220,160
+Qwen2.5-3B,aleatoria,4,500,0.5500,0.1600,0.2380,0.3440,143
+Qwen2.5-3B,aleatoria,6,500,0.5420,0.1640,0.2320,0.3460,134
+Qwen2.5-3B,aleatoria,8,500,0.5500,0.1860,0.2440,0.3640,123
+Qwen2.5-3B,aleatoria,10,500,0.5400,0.2060,0.2600,0.3860,113
+Qwen2.5-3B,nenhuma,0,500,0.5800,0.0800,0.1780,0.2400,257
+Qwen2.5-3B,similaridade,1,500,0.5620,0.1820,0.2720,0.3560,176
+Qwen2.5-3B,similaridade,3,500,0.5520,0.1980,0.2740,0.3740,156
+Qwen2.5-3B,similaridade,4,500,0.5680,0.2180,0.2860,0.4000,135
+Qwen2.5-3B,similaridade,6,500,0.5840,0.2300,0.3120,0.4240,126
+Qwen2.5-3B,similaridade,8,500,0.5660,0.2460,0.3200,0.4360,117
+Qwen2.5-3B,similaridade,10,500,0.5560,0.2560,0.3140,0.4240,118
+# N por configuração = 500; conjunto de perguntas = 500 primeiras perguntas da permutação (order_seed=42)
+# excluídas do denominador (gold com erro) = 0 no total
+# não excluídas, contadas como falha: context_overflow = 0, pipeline_error sem SQL gravada = 15 (soma das configurações plotadas)
+# fonte: results/reeval/ (reavaliação offline, métrica reeval-v2.0)
+# EM oficial: previsões não interpretadas pelo analisador oficial contam como não casou (não são excluídas); k=0 repetido nos dois painéis

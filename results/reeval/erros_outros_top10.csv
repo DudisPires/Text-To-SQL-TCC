@@ -1,0 +1,11 @@
+mensagem,contagem
+parser stack overflow,83
+no such function: ...,20
+'sqlite_sequence' is not a function,8
+1st ORDER BY term does not match any column in the result set,7
+aggregate functions are not allowed in the GROUP BY clause,2
+interrupted: ...,2
+ORDER BY clause should come after EXCEPT not before,1
+SELECTs to the left and right of INTERSECT do not have the same number of result columns,1
+row value misused,1
+HAVING clause on a non-aggregate query,1

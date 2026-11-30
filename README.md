@@ -1,71 +1,101 @@
 # Text-to-SQL — Projeto de IC
 
-Projeto de Iniciação Científica que avalia **LLMs pequenos e abertos** (até ~3B parâmetros) na tarefa de **Text-to-SQL**: converter perguntas em linguagem natural em consultas SQL executáveis. O foco é medir como estratégias de *prompting* com exemplos (few-shot) afetam a qualidade das consultas geradas.
+Avaliação de **LLMs pequenos e abertos** (Qwen2.5-3B-Instruct, Phi-2 e TinyLlama-1.1B-Chat) na tarefa
+de **Text-to-SQL** no benchmark **Spider** (split `dev`, 1034 perguntas). O estudo mede o efeito de:
 
-## Como funciona
+- **formato do prompt**: `legacy` (texto único) x `model_specific` (instrução no *system* ou prompt de
+  *completion*, com *prefill* `SELECT` e parada em `;`);
+- **few-shot**: *k* exemplos do `train`, escolhidos de forma **aleatória** ou por **similaridade**
+  (embeddings `all-MiniLM-L6-v2`);
+- **estouro de contexto**: amostras cujo prompt não deixa orçamento de geração não são truncadas,
+  recebem `context_overflow` e contam como falha.
 
-1. Uma pergunta do benchmark **Spider** (split `dev`) é combinada com o schema do banco correspondente em um prompt.
-2. Opcionalmente, o prompt recebe *k* exemplos (pergunta → SQL) retirados do split `train`, escolhidos por uma de duas estratégias:
-   - **random**: seleção aleatória;
-   - **similarity**: os exemplos mais parecidos com a pergunta, por similaridade de cosseno entre embeddings (`all-MiniLM-L6-v2`).
-3. O modelo gera o SQL, que é executado no banco SQLite e comparado ao SQL de referência.
-
-**Métricas:**
-- **Exact Match**: comparação textual normalizada.
-- **Execution Accuracy**: compara os resultados da execução, sem considerar a ordem das linhas.
+Métricas: acurácia de execução (EX, multiconjunto de linhas; a ordem só importa com `ORDER BY` externo
+na referência), Exact Match textual (v1 e v2) e o **Exact Set Match oficial do Spider**, além de uma
+taxonomia de erros (`correct`, `wrong_result`, `sql_invalid`, `context_overflow`, `pipeline_error`).
+Os números finais vêm sempre da **reavaliação offline** (`analysis.reeval`), não dos valores gravados
+durante a geração.
 
 ## Estrutura
 
 ```
 src/
-  evaluate.py          # varredura de modelos × nº de shots × estratégia
-  spider_files/        # leitura do Spider, montagem do prompt, banco de exemplos few-shot e pipeline
-  model_loader.py      # carregamento/descarregamento dos modelos (Hugging Face)
-  sqlite_executor.py   # execução das consultas
-  metrics.py           # Exact Match e Execution Accuracy
-  plot_results.py      # consolida os resultados em CSV e gera gráficos
-  inutilizado/         # código de versões anteriores do pipeline
-data/
-  custom/academia/     # banco SQLite próprio, pequeno, para testes controlados
-  datasets/            # Spider e WikiSQL (não versionados)
-results/               # resultados de cada varredura (JSON, CSV e gráficos)
+  experiments/      fila de experimentos retomável (runner, run_queue, queue_status, queue.json)
+  analysis/         reavaliação, EM oficial, extração, figuras, amostras de erros e relatórios
+  tests/            testes sem GPU (scripts simples; rode tests/run_all.sh)
+  spider_files/     leitura do Spider, montagem do prompt e banco de exemplos few-shot
+  pipeline.py       formatos de prompt, geração e regra de overflow
+  metrics.py, sqlite_executor.py, sql_utils.py, model_loader.py, evaluate.py
+  inutilizado/      código de versões anteriores (não usado)
+data/               Spider e bancos próprios (não versionado)
+results/
+  runs/<slug>/run.json   uma pasta por configuração (não versionado)
+  reeval/                reavaliação offline: resumos, comparações pareadas, EM oficial
+  figures/               F1..F4 (PNG 300 dpi, PDF e CSV com os valores plotados)
+  INVENTARIO.md          configurações, commit e arquivos versionados
 ```
 
-## Como rodar
+O `<slug>` é `<modelo>__<formato>__k<k>__<estratégia>__schema-simple__maxdb-none`, por exemplo
+`Qwen_Qwen2.5-3B-Instruct__model_specific__k6__similarity__schema-simple__maxdb-none`. Cada `run.json`
+traz o `run_config`, um resumo e um registro por amostra (`index` original do dev, SQL prevista, saída
+bruta, status). As amostras seguem uma permutação fixa do dev (`order_seed=42`): "N amostras" são as N
+primeiras dessa permutação.
+
+## Instalação
 
 ```bash
-pip install -r requirements.txt
+python -m venv venv && venv/bin/pip install -r requirements.txt
 ```
+
+Passo único para o avaliador oficial (recurso de tokenização do nltk):
 
 ```bash
-python src/evaluate.py
+venv/bin/python -c "import nltk; nltk.download('punkt_tab')"
 ```
 
-Os parâmetros da varredura (`MODELS`, `SHOT_SETTINGS`, `FEW_SHOT_STRATEGIES`, `N_SAMPLES`) e os caminhos do Spider ficam no início de `src/evaluate.py`. Os resultados são salvos em `results/fewshot_sweep_<N>samples/`.
+## Gerar os runs (GPU)
 
-## Progresso
+A geração roda em sessões curtas e retomáveis pela fila `src/experiments/queue.json`. Instruções
+completas (rodar, parar, retomar, status): [src/experiments/README_queue.md](src/experiments/README_queue.md).
 
-- [x] Banco de testes próprio (academia) e primeiros testes com vários modelos
-- [x] Pipeline integrado ao Spider, com execução e avaliação automáticas
-- [x] Testes iniciais com Phi-2, TinyLlama-1.1B e Qwen2.5-3B: o Qwen se destacou e virou o modelo principal
-- [x] Few-shot aleatório e por similaridade semântica
-- [x] Varredura de 0, 1, 3, 4 e 6 shots e geração automática de gráficos
-- [ ] Avaliar o conjunto `dev` completo (hoje: 100 amostras)
-- [ ] Adotar o avaliador oficial do Spider (Exact Match estrutural)
-- [ ] Análise de erros e novas estratégias de prompt e de modelos
+## Reproduzir as análises (sem GPU)
 
-### Resultados parciais — Qwen2.5-3B-Instruct, 100 amostras do Spider dev
+Com os `run.json` em `results/runs/` e o nltk configurado, a partir de `src/`:
 
-| Shots | Estratégia | Exact Match | Execution Acc. |
-|------:|------------|------------:|---------------:|
-| 0 | — | 0.07 | 0.58 |
-| 1 | random | 0.04 | **0.60** |
-| 1 | similarity | 0.08 | 0.51 |
-| 3 | random | 0.10 | 0.52 |
-| 3 | similarity | 0.12 | 0.53 |
-| 4 | random | 0.09 | 0.54 |
-| 4 | similarity | 0.15 | 0.44 |
-| 6 | random | 0.12 | 0.55 |
-| 6 | similarity | **0.17** | 0.51 |
+```bash
+cd src && bash analysis/reproduzir.sh
+```
 
-**Observação até aqui:** mais exemplos, sobretudo os escolhidos por similaridade, aproximam o *formato* do SQL gerado da referência (Exact Match sobe de 0.07 para 0.17). Isso, porém, não melhorou a Execution Accuracy, que fica entre 0.44 e 0.60. Com 100 amostras, essas diferenças ainda estão dentro da variação esperada.
+O script executa, nesta ordem (com `HF_HUB_CACHE=../hf_cache HF_HUB_OFFLINE=1` e sem GPU):
+
+1. `python -m analysis.reeval`: reexecuta previsão e referência de cada amostra e gera
+   `results/reeval/` (resumos, `pairwise.csv`, erros, relatório de consistência, manifesto);
+2. `python -m analysis.official_em`: EM oficial (com sanidade gold x gold = 100%) e EX/EM por nível de
+   dificuldade; reescreve os resumos com `EM_oficial`;
+3. `python -m analysis.legacy_extraction`: sensibilidade do extrator de SQL (legacy x model_specific);
+4. `python -m analysis.figures`: figuras F1–F4 e seus CSVs em `results/figures/`.
+
+Amostras de uma configuração e categoria, de forma determinística:
+
+```bash
+cd src && ../venv/bin/python -m analysis.sample_errors --model qwen --format model_specific \
+    --k 0 --strategy none --category wrong_result --n 8 --seed 1 --md ../amostras.md
+```
+
+Testes (sem GPU): `cd src && bash tests/run_all.sh`.
+
+## Avaliador oficial do Spider
+
+`analysis.official_em` importa `evaluation.py` e `process_sql.py` do clone do repositório oficial em
+`data/datasets/spider/` (<https://github.com/taoyds/spider>, commit `b7b5b8c`, licença Apache-2.0),
+sem modificações. Previsões que o analisador oficial não interpreta (ex.: alias de coluna com `AS`)
+contam como "não casou", como no `evaluate()` oficial, e são contadas em `n_nao_interpretadas`.
+
+## O que é versionado em `results/`
+
+- `results/reeval/*.csv`, `results/reeval/manifesto.json`, `results/reeval/relatorio_consistencia.txt`;
+- `results/figures/*.png`, `*.pdf` e `*.csv`;
+- `results/context_*.csv` (orçamento de contexto) e `results/INVENTARIO.md`.
+
+Não são versionados: `results/runs/` (os `run.json`), `results/reeval/reeval_*.json` e os demais JSON,
+logs e arquivos de sessão.

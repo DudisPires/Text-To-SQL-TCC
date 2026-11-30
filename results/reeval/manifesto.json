@@ -1,0 +1,16 @@
+{
+  "metric_version": "reeval-v2.0",
+  "git_head": "db179f3a93285950c6134eba8dc6924e3ff63a1f",
+  "data": "2026-11-13T13:41:13-03:00",
+  "sqlite_version": "3.45.1",
+  "step_limit": 1074100000,
+  "gold_max_steps": 10741000,
+  "progress_granularity": 1000,
+  "order_seed": 42,
+  "n_golds": 1034,
+  "n_golds_order_by_externo": 237,
+  "n_golds_erro": 0,
+  "n_golds_vazias": 47,
+  "n_runs": 30,
+  "n_previsoes_distintas_executadas": 10095
+}

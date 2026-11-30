@@ -1,15 +1,26 @@
+"""
+Varredura modelos x k x estratégia, retomável e com orçamento de tempo.
 
-import json
+Uso (a partir de src/):
+    HF_HUB_CACHE=../hf_cache HF_HUB_OFFLINE=1 ../venv/bin/python evaluate.py [--force-resume]
+
+Variáveis de ambiente: EVAL_MODELS, EVAL_SHOT_SETTINGS, EVAL_SHOT_SETTINGS_BY_MODEL,
+EVAL_STRATEGIES, EVAL_N_SAMPLES (os N primeiros da permutação do dev),
+EVAL_PROMPT_FORMAT, EVAL_MAX_PER_DB, EVAL_MIN_GEN_BUDGET, EVAL_ORDER_SEED,
+EVAL_TIME_BUDGET_MIN, EVAL_RUNS_ROOT e EVAL_RESULTS_DIR (modo de
+compatibilidade: layout plano antigo, com summary_all_runs.json e gráficos).
+
+Para filas de experimentos em sessões curtas, use `python -m experiments.run_queue`.
+"""
+
+import argparse
 import os
-import traceback
-import gc
-import torch
-import transformers
+import sys
 
-from spider_files.spider_pipeline import SpiderPipeline
-from model_loader import unload_model
-from plot_results import generate_plots
-from pipeline import GEN_CONFIG, PROMPT_FORMAT, print_generation_config
+from pipeline import PROMPT_FORMAT
+from spider_files.few_shot_examples import parse_max_per_db
+
+from experiments import runner
 
 
 SEED = 42
@@ -43,380 +54,160 @@ if os.environ.get("EVAL_STRATEGIES"):
     FEW_SHOT_STRATEGIES = os.environ["EVAL_STRATEGIES"].split(",")
 
 
+def parse_shot_settings_by_model(value):
+    """
+    "modelo=0,1,2;outro=0,3" -> {"modelo": [0, 1, 2], "outro": [0, 3]}
+    """
+
+    settings = {}
+
+    for entry in value.split(";"):
+
+        entry = entry.strip()
+
+        if not entry:
+            continue
+
+        model, shots = entry.split("=")
+        settings[model.strip()] = [int(n) for n in shots.split(",")]
+
+    return settings
+
+
+# Lista de k específica por modelo, ex:
+# EVAL_SHOT_SETTINGS_BY_MODEL="microsoft/phi-2=0,1,2,3;Qwen/Qwen2.5-3B-Instruct=0,1,3,4,6,8,10"
+# Modelos sem entrada usam SHOT_SETTINGS (padrão ou EVAL_SHOT_SETTINGS).
+SHOT_SETTINGS_BY_MODEL = parse_shot_settings_by_model(
+    os.environ.get("EVAL_SHOT_SETTINGS_BY_MODEL", "")
+)
+
+
+# Os N primeiros da permutação fixa do dev (EVAL_ORDER_SEED).
 N_SAMPLES = int(os.environ.get("EVAL_N_SAMPLES", 5))
 
+ORDER_SEED = int(os.environ.get("EVAL_ORDER_SEED", 42))
 
-DATASET_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/dev.json"
+# Orçamento de tempo do processo, incluindo o carregamento dos modelos.
+TIME_BUDGET_MIN = float(os.environ.get("EVAL_TIME_BUDGET_MIN", 110))
 
-TABLES_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/tables.json"
+# Máximo de exemplos few-shot vindos do mesmo banco por pergunta.
+MAX_PER_DB = parse_max_per_db(os.environ.get("EVAL_MAX_PER_DB"))
 
-DATABASES_ROOT = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/database"
-
-FEW_SHOT_SOURCE_PATH = "/home/eduardo-monteiro/faculdade/IC/Text-to-SQL-Projeto-de-IC-/data/datasets/archive/spider/train_spider.json"
-
-
-RESULTS_DIR = os.environ.get(
-    "EVAL_RESULTS_DIR",
-    os.path.join(
-        "results",
-        f"fewshot_sweep_{N_SAMPLES}samples_{PROMPT_FORMAT}"
-    )
-)
-
-os.makedirs(
-    RESULTS_DIR,
-    exist_ok=True
-)
+# Modo de compatibilidade: com EVAL_RESULTS_DIR explícito, usa o layout plano
+# antigo (<dir>/<modelo>_<k>shot_<estratégia>.json). Sem ele, uma pasta por
+# configuração em results/runs/ (ou EVAL_RUNS_ROOT).
+RESULTS_DIR = os.environ.get("EVAL_RESULTS_DIR")
 
 
-def save_json(path, data):
-    """
-    Grava em arquivo temporário e só então renomeia.
-    """
+def specs_for(model_name):
 
-    tmp_path = path + ".tmp"
-
-    with open(
-        tmp_path,
-        "w",
-        encoding="utf-8"
-    ) as f:
-
-        json.dump(
-            data,
-            f,
-            ensure_ascii=False,
-            indent=2
-        )
-
-    os.replace(
-        tmp_path,
-        path
-    )
-
-
-def free_gpu_memory(model_name):
-
-    try:
-
-        unload_model(model_name)
-
-    except Exception:
-
-        print(
-            f"Aviso: falha ao descarregar "
-            f"{model_name}."
-        )
-
-        print(
-            traceback.format_exc()
-        )
-
-    gc.collect()
-
-    if torch.cuda.is_available():
-
-        torch.cuda.empty_cache()
-
-
-def split_name(path):
-
-    return os.path.splitext(
-        os.path.basename(path)
-    )[0]
-
-
-# Seed global (random, numpy, torch) definida uma única vez, antes de
-# carregar qualquer modelo.
-transformers.set_seed(SEED)
-
-
-all_results = {}
-
-previous_model = None
-
-
-for model_name in MODELS:
-
-    if previous_model is not None:
-
-        free_gpu_memory(
-            previous_model
-        )
-
-    previous_model = model_name
-
-    print(
-        "\n" + "=" * 80
-    )
-
-    print(
-        f"MODEL: {model_name}"
-    )
-
-    print(
-        "=" * 80
-    )
-
-    try:
-
-        pipeline = SpiderPipeline(
-            dataset_path=DATASET_PATH,
-            tables_path=TABLES_PATH,
-            databases_root=DATABASES_ROOT,
-            model_name=model_name,
-            few_shot_source_path=FEW_SHOT_SOURCE_PATH,
-            seed=SEED
-        )
-
-        print_generation_config(model_name)
-
-    except Exception:
-
-        print(
-            f"ERRO ao carregar {model_name}, "
-            f"pulando este modelo."
-        )
-
-        print(
-            traceback.format_exc()
-        )
-
-        continue
-
-
-    for n_shots in SHOT_SETTINGS:
+    for n_shots in SHOT_SETTINGS_BY_MODEL.get(model_name, SHOT_SETTINGS):
 
         # Zero-shot não possui estratégia de seleção.
-        if n_shots == 0:
-
-            strategies = ["none"]
-
-        else:
-
-            strategies = FEW_SHOT_STRATEGIES
-
+        strategies = ["none"] if n_shots == 0 else FEW_SHOT_STRATEGIES
 
         for strategy in strategies:
-
-            run_id = (
-                f"{model_name.replace('/', '_')}_"
-                f"{n_shots}shot_"
-                f"{strategy}"
-            )
-
-            result_path = os.path.join(
-                RESULTS_DIR,
-                f"{run_id}.json"
-            )
-
-            print(
-                f"\n--- {model_name} | "
-                f"{n_shots}-shot | "
-                f"strategy={strategy} ---"
+            yield runner.RunSpec(
+                model=model_name,
+                prompt_format=PROMPT_FORMAT,
+                n_shots=n_shots,
+                strategy=strategy,
+                max_per_db=MAX_PER_DB,
             )
 
 
-            run_config = {
-                "seed": SEED,
-                "gen_config": GEN_CONFIG,
-                "prompt_format": PROMPT_FORMAT,
-                "model": model_name,
-                "split": split_name(DATASET_PATH),
-                "few_shot_split": split_name(FEW_SHOT_SOURCE_PATH),
-                "n_samples": N_SAMPLES,
-                "transformers_version": transformers.__version__,
-            }
+def main(argv=None):
 
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    parser.add_argument(
+        "--force-resume",
+        action="store_true",
+        help="retoma mesmo se campos não essenciais do run_config (ex: git_commit) diferirem",
+    )
+    args = parser.parse_args(argv)
 
-            model_results = []
+    controller = runner.StopController(TIME_BUDGET_MIN)
+    controller.install_signals()
 
+    git = runner.git_state()
+    runner.report_git_state(git)
 
-            for i in range(N_SAMPLES):
+    p = runner.spider_paths()
+    needs_few_shot = any(spec.n_shots > 0 for m in MODELS for spec in specs_for(m))
 
-                try:
+    print(
+        f"Resultados em: {RESULTS_DIR or runner.paths.runs_root()} | "
+        f"N={N_SAMPLES} (order_seed={ORDER_SEED}) | orçamento={TIME_BUDGET_MIN:g} min"
+    )
 
-                    result = pipeline.evaluate_sample(
-                        i,
-                        n_shots=n_shots,
-                        few_shot_strategy=(
-                            "random"
-                            if strategy == "none"
-                            else strategy
-                        )
-                    )
+    spider = None
+    all_results = {}
 
-                except Exception as e:
+    try:
+        for model_name in MODELS:
 
-                    result = {
-                        "index": i,
-                        "error": str(e),
-                        "error_type": type(e).__name__,
-                        "traceback": traceback.format_exc(),
-                    }
+            if not runner.load_model(model_name, controller):
+                break
 
-                    print(
-                        f"[{i+1}/{N_SAMPLES}] "
-                        f"ERRO "
-                        f"({type(e).__name__}): "
-                        f"{str(e)[:120]}"
-                    )
+            print("\n" + "=" * 80)
+            print(f"MODEL: {model_name}")
+            print("=" * 80)
 
-                else:
+            if spider is None:
+                spider = runner.build_spider(needs_few_shot, SEED)
+                order = runner.question_order(len(spider.dataset.dataset), ORDER_SEED)
 
-                    status = (
-                        "OK"
-                        if result.get(
-                            "execution_match"
-                        )
-                        else "FAIL"
-                    )
+            spider.model_name = model_name
 
-                    print(
-                        f"[{i+1}/{N_SAMPLES}] "
-                        f"{status} - "
-                        f"{result.get('question', '')[:60]}"
-                    )
+            for spec in specs_for(model_name):
 
+                if controller.should_stop():
+                    break
 
-                model_results.append(
-                    result
+                run_config = runner.build_run_config(
+                    spec,
+                    N_SAMPLES,
+                    seed=SEED,
+                    order_seed=ORDER_SEED,
+                    split=runner.split_name(p["dataset_path"]),
+                    few_shot_split=runner.split_name(p["few_shot_source_path"]),
+                    git=git,
+                )
+                path = runner.config_path(spec, results_dir=RESULTS_DIR)
+
+                runner.run_configuration(
+                    spider, spec, N_SAMPLES, run_config, path, order,
+                    controller, force_resume=args.force_resume,
                 )
 
+                summary = runner.load_run(path)["summary"] if os.path.exists(path) else None
+                if summary:
+                    print(f"\nResumo {spec.slug}:")
+                    print(summary)
+                    all_results[os.path.splitext(os.path.basename(path))[0]] = summary
 
-                n_exact_partial = sum(
-                    1
-                    for r in model_results
-                    if r.get("exact_match")
-                )
+            runner.free_gpu_memory(model_name)
 
-                n_exec_partial = sum(
-                    1
-                    for r in model_results
-                    if r.get("execution_match")
-                )
+            if controller.should_stop():
+                break
 
-                n_done = len(
-                    model_results
-                )
+    except runner.ResumeRefused as e:
+        print(f"\nERRO: {e}")
+        return 2
 
+    finally:
+        controller.restore_signals()
 
-                partial_summary = {
+    if RESULTS_DIR and all_results:
+        from plot_results import generate_plots
 
-                    "model": model_name,
+        runner.save_json(os.path.join(RESULTS_DIR, "summary_all_runs.json"), all_results)
+        generate_plots(RESULTS_DIR)
 
-                    "n_shots": n_shots,
-
-                    "few_shot_strategy": strategy,
-
-                    "n_samples": n_done,
-
-                    "n_samples_planned": N_SAMPLES,
-
-                    "exact_match_accuracy":
-                        n_exact_partial / n_done,
-
-                    "execution_accuracy":
-                        n_exec_partial / n_done,
-
-                    "pipeline_errors": sum(
-                        1 for r in model_results
-                        if r.get("error")
-                    ),
-
-                }
+    stop = controller.reason or "concluida"
+    print(f"\nAvaliação encerrada ({stop}).")
+    return 0
 
 
-                save_json(
-                    result_path,
-                    {
-                        "run_config": run_config,
-                        "summary": partial_summary,
-                        "results": model_results
-                    }
-                )
-
-
-            n_exact = sum(
-                1
-                for r in model_results
-                if r.get("exact_match")
-            )
-
-            n_exec = sum(
-                1
-                for r in model_results
-                if r.get("execution_match")
-            )
-
-            n_errors = sum(
-                1
-                for r in model_results
-                if r.get("error")
-            )
-
-
-            summary = {
-
-                "model": model_name,
-
-                "n_shots": n_shots,
-
-                "few_shot_strategy": strategy,
-
-                "n_samples": N_SAMPLES,
-
-                "exact_match_accuracy":
-                    n_exact / N_SAMPLES,
-
-                "execution_accuracy":
-                    n_exec / N_SAMPLES,
-
-                "pipeline_errors":
-                    n_errors,
-
-            }
-
-
-            print(
-                f"\nResumo {model_name} "
-                f"(n_shots={n_shots}, "
-                f"strategy={strategy}):"
-            )
-
-            print(
-                summary
-            )
-
-
-            save_json(
-                result_path,
-                {
-                    "run_config": run_config,
-                    "summary": summary,
-                    "results": model_results
-                }
-            )
-
-
-            all_results[run_id] = summary
-
-    free_gpu_memory(model_name)
-
-
-save_json(
-    os.path.join(
-        RESULTS_DIR,
-        "summary_all_runs.json"
-    ),
-    all_results
-)
-
-
-print(
-    "\nAvaliação completa. "
-    f"Resultados salvos em {RESULTS_DIR}/"
-)
-
-
-generate_plots(RESULTS_DIR)
+if __name__ == "__main__":
+    sys.exit(main())

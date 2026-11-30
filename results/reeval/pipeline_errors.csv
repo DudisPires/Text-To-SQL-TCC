@@ -1,0 +1,28 @@
+modelo,formato,k,estrategia,index,db_id,mensagem,total_na_configuracao
+Phi-2,model_specific,0,nenhuma,433,wta_1,'<' not supported between instances of 'str' and 'int',2
+Phi-2,model_specific,0,nenhuma,434,wta_1,'<' not supported between instances of 'str' and 'int',2
+Phi-2,model_specific,1,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Phi-2,model_specific,1,similaridade,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Phi-2,model_specific,2,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Phi-2,model_specific,3,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Phi-2,model_specific,3,similaridade,723,world_1,'<' not supported between instances of 'float' and 'NoneType',1
+Qwen2.5-3B,model_specific,0,nenhuma,433,wta_1,'<' not supported between instances of 'str' and 'int',2
+Qwen2.5-3B,model_specific,0,nenhuma,434,wta_1,'<' not supported between instances of 'str' and 'int',2
+Qwen2.5-3B,model_specific,1,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',2
+Qwen2.5-3B,model_specific,1,aleatoria,766,world_1,'<' not supported between instances of 'NoneType' and 'int',2
+Qwen2.5-3B,model_specific,1,similaridade,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,3,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,3,similaridade,434,wta_1,'<' not supported between instances of 'str' and 'int',2
+Qwen2.5-3B,model_specific,3,similaridade,765,world_1,'<' not supported between instances of 'NoneType' and 'float',2
+Qwen2.5-3B,model_specific,4,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,4,similaridade,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,6,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,6,similaridade,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,8,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,8,similaridade,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,10,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+Qwen2.5-3B,model_specific,10,similaridade,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+TinyLlama-1.1B,model_specific,0,nenhuma,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+TinyLlama-1.1B,model_specific,2,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+TinyLlama-1.1B,model_specific,3,aleatoria,434,wta_1,'<' not supported between instances of 'str' and 'int',1
+# total geral: 26 amostras com pipeline_error em 22 configurações; nenhuma tem predicted_sql gravado (exceção em execution_match/sorted antes de salvar)

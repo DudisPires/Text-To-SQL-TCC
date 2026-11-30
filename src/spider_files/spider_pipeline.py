@@ -16,7 +16,8 @@ class SpiderPipeline:
         databases_root,
         model_name,
         few_shot_source_path=None,
-        seed=42
+        seed=42,
+        max_per_db=None
     ):
 
         self.dataset = SpiderDataset(
@@ -38,7 +39,8 @@ class SpiderPipeline:
 
             self.few_shot_bank = FewShotExampleBank(
                 few_shot_dataset,
-                seed=seed
+                seed=seed,
+                max_per_db=max_per_db
             )
 
     def evaluate_sample(
@@ -108,17 +110,25 @@ class SpiderPipeline:
 
         predicted_sql = generation["sql"]
 
-        pred_result, pred_error = self.executor.execute(
-            db_id,
-            predicted_sql
-        )
+        overflow = generation["status"] == "context_overflow"
 
-        gold_result, gold_error = self.executor.execute(
-            db_id,
-            gold_sql
-        )
+        # Sem geração não há SQL a executar; a amostra conta como falha.
+        if overflow:
+            pred_error = None
+        else:
+            pred_result, pred_error = self.executor.execute(
+                db_id,
+                predicted_sql
+            )
+
+            gold_result, gold_error = self.executor.execute(
+                db_id,
+                gold_sql
+            )
 
         return {
+            "index": index,
+            "status": generation["status"],
             "db_id": db_id,
             "question": question,
             "gold_sql": gold_sql,
@@ -126,22 +136,29 @@ class SpiderPipeline:
             "raw_response": generation["raw_response"],
             "predicted_sql": predicted_sql,
             "generation_time_s": generation["generation_time_s"],
+            "prompt_tokens": generation["prompt_tokens"],
+            "context_limit": generation["context_limit"],
+            "effective_max_new_tokens": generation["effective_max_new_tokens"],
             "few_shot_questions": [
                 ex["question"] for ex in (examples or [])
             ],
             "n_shots": n_shots,
             "few_shot_strategy": few_shot_strategy,
             "execution_error": pred_error,
-            "exact_match": exact_match(
-                predicted_sql,
-                gold_sql
+            "exact_match": (
+                False
+                if overflow
+                else exact_match(
+                    predicted_sql,
+                    gold_sql
+                )
             ),
             "execution_match": (
-                execution_match(
+                False
+                if overflow or pred_error is not None
+                else execution_match(
                     pred_result,
                     gold_result
                 )
-                if pred_error is None
-                else False
             ),
         }
