@@ -81,7 +81,7 @@ def main():
         model_name=MODEL_NAME,
     )
 
-    # 1. Prompt acima do limite.
+    # Prompt acima do limite.
     overflow, fake = evaluate_with_limit(spider, tokenizer, context_limit=50)
     prompt_tokens = overflow["prompt_tokens"]
 
@@ -94,11 +94,11 @@ def main():
     assert overflow["exact_match"] is False
     assert overflow["execution_match"] is False
 
-    # 2. Orçamento logo abaixo do mínimo também é overflow.
+    # Orçamento logo abaixo do mínimo também é overflow.
     below, fake = evaluate_with_limit(spider, tokenizer, prompt_tokens + 127)
     assert fake.calls == [] and below["status"] == "context_overflow"
 
-    # 3. Orçamento entre o mínimo e 256: max_new_tokens = orçamento.
+    # Orçamento entre o mínimo e 256: max_new_tokens = orçamento.
     fitted, fake = evaluate_with_limit(spider, tokenizer, prompt_tokens + 200)
     assert len(fake.calls) == 1
     assert fake.calls[0]["max_new_tokens"] == 200, fake.calls[0]
@@ -107,12 +107,12 @@ def main():
     assert fitted["predicted_sql"] == "SELECT count(*) FROM singer;"
     assert fitted["execution_match"] is True
 
-    # 4. Orçamento folgado: max_new_tokens limitado a 256, GEN_CONFIG intacto.
+    # Orçamento folgado: max_new_tokens limitado a 256, GEN_CONFIG intacto.
     _, fake = evaluate_with_limit(spider, tokenizer, prompt_tokens + 5000)
     assert fake.calls[0]["max_new_tokens"] == 256
     assert pipeline.GEN_CONFIG["max_new_tokens"] == 256
 
-    # 5. Resumo: (a) conta o overflow como falha, (b) o exclui.
+    # Resumo: (a) conta o overflow como falha, (b) o exclui.
     summary = summarize_results([overflow, fitted])
     assert summary["execution_accuracy"] == 0.5
     assert summary["execution_accuracy_fit"] == 1.0
@@ -122,7 +122,7 @@ def main():
     assert summary["error_taxonomy"]["context_overflow"] == 1
     assert summary["error_taxonomy"]["correct"] == 1
 
-    # 6. compare_conditions: só o índice que coube nas duas condições.
+    # compare_conditions: só o índice que coube nas duas condições.
     with tempfile.TemporaryDirectory() as tmp:
         def run(results):
             return {"run_config": {"model": MODEL_NAME}, "summary": {}, "results": results}

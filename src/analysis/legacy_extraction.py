@@ -1,6 +1,6 @@
 """
-Sensibilidade da extração de SQL no formato legacy (item 2.4), sem alterar
-sql_utils.py nem os runs.
+Sensibilidade da extração de SQL no formato legacy, sem alterar sql_utils.py
+nem os runs.
 
 Extrator robusto: cada ocorrência de SELECT em raw_response é um candidato,
 que vai até o próximo ";" (ou fence de markdown ```, ou o fim do texto); o

@@ -8,7 +8,7 @@ Variáveis de ambiente: EVAL_MODELS, EVAL_SHOT_SETTINGS, EVAL_SHOT_SETTINGS_BY_M
 EVAL_STRATEGIES, EVAL_N_SAMPLES (os N primeiros da permutação do dev),
 EVAL_PROMPT_FORMAT, EVAL_MAX_PER_DB, EVAL_MIN_GEN_BUDGET, EVAL_ORDER_SEED,
 EVAL_TIME_BUDGET_MIN, EVAL_RUNS_ROOT e EVAL_RESULTS_DIR (modo de
-compatibilidade: layout plano antigo, com summary_all_runs.json e gráficos).
+compatibilidade: layout plano, com summary_all_runs.json e gráficos).
 
 Para filas de experimentos em sessões curtas, use `python -m experiments.run_queue`.
 """
@@ -94,7 +94,7 @@ TIME_BUDGET_MIN = float(os.environ.get("EVAL_TIME_BUDGET_MIN", 110))
 MAX_PER_DB = parse_max_per_db(os.environ.get("EVAL_MAX_PER_DB"))
 
 # Modo de compatibilidade: com EVAL_RESULTS_DIR explícito, usa o layout plano
-# antigo (<dir>/<modelo>_<k>shot_<estratégia>.json). Sem ele, uma pasta por
+# (<dir>/<modelo>_<k>shot_<estratégia>.json). Sem ele, uma pasta por
 # configuração em results/runs/ (ou EVAL_RUNS_ROOT).
 RESULTS_DIR = os.environ.get("EVAL_RESULTS_DIR")
 

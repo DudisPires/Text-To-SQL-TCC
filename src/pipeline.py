@@ -22,7 +22,7 @@ GEN_CONFIG = {
 
 
 # "legacy": prompt único em texto, chat template só com mensagem de usuário,
-# sem prefill e sem stop -- idêntico às rodadas anteriores.
+# sem prefill e sem stop (formato das primeiras rodadas, mantido para comparação).
 # "model_specific": instrução no system (modelos de chat) ou prompt de
 # completion terminando em "SQL:\n" (modelos base), com prefill e stop em ";".
 PROMPT_FORMATS = ("legacy", "model_specific")

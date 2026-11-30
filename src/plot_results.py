@@ -41,7 +41,6 @@ def generate_plots(results_dir):
 
     df = pd.DataFrame(all_results)
 
-    # Salva a tabela consolidada.
     csv_path = os.path.join(
         results_dir,
         "summary_all_runs.csv"
@@ -67,7 +66,6 @@ def generate_plots(results_dir):
                     model_df["few_shot_strategy"] == strategy
                 ].sort_values("n_shots")
 
-                # Inclui apenas os resultados da estratégia atual.
                 if not strategy_df.empty:
                     plt.plot(
                         strategy_df["n_shots"],

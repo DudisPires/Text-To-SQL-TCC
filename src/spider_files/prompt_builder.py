@@ -42,11 +42,11 @@ class PromptBuilder:
 
     def build(self, question, schema, examples=None):
         """
-        Formato "legacy", mantido como estava para reprodutibilidade.
+        Formato "legacy": prompt único em texto, mantido para reprodutibilidade.
 
         examples: lista opcional de dicts {"question", "schema", "sql"},
         usados como demonstrações few-shot antes da pergunta final. Se None
-        ou lista vazia, o prompt é idêntico ao zero-shot original.
+        ou lista vazia, o prompt é o zero-shot.
         """
 
         examples_text = ""

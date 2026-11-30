@@ -83,7 +83,7 @@ def test_execute_utf8_and_readonly(tmp):
     assert "�" in rows[1][0]
     assert reeval.has_replacement(rows)
 
-    # O executor antigo (text_factory padrão) falharia nessa mesma consulta.
+    # Com o text_factory padrão, esta mesma consulta falharia.
     conn = sqlite3.connect(reeval.db_path("db", tmp))
     try:
         conn.execute("SELECT name FROM p").fetchall()
