@@ -51,8 +51,8 @@ class FewShotExampleBank:
             f"{embedding_model_name}"
         )
 
-        # Mantemos o modelo de embeddings na CPU para não disputar
-        # memória da GPU com o modelo de geração de SQL.
+        # O modelo de embeddings fica na CPU para não disputar memória
+        # da GPU com o modelo de geração de SQL.
         self.embedding_model = SentenceTransformer(
             embedding_model_name,
             device="cpu"

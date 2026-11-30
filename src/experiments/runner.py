@@ -100,7 +100,7 @@ class RunSpec:
 
     @property
     def pipeline_strategy(self):
-        # Zero-shot não usa estratégia; evaluate_sample recebe "random" como antes.
+        # Zero-shot não usa estratégia; repassa o padrão de evaluate_sample ("random").
         return "random" if self.strategy == "none" else self.strategy
 
 

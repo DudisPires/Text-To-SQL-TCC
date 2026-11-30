@@ -3,7 +3,7 @@ Reavaliação offline dos runs (results/runs/<slug>/run.json), sem GPU e sem
 gerar nada: usa o predicted_sql já gravado, reexecuta previsão e gold com
 funções corrigidas e grava tudo em results/reeval/.
 
-Correções em relação à avaliação gravada (v1):
+Diferenças em relação à avaliação gravada durante a geração (v1):
 - comparação como multiconjunto (Counter), sem sorted: tipos mistos
   (str/int/float/None) não levantam exceção;
 - a ordem das linhas só importa quando a gold tem ORDER BY no nível externo;
@@ -184,7 +184,7 @@ def order_matters(gold_sql):
 
 
 def sort_raises(rows):
-    """True se sorted(rows) levantaria TypeError (tipos mistos) -- o bug do v1."""
+    """True se sorted(rows) levantaria TypeError (tipos mistos), caso em que a comparação da v1 falhava."""
 
     if rows is None:
         return False
@@ -602,7 +602,7 @@ def pairwise_rows(runs, order):
 
 
 # ---------------------------------------------------------------------------
-# Consistência (1.6)
+# Consistência v1 x v2
 
 
 def consistency_report(runs, dev, golds):

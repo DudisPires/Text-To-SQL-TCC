@@ -1,9 +1,8 @@
 def exact_match(predicted_sql: str, gold_sql: str) -> bool:
     """
-    Comparação textual normalizada (espaços/caixa). É uma aproximação simples,
-    útil para checagem rápida -- o avaliador oficial do Spider faz comparação
-    estrutural (baseada em AST), que vale adotar depois se precisar de números
-    comparáveis aos do paper original.
+    Comparação textual normalizada (espaços e caixa). É uma aproximação
+    simples; o Exact Set Match oficial do Spider, que compara a estrutura da
+    consulta, é calculado em analysis/official_em.py.
     """
     def normalize(s):
         return " ".join(s.strip().rstrip(";").lower().split())

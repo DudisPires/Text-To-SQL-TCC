@@ -19,8 +19,8 @@ def inspect_pipeline_errors(results_path):
         print("Nenhum erro de pipeline encontrado.")
         return
 
-    # Agrupa por tipo de mensagem de erro para identificar padrão comum
-    # (mantém só a primeira linha/trecho inicial para agrupar variações da mesma causa)
+    # Agrupa pela primeira linha da mensagem (até 80 caracteres), juntando
+    # variações da mesma causa.
     error_types = Counter()
     for r in failures:
         msg = r["error"].splitlines()[0][:80]

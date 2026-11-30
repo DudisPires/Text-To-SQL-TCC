@@ -16,8 +16,8 @@ def extract_sql(raw_output: str, prefill: str = "") -> str:
     # os dois é necessário porque tokenizers SentencePiece (ex: TinyLlama)
     # decodificam o primeiro token gerado sem o espaço inicial, o que geraria
     # "SELECTsinger.Name ...". Se o modelo repetir o prefill por conta
-    # própria, ele não é duplicado. Com prefill="" (formato "legacy") o
-    # comportamento é o original.
+    # própria, ele não é duplicado. Com prefill="" (formato "legacy")
+    # nada é recolocado.
     if prefill and not re.match(
         rf"\s*{re.escape(prefill)}\b", raw_output, re.IGNORECASE
     ):
@@ -25,12 +25,10 @@ def extract_sql(raw_output: str, prefill: str = "") -> str:
 
     text = raw_output.strip()
 
-    # Remove blocos de markdown, se existirem
     fence_match = re.search(r"```(?:sql)?\s*(.*?)```", text, re.DOTALL | re.IGNORECASE)
     if fence_match:
         text = fence_match.group(1).strip()
 
-    # Remove rótulos comuns no início
     text = re.sub(r"^(sql|query|answer)\s*:\s*", "", text, flags=re.IGNORECASE)
 
     # Localiza a primeira palavra-chave SQL para descartar texto solto antes dela

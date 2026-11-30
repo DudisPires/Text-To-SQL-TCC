@@ -2,8 +2,8 @@
 Verifica a restrição de diversidade por banco (max_per_db) na seleção
 few-shot, nas estratégias aleatória e por similaridade:
 
-- max_per_db=None: exemplos idênticos aos da referência gerada com o código
-  anterior à restrição (tests/fixtures/few_shot_reference.json), para k=1..6;
+- max_per_db=None: exemplos idênticos aos da referência gerada sem a
+  restrição (tests/fixtures/few_shot_reference.json), para k=1..6;
 - max_per_db=1: nenhum db_id se repete entre os exemplos de uma pergunta,
   k=3 é prefixo de k=6 e a pergunta avaliada nunca aparece.
 
@@ -67,7 +67,7 @@ def main():
             question = dev.get_example(index)["question"]
             expected = [key(ex) for ex in reference[strategy][str(index)]]
 
-            # 1. Restrição desligada: igual à referência, para todo k.
+            # Restrição desligada: igual à referência, para todo k.
             bank.max_per_db = None
             for k in range(1, 7):
                 got = [key(ex) for ex in select(bank, strategy, k, index, question)]
@@ -75,7 +75,7 @@ def main():
                     f"{strategy} index={index} k={k}: diferente da referência"
                 )
 
-            # 2. max_per_db=1: bancos distintos, prefixo, sem a própria pergunta.
+            # max_per_db=1: bancos distintos, prefixo, sem a própria pergunta.
             bank.max_per_db = 1
             top3 = select(bank, strategy, 3, index, question)
             top6 = select(bank, strategy, 6, index, question)

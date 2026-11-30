@@ -25,7 +25,7 @@ from analysis import reeval  # noqa: E402
 FIG_DIR = os.path.join(reeval.REPO_ROOT, "results", "figures")
 FIGSIZE = (6.3, 3.6)  # 16 cm de largura
 
-# Cores fixas por entidade (paleta categórica de referência, validada).
+# Cores fixas por estratégia, métrica e categoria, iguais em todas as figuras.
 STRATEGY_STYLE = {
     "aleatoria": {"color": "#2a78d6", "marker": "o", "label": "Aleatória", "ls": "-"},
     "similaridade": {"color": "#eb6834", "marker": "s", "label": "Similaridade", "ls": "-"},
